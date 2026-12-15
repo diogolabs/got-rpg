@@ -19,6 +19,12 @@
   },
   "GOT": {
     "SystemTitle": "Guerra dos Tronos RPG",
+    "Settings": {
+      "MarbleTheme": {
+        "Name": "Tema Mármore e Ouro (Foundry)",
+        "Hint": "Aplica o visual de mármore claro com detalhes dourados em toda a interface do Foundry VTT."
+      }
+    },
     "UI": {
       "Roll": "Rolar",
       "Confirm": "Confirmar",

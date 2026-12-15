@@ -1,4 +1,5 @@
 import { GOT_CONFIG } from "./config.mjs";
+import { GOT_SETTINGS, registerSettings, applyMarbleTheme } from "./settings.mjs";
 import { CharacterDataModel } from "./data/actor-character.mjs";
 import { HouseDataModel } from "./data/actor-house.mjs";
 import { UnitDataModel } from "./data/actor-unit.mjs";
@@ -28,6 +29,8 @@ import { GotItemSheetV2 } from "./sheets/item-sheet.mjs";
 
 Hooks.once("init", () => {
   console.log("got-rpg | Initializing Guerra dos Tronos RPG system (Foundry VTT v14)");
+
+  registerSettings();
 
   CONFIG.GOT = GOT_CONFIG;
   game.got = {
@@ -87,5 +90,6 @@ Hooks.once("init", () => {
 });
 
 Hooks.once("ready", () => {
+  applyMarbleTheme(game.settings.get("got-rpg", GOT_SETTINGS.MARBLE_THEME));
   console.log("got-rpg | Guerra dos Tronos RPG system ready");
 });

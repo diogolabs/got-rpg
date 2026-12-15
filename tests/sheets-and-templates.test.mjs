@@ -106,3 +106,14 @@ test("every template with data-edit='img' also includes data-action='editImage'"
     }
   }
 });
+
+test("marble theme assets and stylesheet are present and registered in system.json", () => {
+  const sys = JSON.parse(readFileSync(resolve(ROOT, "system.json"), "utf8"));
+  assert.ok(sys.styles.includes("styles/marble-theme.css"), "system.json must include styles/marble-theme.css");
+
+  const css = readFileSync(resolve(ROOT, "styles/marble-theme.css"), "utf8");
+  assert.match(css, /body\.got-theme-marble/);
+
+  const svg = readFileSync(resolve(ROOT, "assets/textures/marble.svg"), "utf8");
+  assert.match(svg, /<svg[\s\S]*<\/svg>/);
+});

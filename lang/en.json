@@ -19,6 +19,12 @@
   },
   "GOT": {
     "SystemTitle": "A Song of Ice and Fire RPG",
+    "Settings": {
+      "MarbleTheme": {
+        "Name": "Marble & Gold Theme (Foundry)",
+        "Hint": "Applies the light marble and gold trim visual theme across the entire Foundry VTT interface."
+      }
+    },
     "UI": {
       "Roll": "Roll",
       "Confirm": "Confirm",
