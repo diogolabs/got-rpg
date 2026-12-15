@@ -9,6 +9,15 @@ Sistema não oficial para **Foundry VTT v14** baseado em **Guerra dos Tronos RPG
 - **Rolagens com Graus de Sucesso:** `Xd6` + dados bônus, rerrolagem de 1s, `kh` descontando penalidade de dados, modificador numérico e cálculo automático de **Dificuldade** e **Graus de Sucesso (1 a 4+)**.
 
 ## Instalação no Foundry VTT v14
+
+### Via Manifest URL (Recomendado)
+No Foundry VTT, acesse **Game Systems → Install System → Manifest URL** e cole:
+
+```text
+https://github.com/diogolabs/got-rpg/releases/latest/download/system.json
+```
+
+### Instalação Manual / Desenvolvimento
 1. Copie ou crie um link simbólico da pasta `got-rpg` para `<FoundryData>/Data/systems/got-rpg`.
 2. (Opcional) Para empacotar os arquivos fonte de `src/packs/<nome>/<nome>.json` em bancos LevelDB em `packs/<nome>`:
    ```bash
