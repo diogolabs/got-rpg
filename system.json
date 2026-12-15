@@ -1,0 +1,74 @@
+{
+  "id": "got-rpg",
+  "title": "Guerra dos Tronos RPG",
+  "description": "Sistema não oficial para Foundry VTT v14 baseado em Guerra dos Tronos RPG (Módulo Básico / SIFRP / Chronicle System).",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "esmodules": [
+    "module/got-rpg.mjs"
+  ],
+  "styles": [
+    "styles/got-rpg.css"
+  ],
+  "languages": [
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {},
+      "house": {},
+      "unit": {},
+      "mount": {}
+    },
+    "Item": {
+      "weapon": {},
+      "armor": {},
+      "equipment": {},
+      "poison": {},
+      "benefit": {},
+      "drawback": {},
+      "holding": {},
+      "event": {}
+    }
+  },
+  "grid": {
+    "distance": 2,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "combat.health",
+  "secondaryTokenAttribute": "intrigue.composure",
+  "packs": [
+    { "name": "armas", "label": "Armas", "path": "packs/armas", "type": "Item", "system": "got-rpg" },
+    { "name": "armaduras", "label": "Armaduras", "path": "packs/armaduras", "type": "Item", "system": "got-rpg" },
+    { "name": "venenos", "label": "Venenos", "path": "packs/venenos", "type": "Item", "system": "got-rpg" },
+    { "name": "equipamentos", "label": "Equipamentos", "path": "packs/equipamentos", "type": "Item", "system": "got-rpg" },
+    { "name": "beneficios", "label": "Benefícios", "path": "packs/beneficios", "type": "Item", "system": "got-rpg" },
+    { "name": "desvantagens", "label": "Desvantagens", "path": "packs/desvantagens", "type": "Item", "system": "got-rpg" },
+    { "name": "posses", "label": "Posses de Casa", "path": "packs/posses", "type": "Item", "system": "got-rpg" },
+    { "name": "eventos-historicos", "label": "Eventos Históricos", "path": "packs/eventos-historicos", "type": "Item", "system": "got-rpg" },
+    { "name": "unidades", "label": "Unidades Militares", "path": "packs/unidades", "type": "Actor", "system": "got-rpg" },
+    { "name": "montarias", "label": "Montarias", "path": "packs/montarias", "type": "Actor", "system": "got-rpg" }
+  ],
+  "url": "https://github.com/diogolabs/got-rpg",
+  "manifest": "https://raw.githubusercontent.com/diogolabs/got-rpg/main/system.json",
+  "download": "https://github.com/diogolabs/got-rpg/releases/download/v0.1.0/got-rpg.zip",
+  "authors": [
+    {
+      "name": "diogolabs",
+      "url": "https://github.com/diogolabs"
+    }
+  ],
+  "license": "MIT"
+}

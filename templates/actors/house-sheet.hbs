@@ -1,0 +1,53 @@
+<div class="got-sheet-container">
+  <header class="got-sheet-header">
+    <img class="got-portrait" src="{{actor.img}}" data-edit="img" alt="{{actor.name}}" />
+    <div class="got-header-fields">
+      <input class="got-name-input" type="text" name="name" value="{{actor.name}}" />
+      <div class="got-header-meta">
+        <label>{{localize "GOT.Sheets.House.Realm"}} <input type="text" name="system.realm" value="{{system.realm}}" /></label>
+        <label>{{localize "GOT.Sheets.House.Liege"}} <input type="text" name="system.liege" value="{{system.liege}}" /></label>
+        <label>{{localize "GOT.Sheets.House.Motto"}} <input type="text" name="system.motto" value="{{system.motto}}" /></label>
+        <button type="button" data-action="rollFortune">{{localize "GOT.Sheets.House.RollFortune"}}</button>
+      </div>
+    </div>
+  </header>
+
+  <h3>{{localize "GOT.Sheets.House.Resources"}}</h3>
+  <div class="got-abilities-grid">
+    {{#each resources}}
+      <div class="got-stat-box">
+        <label>{{label}} ({{total}})</label>
+        <div class="got-resource-inputs">
+          <input type="number" name="system.resources.{{key}}.base" value="{{base}}" min="0" />
+          <input type="number" name="system.resources.{{key}}.modifier" value="{{modifier}}" />
+        </div>
+      </div>
+    {{/each}}
+  </div>
+
+  <h3>{{localize "GOT.Sheets.House.Holdings"}}</h3>
+  <ul class="got-item-list">
+    {{#each holdings}}
+      <li class="got-item-row">
+        <span>{{name}}</span>
+        <div class="got-item-controls">
+          <button type="button" data-action="editItem" data-item-id="{{id}}">{{localize "GOT.UI.Edit"}}</button>
+          <button type="button" data-action="deleteItem" data-item-id="{{id}}">{{localize "GOT.UI.Delete"}}</button>
+        </div>
+      </li>
+    {{/each}}
+  </ul>
+
+  <h3>{{localize "GOT.Sheets.House.Events"}}</h3>
+  <ul class="got-item-list">
+    {{#each events}}
+      <li class="got-item-row">
+        <span>{{name}}</span>
+        <div class="got-item-controls">
+          <button type="button" data-action="editItem" data-item-id="{{id}}">{{localize "GOT.UI.Edit"}}</button>
+          <button type="button" data-action="deleteItem" data-item-id="{{id}}">{{localize "GOT.UI.Delete"}}</button>
+        </div>
+      </li>
+    {{/each}}
+  </ul>
+</div>

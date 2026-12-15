@@ -1,0 +1,91 @@
+import { GOT_CONFIG } from "./config.mjs";
+import { CharacterDataModel } from "./data/actor-character.mjs";
+import { HouseDataModel } from "./data/actor-house.mjs";
+import { UnitDataModel } from "./data/actor-unit.mjs";
+import { MountDataModel } from "./data/actor-mount.mjs";
+import {
+  WeaponDataModel,
+  ArmorDataModel,
+  EquipmentDataModel,
+  PoisonDataModel,
+  BenefitDataModel,
+  DrawbackDataModel,
+  HoldingDataModel,
+  EventDataModel
+} from "./data/item-models.mjs";
+import { GotActor } from "./documents/got-actor.mjs";
+import { GotItem } from "./documents/got-item.mjs";
+import { GotCombat } from "./documents/got-combat.mjs";
+import { GotRoll } from "./rolls/got-roll.mjs";
+import { IntrigueTrackerV2 } from "./encounters/intrigue-tracker.mjs";
+import { TournamentHelperV2 } from "./encounters/tournament-helper.mjs";
+import { WarfareTrackerV2 } from "./encounters/warfare-tracker.mjs";
+import { CharacterSheetV2 } from "./sheets/character-sheet.mjs";
+import { HouseSheetV2 } from "./sheets/house-sheet.mjs";
+import { UnitSheetV2 } from "./sheets/unit-sheet.mjs";
+import { MountSheetV2 } from "./sheets/mount-sheet.mjs";
+import { GotItemSheetV2 } from "./sheets/item-sheet.mjs";
+
+Hooks.once("init", () => {
+  console.log("got-rpg | Initializing Guerra dos Tronos RPG system (Foundry VTT v14)");
+
+  CONFIG.GOT = GOT_CONFIG;
+  game.got = {
+    config: GOT_CONFIG,
+    GotRoll,
+    encounters: {
+      IntrigueTrackerV2,
+      TournamentHelperV2,
+      WarfareTrackerV2
+    }
+  };
+
+  CONFIG.Actor.documentClass = GotActor;
+  CONFIG.Item.documentClass = GotItem;
+  CONFIG.Combat.documentClass = GotCombat;
+
+  Object.assign(CONFIG.Actor.dataModels, {
+    character: CharacterDataModel,
+    house: HouseDataModel,
+    unit: UnitDataModel,
+    mount: MountDataModel
+  });
+
+  Object.assign(CONFIG.Item.dataModels, {
+    weapon: WeaponDataModel,
+    armor: ArmorDataModel,
+    equipment: EquipmentDataModel,
+    poison: PoisonDataModel,
+    benefit: BenefitDataModel,
+    drawback: DrawbackDataModel,
+    holding: HoldingDataModel,
+    event: EventDataModel
+  });
+
+  const ActorsCollection = foundry.documents.collections.Actors;
+  const ItemsCollection = foundry.documents.collections.Items;
+
+  ActorsCollection.registerSheet("got-rpg", CharacterSheetV2, {
+    types: ["character"],
+    makeDefault: true
+  });
+  ActorsCollection.registerSheet("got-rpg", HouseSheetV2, {
+    types: ["house"],
+    makeDefault: true
+  });
+  ActorsCollection.registerSheet("got-rpg", UnitSheetV2, {
+    types: ["unit"],
+    makeDefault: true
+  });
+  ActorsCollection.registerSheet("got-rpg", MountSheetV2, {
+    types: ["mount"],
+    makeDefault: true
+  });
+  ItemsCollection.registerSheet("got-rpg", GotItemSheetV2, {
+    makeDefault: true
+  });
+});
+
+Hooks.once("ready", () => {
+  console.log("got-rpg | Guerra dos Tronos RPG system ready");
+});

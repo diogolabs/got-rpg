@@ -1,0 +1,36 @@
+[
+  {
+    "name": "Corcel de Guerra",
+    "type": "mount",
+    "system": {
+      "abilities": {
+        "agility": 3,
+        "athletics": 5,
+        "awareness": 3,
+        "endurance": 5,
+        "fighting": 3,
+        "will": 3
+      },
+      "defense": 11,
+      "armorRating": 3,
+      "movement": 10
+    }
+  },
+  {
+    "name": "Cavalo de Montaria",
+    "type": "mount",
+    "system": {
+      "abilities": {
+        "agility": 3,
+        "athletics": 4,
+        "awareness": 3,
+        "endurance": 4,
+        "fighting": 2,
+        "will": 2
+      },
+      "defense": 10,
+      "armorRating": 0,
+      "movement": 10
+    }
+  }
+]

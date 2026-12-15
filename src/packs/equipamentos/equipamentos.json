@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Mochila de Viagem",
+    "type": "equipment",
+    "system": { "quantity": 1, "cost": "10 vp", "weight": 2 }
+  },
+  {
+    "name": "Corda de Cânhamo (15m)",
+    "type": "equipment",
+    "system": { "quantity": 1, "cost": "5 vp", "weight": 3 }
+  },
+  {
+    "name": "Kit de Curandeiro",
+    "type": "equipment",
+    "system": { "quantity": 1, "cost": "50 vp", "weight": 2 }
+  }
+]

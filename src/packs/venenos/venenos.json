@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Lágrimas de Lys",
+    "type": "poison",
+    "system": {
+      "delivery": "Ingestão",
+      "virulence": 4,
+      "toxicity": 4,
+      "diagnosis": 15,
+      "frequency": "1/dia",
+      "effects": "Causa dano contínuo ao Vigor até a morte, simulando doença estomacal.",
+      "recovery": "2 sucessos em Vigor",
+      "doses": 1,
+      "cost": "500 do"
+    }
+  },
+  {
+    "name": "O Estrangulador",
+    "type": "poison",
+    "system": {
+      "delivery": "Ingestão",
+      "virulence": 6,
+      "toxicity": 6,
+      "diagnosis": 18,
+      "frequency": "1/rodada",
+      "effects": "Fecha a garganta da vítima rapidamente, causando asfixia fatal.",
+      "recovery": "3 sucessos em Vigor",
+      "doses": 1,
+      "cost": "1000 do"
+    }
+  }
+]

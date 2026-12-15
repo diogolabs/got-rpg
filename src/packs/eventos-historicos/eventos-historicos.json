@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Vitória em Batalha",
+    "type": "event",
+    "system": {
+      "modifiers": { "power": 5, "influence": 3, "defense": 0, "lands": 0, "law": 0, "population": 0, "wealth": 2 },
+      "description": "<p>A Casa obteve uma vitória decisiva em campo de batalha.</p>"
+    }
+  },
+  {
+    "name": "Inverno Rigoroso",
+    "type": "event",
+    "system": {
+      "modifiers": { "population": -4, "wealth": -3, "defense": 0, "influence": 0, "lands": 0, "law": 0, "power": 0 },
+      "description": "<p>Colheitas perdidas e escassez reduziram a população e as reservas.</p>"
+    }
+  }
+]

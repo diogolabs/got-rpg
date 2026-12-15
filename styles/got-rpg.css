@@ -1,0 +1,160 @@
+:root {
+  --got-bg: #161412;
+  --got-surface: #221e1a;
+  --got-surface-alt: #2c2621;
+  --got-parchment: #f3ead8;
+  --got-parchment-border: #b89f72;
+  --got-accent: #7a1c1c;
+  --got-accent-hover: #992424;
+  --got-gold: #c9a24d;
+  --got-text: #efe7d6;
+  --got-text-muted: #b5aa99;
+  --got-border: #463c32;
+  --got-success: #3e7b4f;
+  --got-warning: #c4842d;
+  --got-danger: #a63232;
+}
+
+.got-rpg.sheet {
+  --color-border-highlight: var(--got-gold);
+}
+
+.got-sheet-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.5rem;
+}
+
+.got-sheet-header {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  border-bottom: 1px solid var(--got-border);
+  padding-bottom: 0.5rem;
+}
+
+.got-portrait {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border: 1px solid var(--got-gold);
+  border-radius: 4px;
+}
+
+.got-header-fields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.got-name-input {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.got-header-meta,
+.got-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.got-tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--got-border);
+  padding-bottom: 0.25rem;
+}
+
+.got-tabs .item {
+  padding: 0.25rem 0.6rem;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.got-tabs .item.active {
+  background: var(--got-accent);
+  color: var(--got-text);
+}
+
+.got-abilities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.5rem;
+}
+
+.got-ability-card,
+.got-stat-box {
+  background: var(--got-surface-alt);
+  border: 1px solid var(--got-border);
+  border-radius: 4px;
+  padding: 0.4rem;
+}
+
+.got-ability-row,
+.got-specialty-row,
+.got-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.got-item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.got-item-row {
+  background: var(--got-surface-alt);
+  border: 1px solid var(--got-border);
+  border-radius: 4px;
+  padding: 0.35rem 0.5rem;
+}
+
+.got-roll-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.got-roll-dice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.got-die {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 3px;
+  font-weight: 700;
+  border: 1px solid var(--got-border);
+}
+
+.got-die.kept {
+  background: var(--got-gold);
+  color: #161412;
+}
+
+.got-die.discarded {
+  opacity: 0.45;
+}
+
+.got-roll-outcome.success {
+  color: var(--got-success);
+}
+
+.got-roll-outcome.failure {
+  color: var(--got-danger);
+}

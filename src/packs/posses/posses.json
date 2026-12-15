@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Castelo",
+    "type": "holding",
+    "system": {
+      "resource": "defense",
+      "investment": 40,
+      "buildTime": "5+ anos",
+      "resourceBonus": 0,
+      "fortuneModifier": 0,
+      "description": "<p>Uma fortaleza imponente capaz de resistir a cercos prolongados.</p>"
+    }
+  },
+  {
+    "name": "Mercado Próspero",
+    "type": "holding",
+    "system": {
+      "resource": "wealth",
+      "investment": 20,
+      "buildTime": "1 ano",
+      "resourceBonus": 0,
+      "fortuneModifier": 2,
+      "description": "<p>Aumenta o fluxo comercial das terras da Casa (+2 em Fortuna).</p>"
+    }
+  }
+]

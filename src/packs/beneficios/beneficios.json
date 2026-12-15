@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Nobreza de Sangue",
+    "type": "benefit",
+    "system": {
+      "category": "Herança",
+      "requirements": "Status 3+",
+      "description": "<p>Você pertence a uma família nobre reconhecida nos Sete Reinos.</p>"
+    }
+  },
+  {
+    "name": "Mestre em Armas",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 4+",
+      "description": "<p>Você domina o uso de armas com precisão letal em combate.</p>"
+    }
+  }
+]

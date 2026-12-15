@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Dívida de Honra",
+    "type": "drawback",
+    "system": {
+      "requirements": "",
+      "isFlaw": false,
+      "description": "<p>Você deve um favor ou juramento solene a um suserano ou aliado.</p>"
+    }
+  },
+  {
+    "name": "Aleijado",
+    "type": "drawback",
+    "system": {
+      "requirements": "",
+      "isFlaw": true,
+      "flawAbilityKey": "agility",
+      "description": "<p>Uma lesão permanente reduz sua mobilidade.</p>"
+    }
+  }
+]

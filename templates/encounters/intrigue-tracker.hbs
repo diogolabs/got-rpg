@@ -1,0 +1,34 @@
+<form class="got-sheet-container">
+  <div class="form-group">
+    <label>{{localize "GOT.Encounters.Technique"}}</label>
+    <select name="technique">
+      {{#each techniques}}
+        <option value="{{key}}">{{label}}</option>
+      {{/each}}
+    </select>
+  </div>
+  <div class="form-group">
+    <label>{{localize "GOT.Sheets.Intrigue.Disposition"}}</label>
+    <select name="disposition">
+      {{#each dispositions}}
+        <option value="{{key}}">{{label}}</option>
+      {{/each}}
+    </select>
+  </div>
+  <div class="form-group">
+    <label>{{localize "GOT.UI.DegreesOfSuccess"}}</label>
+    <input type="number" name="degrees" value="1" min="0" />
+  </div>
+  <div class="form-group">
+    <label>{{localize "GOT.Encounters.AbilityRank"}}</label>
+    <input type="number" name="abilityRank" value="3" min="0" />
+  </div>
+  <button type="button" data-action="calculateInfluence">{{localize "GOT.Encounters.CalculateInfluence"}}</button>
+
+  {{#if lastResult}}
+    <div class="got-stat-box">
+      <strong>{{localize "GOT.Encounters.InfluenceResult"}}:</strong>
+      <span>{{lastResult.net}} ({{localize "GOT.Encounters.Raw"}}: {{lastResult.raw}})</span>
+    </div>
+  {{/if}}
+</form>

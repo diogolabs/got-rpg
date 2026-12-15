@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Corselete de Couro Batido",
+    "type": "armor",
+    "system": {
+      "rating": 2,
+      "penalty": 1,
+      "bulk": 0,
+      "qualities": ["flexible"],
+      "cost": "100 vp",
+      "weight": 5
+    }
+  },
+  {
+    "name": "Cota de Malha",
+    "type": "armor",
+    "system": {
+      "rating": 5,
+      "penalty": 3,
+      "bulk": 2,
+      "qualities": ["bulk"],
+      "cost": "800 vp",
+      "weight": 15
+    }
+  },
+  {
+    "name": "Armadura de Placas Completa",
+    "type": "armor",
+    "system": {
+      "rating": 10,
+      "penalty": 6,
+      "bulk": 3,
+      "qualities": ["bulk", "rigid"],
+      "cost": "3000 vp",
+      "weight": 25
+    }
+  }
+]

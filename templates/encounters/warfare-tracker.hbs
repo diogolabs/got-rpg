@@ -1,0 +1,34 @@
+<form class="got-sheet-container">
+  <div class="form-group">
+    <label>{{localize "GOT.Encounters.Order"}}</label>
+    <select name="order">
+      {{#each orders}}
+        <option value="{{key}}">{{label}}</option>
+      {{/each}}
+    </select>
+  </div>
+  <div class="form-group">
+    <label>{{localize "GOT.UI.DegreesOfSuccess"}}</label>
+    <input type="number" name="attackDegrees" value="1" min="0" />
+  </div>
+  <div class="form-group">
+    <label>{{localize "GOT.Sheets.Combat.Damage"}}</label>
+    <input type="number" name="baseDamage" value="3" min="0" />
+  </div>
+  <div class="form-group">
+    <label>{{localize "GOT.Sheets.Combat.ArmorRating"}}</label>
+    <input type="number" name="targetArmorRating" value="2" min="0" />
+  </div>
+  <div class="form-group">
+    <label>{{localize "GOT.Sheets.Combat.Health"}}</label>
+    <input type="number" name="currentHealth" value="9" min="0" />
+  </div>
+  <button type="button" data-action="resolveAttack">{{localize "GOT.Encounters.ResolveAttack"}}</button>
+
+  {{#if lastResult}}
+    <div class="got-stat-box">
+      <div><strong>{{localize "GOT.Encounters.NetDamage"}}:</strong> {{lastResult.netDamage}}</div>
+      <div><strong>{{localize "GOT.Encounters.RemainingHealth"}}:</strong> {{lastResult.remainingHealth}}</div>
+    </div>
+  {{/if}}
+</form>

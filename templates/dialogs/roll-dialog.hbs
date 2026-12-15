@@ -1,0 +1,26 @@
+<form class="got-roll-dialog">
+  <div class="form-group">
+    <label>{{localize "GOT.Rolls.Pool"}}</label>
+    <input type="number" name="pool" value="{{pool}}" min="1" />
+  </div>
+  <div class="form-group">
+    <label>{{localize "GOT.UI.BonusDice"}}</label>
+    <input type="number" name="bonusDice" value="{{bonusDice}}" min="0" />
+  </div>
+  <div class="form-group">
+    <label>{{localize "GOT.UI.PenaltyDice"}}</label>
+    <input type="number" name="dicePenalty" value="{{dicePenalty}}" min="0" />
+  </div>
+  <div class="form-group">
+    <label>{{localize "GOT.UI.Modifier"}}</label>
+    <input type="number" name="modifier" value="{{modifier}}" />
+  </div>
+  <div class="form-group">
+    <label>{{localize "GOT.UI.Difficulty"}}</label>
+    <input type="number" name="difficulty" value="{{difficulty}}" min="0" />
+  </div>
+  <div class="form-group">
+    <label>{{localize "GOT.UI.Reroll"}}</label>
+    <input type="checkbox" name="rerollOnes" {{#if rerollOnes}}checked{{/if}} />
+  </div>
+</form>

@@ -1,0 +1,37 @@
+<div class="got-sheet-container">
+  <header class="got-sheet-header">
+    <img class="got-portrait" src="{{actor.img}}" data-edit="img" alt="{{actor.name}}" />
+    <div class="got-header-fields">
+      <input class="got-name-input" type="text" name="name" value="{{actor.name}}" />
+      <div class="got-header-meta">
+        <label>{{localize "GOT.Sheets.Unit.Type"}}
+          <select name="system.unitType">
+            {{#each unitTypes}}
+              <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+            {{/each}}
+          </select>
+        </label>
+        <label>{{localize "GOT.Sheets.Unit.Discipline"}} <input type="number" name="system.discipline" value="{{system.discipline}}" min="0" /></label>
+        <label>{{localize "GOT.Sheets.Unit.Disorganized"}} <input type="checkbox" name="system.disorganized" {{#if system.disorganized}}checked{{/if}} /></label>
+        <label>{{localize "GOT.Sheets.Unit.Routed"}} <input type="checkbox" name="system.routed" {{#if system.routed}}checked{{/if}} /></label>
+      </div>
+    </div>
+  </header>
+
+  <div class="got-stats-bar">
+    <label>{{localize "GOT.Sheets.Combat.Health"}} <input type="number" name="system.health.value" value="{{system.health.value}}" min="0" /> / {{system.health.max}}</label>
+    <label>{{localize "GOT.Sheets.Combat.Defense"}} <input type="number" name="system.defense" value="{{system.defense}}" min="1" /></label>
+    <label>{{localize "GOT.Sheets.Combat.ArmorRating"}} <input type="number" name="system.armorRating" value="{{system.armorRating}}" min="0" /></label>
+    <label>{{localize "GOT.Sheets.Combat.Movement"}} <input type="number" name="system.movement" value="{{system.movement}}" min="1" /></label>
+    <label>{{localize "GOT.Sheets.Combat.Damage"}} <input type="number" name="system.damage" value="{{system.damage}}" min="1" /></label>
+  </div>
+
+  <div class="got-abilities-grid">
+    {{#each abilities}}
+      <div class="got-ability-row">
+        <button type="button" class="got-roll-btn" data-action="rollUnitAbility" data-ability="{{key}}">{{label}}</button>
+        <input type="number" name="system.abilities.{{key}}" value="{{rank}}" min="0" />
+      </div>
+    {{/each}}
+  </div>
+</div>

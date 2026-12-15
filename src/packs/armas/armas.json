@@ -1,0 +1,67 @@
+[
+  {
+    "name": "Espada Longa",
+    "type": "weapon",
+    "system": {
+      "abilityKey": "fighting",
+      "specialtyKey": "longBlades",
+      "training": 0,
+      "damageFormula": "athletics + 1",
+      "qualities": [],
+      "cost": "500 vp",
+      "weight": 2
+    }
+  },
+  {
+    "name": "Espada Bastarda",
+    "type": "weapon",
+    "system": {
+      "abilityKey": "fighting",
+      "specialtyKey": "longBlades",
+      "training": 1,
+      "damageFormula": "athletics + 1",
+      "qualities": ["adaptable"],
+      "cost": "650 vp",
+      "weight": 2.5
+    }
+  },
+  {
+    "name": "Adaga",
+    "type": "weapon",
+    "system": {
+      "abilityKey": "fighting",
+      "specialtyKey": "shortBlades",
+      "training": 0,
+      "damageFormula": "athletics - 2",
+      "qualities": ["defensive", "offHand"],
+      "cost": "20 vp",
+      "weight": 0.5
+    }
+  },
+  {
+    "name": "Lança de Cavalaria",
+    "type": "weapon",
+    "system": {
+      "abilityKey": "fighting",
+      "specialtyKey": "spears",
+      "training": 1,
+      "damageFormula": "athletics + 3",
+      "qualities": ["mount", "powerful", "reach"],
+      "cost": "60 vp",
+      "weight": 4
+    }
+  },
+  {
+    "name": "Arco Longo",
+    "type": "weapon",
+    "system": {
+      "abilityKey": "marksmanship",
+      "specialtyKey": "bows",
+      "training": 1,
+      "damageFormula": "athletics + 1",
+      "qualities": ["longRange", "twoHanded"],
+      "cost": "300 vp",
+      "weight": 1.5
+    }
+  }
+]

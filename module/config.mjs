@@ -1,0 +1,206 @@
+/**
+ * Canonical, language-independent configuration tables for Guerra dos Tronos RPG.
+ * All UI labels reference i18n keys under `GOT.*` so automations never depend on display names.
+ */
+export const GOT_CONFIG = Object.freeze({
+  SYSTEM_ID: "got-rpg",
+
+  ABILITIES: {
+    agility: {
+      label: "GOT.Abilities.agility",
+      specialties: ["acrobatics", "balance", "contortions", "dodge", "quickness"]
+    },
+    animalHandling: {
+      label: "GOT.Abilities.animalHandling",
+      specialties: ["charm", "drive", "ride", "train"]
+    },
+    athletics: {
+      label: "GOT.Abilities.athletics",
+      specialties: ["climb", "jump", "run", "strength", "swim", "throw"]
+    },
+    awareness: {
+      label: "GOT.Abilities.awareness",
+      specialties: ["empathy", "notice"]
+    },
+    cunning: {
+      label: "GOT.Abilities.cunning",
+      specialties: ["decipher", "logic", "memory"]
+    },
+    deception: {
+      label: "GOT.Abilities.deception",
+      specialties: ["act", "bluff", "cheat", "disguise"]
+    },
+    endurance: {
+      label: "GOT.Abilities.endurance",
+      specialties: ["resilience", "stamina"]
+    },
+    fighting: {
+      label: "GOT.Abilities.fighting",
+      specialties: ["axes", "bludgeons", "brawling", "fencing", "longBlades", "polearms", "shields", "shortBlades", "spears"]
+    },
+    healing: {
+      label: "GOT.Abilities.healing",
+      specialties: ["diagnose", "treatAilment", "treatInjury"]
+    },
+    knowledge: {
+      label: "GOT.Abilities.knowledge",
+      specialties: ["education", "research", "streetwise"]
+    },
+    language: {
+      label: "GOT.Abilities.language",
+      specialties: ["commonTongue", "highValyrian", "lowValyrian", "braavosi", "dothraki", "ghiscari", "oldTongue"]
+    },
+    marksmanship: {
+      label: "GOT.Abilities.marksmanship",
+      specialties: ["bows", "crossbows", "siege", "thrown"]
+    },
+    persuasion: {
+      label: "GOT.Abilities.persuasion",
+      specialties: ["bargain", "charm", "convince", "incite", "intimidate", "seduce", "taunt"]
+    },
+    status: {
+      label: "GOT.Abilities.status",
+      specialties: ["breeding", "reputation", "stewardship", "tournaments"]
+    },
+    stealth: {
+      label: "GOT.Abilities.stealth",
+      specialties: ["blendIn", "sneak"]
+    },
+    survival: {
+      label: "GOT.Abilities.survival",
+      specialties: ["forage", "hunt", "orientation", "track"]
+    },
+    thievery: {
+      label: "GOT.Abilities.thievery",
+      specialties: ["pickLock", "sleightOfHand", "steal"]
+    },
+    warfare: {
+      label: "GOT.Abilities.warfare",
+      specialties: ["command", "strategy", "tactics"]
+    },
+    will: {
+      label: "GOT.Abilities.will",
+      specialties: ["coordinate", "courage", "dedication"]
+    }
+  },
+
+  DIFFICULTIES: {
+    routine: { value: 3, label: "GOT.Difficulties.routine" },
+    easy: { value: 6, label: "GOT.Difficulties.easy" },
+    challenging: { value: 9, label: "GOT.Difficulties.challenging" },
+    formidable: { value: 12, label: "GOT.Difficulties.formidable" },
+    hard: { value: 15, label: "GOT.Difficulties.hard" },
+    veryHard: { value: 18, label: "GOT.Difficulties.veryHard" },
+    heroic: { value: 21, label: "GOT.Difficulties.heroic" }
+  },
+
+  DISPOSITIONS: {
+    affectionate: { modifier: 5, dr: 1, label: "GOT.Dispositions.affectionate" },
+    friendly: { modifier: 3, dr: 2, label: "GOT.Dispositions.friendly" },
+    amiable: { modifier: 1, dr: 3, label: "GOT.Dispositions.amiable" },
+    indifferent: { modifier: 0, dr: 4, label: "GOT.Dispositions.indifferent" },
+    dislike: { modifier: -2, dr: 5, label: "GOT.Dispositions.dislike" },
+    unfriendly: { modifier: -4, dr: 6, label: "GOT.Dispositions.unfriendly" },
+    malicious: { modifier: -6, dr: 8, label: "GOT.Dispositions.malicious" }
+  },
+
+  INTRIGUE_TECHNIQUES: {
+    bargain: { label: "GOT.IntrigueTechniques.bargain", ability: "persuasion", specialty: "bargain" },
+    charm: { label: "GOT.IntrigueTechniques.charm", ability: "persuasion", specialty: "charm" },
+    convince: { label: "GOT.IntrigueTechniques.convince", ability: "persuasion", specialty: "convince" },
+    incite: { label: "GOT.IntrigueTechniques.incite", ability: "persuasion", specialty: "incite" },
+    intimidate: { label: "GOT.IntrigueTechniques.intimidate", ability: "persuasion", specialty: "intimidate" },
+    seduce: { label: "GOT.IntrigueTechniques.seduce", ability: "persuasion", specialty: "seduce" },
+    taunt: { label: "GOT.IntrigueTechniques.taunt", ability: "persuasion", specialty: "taunt" }
+  },
+
+  WEAPON_QUALITIES: {
+    adaptable: { label: "GOT.WeaponQualities.adaptable" },
+    bulk: { label: "GOT.WeaponQualities.bulk" },
+    defensive: { label: "GOT.WeaponQualities.defensive" },
+    fast: { label: "GOT.WeaponQualities.fast" },
+    fragile: { label: "GOT.WeaponQualities.fragile" },
+    grab: { label: "GOT.WeaponQualities.grab" },
+    impale: { label: "GOT.WeaponQualities.impale" },
+    longRange: { label: "GOT.WeaponQualities.longRange" },
+    mount: { label: "GOT.WeaponQualities.mount" },
+    offHand: { label: "GOT.WeaponQualities.offHand" },
+    piercing: { label: "GOT.WeaponQualities.piercing" },
+    powerful: { label: "GOT.WeaponQualities.powerful" },
+    reach: { label: "GOT.WeaponQualities.reach" },
+    reload: { label: "GOT.WeaponQualities.reload" },
+    shattering: { label: "GOT.WeaponQualities.shattering" },
+    slow: { label: "GOT.WeaponQualities.slow" },
+    staggering: { label: "GOT.WeaponQualities.staggering" },
+    twoHanded: { label: "GOT.WeaponQualities.twoHanded" },
+    unwieldy: { label: "GOT.WeaponQualities.unwieldy" },
+    vicious: { label: "GOT.WeaponQualities.vicious" }
+  },
+
+  ARMOR_QUALITIES: {
+    bulk: { label: "GOT.ArmorQualities.bulk" },
+    rigid: { label: "GOT.ArmorQualities.rigid" },
+    flexible: { label: "GOT.ArmorQualities.flexible" }
+  },
+
+  EQUIPPED_STATES: {
+    unequipped: { label: "GOT.EquippedStates.unequipped" },
+    mainHand: { label: "GOT.EquippedStates.mainHand" },
+    offHand: { label: "GOT.EquippedStates.offHand" },
+    twoHanded: { label: "GOT.EquippedStates.twoHanded" }
+  },
+
+  HOUSE_RESOURCES: {
+    defense: { label: "GOT.HouseResources.defense" },
+    influence: { label: "GOT.HouseResources.influence" },
+    lands: { label: "GOT.HouseResources.lands" },
+    law: { label: "GOT.HouseResources.law" },
+    population: { label: "GOT.HouseResources.population" },
+    power: { label: "GOT.HouseResources.power" },
+    wealth: { label: "GOT.HouseResources.wealth" }
+  },
+
+  HOUSE_ROLES: {
+    head: { label: "GOT.HouseRoles.head" },
+    steward: { label: "GOT.HouseRoles.steward" },
+    heir: { label: "GOT.HouseRoles.heir" },
+    family: { label: "GOT.HouseRoles.family" },
+    retainer: { label: "GOT.HouseRoles.retainer" },
+    servant: { label: "GOT.HouseRoles.servant" }
+  },
+
+  UNIT_TYPES: {
+    archers: { label: "GOT.UnitTypes.archers" },
+    cavalry: { label: "GOT.UnitTypes.cavalry" },
+    criminals: { label: "GOT.UnitTypes.criminals" },
+    crusaders: { label: "GOT.UnitTypes.crusaders" },
+    engineers: { label: "GOT.UnitTypes.engineers" },
+    garrison: { label: "GOT.UnitTypes.garrison" },
+    guerrillas: { label: "GOT.UnitTypes.guerrillas" },
+    infantry: { label: "GOT.UnitTypes.infantry" },
+    mercenaries: { label: "GOT.UnitTypes.mercenaries" },
+    raiders: { label: "GOT.UnitTypes.raiders" },
+    scouts: { label: "GOT.UnitTypes.scouts" },
+    support: { label: "GOT.UnitTypes.support" },
+    warships: { label: "GOT.UnitTypes.warships" }
+  },
+
+  WARFARE_ORDERS: {
+    attack: { label: "GOT.WarfareOrders.attack" },
+    charge: { label: "GOT.WarfareOrders.charge" },
+    deploy: { label: "GOT.WarfareOrders.deploy" },
+    flank: { label: "GOT.WarfareOrders.flank" },
+    march: { label: "GOT.WarfareOrders.march" },
+    rally: { label: "GOT.WarfareOrders.rally" },
+    regroup: { label: "GOT.WarfareOrders.regroup" },
+    retreat: { label: "GOT.WarfareOrders.retreat" },
+    standFast: { label: "GOT.WarfareOrders.standFast" }
+  },
+
+  INITIATIVE_TYPES: {
+    combat: { label: "GOT.InitiativeTypes.combat", ability: "agility", specialty: "quickness" },
+    intrigue: { label: "GOT.InitiativeTypes.intrigue", ability: "status", specialty: "reputation" },
+    warfare: { label: "GOT.InitiativeTypes.warfare", ability: "warfare", specialty: "strategy" },
+    tournament: { label: "GOT.InitiativeTypes.tournament", ability: "animalHandling", specialty: "ride" }
+  }
+});

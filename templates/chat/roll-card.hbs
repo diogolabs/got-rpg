@@ -1,0 +1,27 @@
+<div class="got-roll-card">
+  <header class="got-roll-header">
+    <h3>{{title}}</h3>
+    {{#if actorName}}<span class="got-roll-actor">{{actorName}}</span>{{/if}}
+  </header>
+  <div class="got-roll-dice">
+    {{#each results}}
+      <span class="got-die {{#if kept}}kept{{else}}discarded{{/if}} {{#if rerolled}}rerolled{{/if}}">{{value}}</span>
+    {{/each}}
+  </div>
+  <div class="got-roll-summary">
+    <div class="got-roll-total">
+      <span>{{localize "GOT.Rolls.Total"}}:</span>
+      <strong>{{total}}</strong>
+    </div>
+    <div class="got-roll-target">
+      <span>{{localize "GOT.UI.Difficulty"}}:</span>
+      <strong>{{difficulty}}</strong>
+    </div>
+  </div>
+  <footer class="got-roll-outcome {{#if success}}success{{else}}failure{{/if}}">
+    <strong>{{degreeLabel}}</strong>
+    {{#if success}}
+      <span>({{degrees}} {{localize "GOT.UI.DegreesOfSuccess"}})</span>
+    {{/if}}
+  </footer>
+</div>

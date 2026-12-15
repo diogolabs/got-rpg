@@ -1,0 +1,18 @@
+<form class="got-sheet-container">
+  <div class="form-group">
+    <label>{{localize "GOT.Encounters.AttackerDegrees"}}</label>
+    <input type="number" name="attackerDegrees" value="1" min="0" />
+  </div>
+  <div class="form-group">
+    <label>{{localize "GOT.Encounters.DefenderDegrees"}}</label>
+    <input type="number" name="defenderDegrees" value="0" min="0" />
+  </div>
+  <button type="button" data-action="resolvePass">{{localize "GOT.Encounters.ResolvePass"}}</button>
+
+  {{#if lastPass}}
+    <div class="got-stat-box">
+      <div><strong>{{localize "GOT.Encounters.Winner"}}:</strong> {{lastPass.winner}}</div>
+      <div><strong>{{localize "GOT.Encounters.Points"}}:</strong> {{lastPass.points}}</div>
+    </div>
+  {{/if}}
+</form>

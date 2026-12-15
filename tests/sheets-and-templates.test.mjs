@@ -1,0 +1,57 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { resolve, dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+function walkHbs(dir) {
+  const results = [];
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry);
+    if (statSync(full).isDirectory()) {
+      results.push(...walkHbs(full));
+    } else if (entry.endsWith(".hbs")) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+function resolveKey(obj, dotPath) {
+  return dotPath.split(".").reduce((acc, part) => (acc && part in acc ? acc[part] : undefined), obj);
+}
+
+test("all expected Handlebars templates exist and are non-empty", () => {
+  const expected = [
+    "templates/actors/character-sheet.hbs",
+    "templates/actors/house-sheet.hbs",
+    "templates/actors/unit-sheet.hbs",
+    "templates/actors/mount-sheet.hbs",
+    "templates/items/item-sheet.hbs",
+    "templates/chat/roll-card.hbs",
+    "templates/dialogs/roll-dialog.hbs"
+  ];
+  for (const rel of expected) {
+    const content = readFileSync(resolve(ROOT, rel), "utf8");
+    assert.ok(content.trim().length > 0, `Template is empty: ${rel}`);
+  }
+});
+
+test("every localize key used in .hbs templates resolves in both pt-BR and en", () => {
+  const ptBR = JSON.parse(readFileSync(resolve(ROOT, "lang/pt-BR.json"), "utf8"));
+  const en = JSON.parse(readFileSync(resolve(ROOT, "lang/en.json"), "utf8"));
+
+  const files = walkHbs(resolve(ROOT, "templates"));
+  const pattern = /localize\s+["'](GOT\.[^"']+)["']/g;
+
+  for (const file of files) {
+    const content = readFileSync(file, "utf8");
+    for (const match of content.matchAll(pattern)) {
+      const key = match[1];
+      assert.ok(resolveKey(ptBR, key), `Missing pt-BR key ${key} used in ${file}`);
+      assert.ok(resolveKey(en, key), `Missing en key ${key} used in ${file}`);
+    }
+  }
+});
