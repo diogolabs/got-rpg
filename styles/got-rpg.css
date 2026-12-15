@@ -80,6 +80,10 @@
   color: var(--got-text);
 }
 
+.got-rpg.sheet .tab:not(.active) {
+  display: none;
+}
+
 .got-abilities-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));

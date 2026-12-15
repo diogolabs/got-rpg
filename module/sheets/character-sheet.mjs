@@ -1,5 +1,6 @@
 import { GOT_CONFIG } from "../config.mjs";
 import { evaluateWeaponDamage } from "../rolls/roll-math.mjs";
+import { normalizeCharacterSubmitData } from "./sheet-helpers.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -46,6 +47,7 @@ export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     const context = await super._prepareContext(options);
     const system = this.actor.system;
 
+    context.actor = this.actor;
     context.system = system;
     context.tabs = this._prepareTabs("primary");
 
@@ -102,6 +104,11 @@ export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     context.currentDispositionDr = GOT_CONFIG.DISPOSITIONS[system.intrigue.disposition]?.dr ?? 4;
 
     return context;
+  }
+
+  _processFormData(event, form, formData) {
+    const submitData = super._processFormData(event, form, formData);
+    return normalizeCharacterSubmitData(submitData);
   }
 
   static async #onRollAbility(event, target) {

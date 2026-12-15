@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { normalizeCharacterSubmitData } from "../module/sheets/sheet-helpers.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -52,6 +53,56 @@ test("every localize key used in .hbs templates resolves in both pt-BR and en", 
       const key = match[1];
       assert.ok(resolveKey(ptBR, key), `Missing pt-BR key ${key} used in ${file}`);
       assert.ok(resolveKey(en, key), `Missing en key ${key} used in ${file}`);
+    }
+  }
+});
+
+test("normalizeCharacterSubmitData converts indexed specialty objects into ordered arrays", () => {
+  const submitData = {
+    name: "Jon Snow",
+    system: {
+      abilities: {
+        fighting: {
+          rank: 4,
+          specialties: {
+            "1": { key: "longBlades", rank: 2 },
+            "0": { key: "brawling", rank: 1 }
+          }
+        },
+        athletics: {
+          rank: 3,
+          specialties: [{ key: "run", label: "", rank: 1 }]
+        }
+      }
+    }
+  };
+
+  const normalized = normalizeCharacterSubmitData(submitData);
+  assert.deepEqual(normalized.system.abilities.fighting.specialties, [
+    { key: "brawling", label: "", rank: 1 },
+    { key: "longBlades", label: "", rank: 2 }
+  ]);
+  assert.deepEqual(normalized.system.abilities.athletics.specialties, [
+    { key: "run", label: "", rank: 1 }
+  ]);
+  assert.equal(normalized.name, "Jon Snow");
+  assert.equal(normalized.system.abilities.fighting.rank, 4);
+});
+
+test("character-sheet.hbs includes data-action='tab' on .got-tabs links", () => {
+  const content = readFileSync(resolve(ROOT, "templates/actors/character-sheet.hbs"), "utf8");
+  const navMatch = content.match(/<nav class="got-tabs[\s\S]*?<\/nav>/);
+  assert.ok(navMatch, "Expected .got-tabs nav in character-sheet.hbs");
+  assert.match(navMatch[0], /<a[^>]*data-action="tab"[^>]*>/);
+});
+
+test("every template with data-edit='img' also includes data-action='editImage'", () => {
+  const files = walkHbs(resolve(ROOT, "templates"));
+  for (const file of files) {
+    const content = readFileSync(file, "utf8");
+    const imgTags = content.match(/<img[^>]*data-edit="img"[^>]*>/g) ?? [];
+    for (const tag of imgTags) {
+      assert.match(tag, /data-action="editImage"/, `Missing data-action="editImage" in ${file}: ${tag}`);
     }
   }
 });

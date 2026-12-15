@@ -24,6 +24,7 @@ export class MountSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     const system = this.actor.system;
+    context.actor = this.actor;
     context.system = system;
     context.abilities = Object.entries(system.abilities).map(([key, rank]) => ({
       key,

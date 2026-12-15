@@ -20,6 +20,7 @@ export class GotItemSheetV2 extends HandlebarsApplicationMixin(ItemSheetV2) {
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     const system = this.item.system;
+    context.item = this.item;
     context.system = system;
     context.type = this.item.type;
     context.typeLabel = game.i18n.localize(`TYPES.Item.${this.item.type}`);
