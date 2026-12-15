@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { normalizeCharacterSubmitData } from "../module/sheets/sheet-helpers.mjs";
+import { buildCoatOfArmsSvg, randomHeraldryConfig } from "../module/sheets/heraldry-svg.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -116,4 +117,36 @@ test("marble theme assets and stylesheet are present and registered in system.js
 
   const svg = readFileSync(resolve(ROOT, "assets/textures/marble.svg"), "utf8");
   assert.match(svg, /<svg[\s\S]*<\/svg>/);
+});
+
+test("buildCoatOfArmsSvg produces valid SVG and randomHeraldryConfig returns valid keys", () => {
+  const cfg = randomHeraldryConfig();
+  const svg = buildCoatOfArmsSvg(cfg);
+  assert.match(svg, /^<svg[^>]*>[\s\S]*<\/svg>$/);
+  assert.match(svg, /clip-path="url\(#got-shield-clip\)"/);
+});
+
+test("character-sheet.hbs has createItem '+' buttons for all item sections", () => {
+  const content = readFileSync(resolve(ROOT, "templates/actors/character-sheet.hbs"), "utf8");
+  for (const type of ["weapon", "armor", "benefit", "drawback", "equipment", "poison"]) {
+    assert.match(
+      content,
+      new RegExp(`data-action="createItem"[^>]*data-type="${type}"`),
+      `Missing createItem button for ${type} in character-sheet.hbs`
+    );
+  }
+});
+
+test("house-sheet.hbs has editCoatOfArms, labeled Base/Mod resources, and createItem buttons", () => {
+  const content = readFileSync(resolve(ROOT, "templates/actors/house-sheet.hbs"), "utf8");
+  assert.match(content, /data-action="editCoatOfArms"/);
+  assert.match(content, /GOT\.Sheets\.House\.Base/);
+  assert.match(content, /GOT\.Sheets\.House\.Mod/);
+  for (const type of ["holding", "event"]) {
+    assert.match(
+      content,
+      new RegExp(`data-action="createItem"[^>]*data-type="${type}"`),
+      `Missing createItem button for ${type} in house-sheet.hbs`
+    );
+  }
 });

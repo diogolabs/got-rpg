@@ -1,0 +1,56 @@
+<div class="got-heraldry-dialog-body">
+  <div class="got-heraldry-layout">
+    <div class="got-heraldry-preview">
+      {{{svgPreview}}}
+    </div>
+    <div class="got-heraldry-controls">
+      <label class="got-field">
+        <span>{{localize "GOT.Heraldry.Shield"}}</span>
+        <select data-heraldry-field="shield">
+          {{#each shields}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </label>
+      <label class="got-field">
+        <span>{{localize "GOT.Heraldry.Division"}}</span>
+        <select data-heraldry-field="division">
+          {{#each divisions}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </label>
+      <label class="got-field">
+        <span>{{localize "GOT.Heraldry.Ordinary"}}</span>
+        <select data-heraldry-field="ordinary">
+          {{#each ordinaries}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </label>
+      <label class="got-field">
+        <span>{{localize "GOT.Heraldry.Charge"}}</span>
+        <select data-heraldry-field="charge">
+          {{#each charges}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </label>
+      <label class="got-field">
+        <span>{{localize "GOT.Heraldry.PrimaryColor"}}</span>
+        <select data-heraldry-field="primaryColor">
+          {{#each tincturesPrimary}}<option value="{{hex}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </label>
+      <label class="got-field">
+        <span>{{localize "GOT.Heraldry.SecondaryColor"}}</span>
+        <select data-heraldry-field="secondaryColor">
+          {{#each tincturesSecondary}}<option value="{{hex}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </label>
+      <label class="got-field">
+        <span>{{localize "GOT.Heraldry.ChargeColor"}}</span>
+        <select data-heraldry-field="chargeColor">
+          {{#each tincturesCharge}}<option value="{{hex}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </label>
+    </div>
+  </div>
+  <footer class="got-heraldry-actions">
+    <button type="button" data-action="randomize"><i class="fa-solid fa-shuffle"></i> {{localize "GOT.Heraldry.Randomize"}}</button>
+    <button type="button" data-action="chooseFile"><i class="fa-solid fa-folder-open"></i> {{localize "GOT.Heraldry.ChooseFile"}}</button>
+    <button type="button" class="got-primary-btn" data-action="apply"><i class="fa-solid fa-check"></i> {{localize "GOT.Heraldry.Apply"}}</button>
+  </footer>
+</div>

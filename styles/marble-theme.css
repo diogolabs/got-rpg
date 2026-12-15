@@ -254,3 +254,21 @@ body.got-theme-marble .got-die.discarded {
   color: var(--got-text-muted);
   opacity: 0.7;
 }
+
+body.got-theme-marble .got-section-header {
+  border-bottom-color: var(--got-gold);
+}
+
+body.got-theme-marble .got-resource-header {
+  border-bottom-color: rgba(184, 146, 70, 0.45);
+}
+
+body.got-theme-marble .got-heraldry-preview {
+  background: rgba(250, 247, 240, 0.85);
+}
+
+body.got-theme-marble .got-primary-btn {
+  background: linear-gradient(180deg, #8b2323 0%, #681616 100%);
+  color: #fbf7ee;
+  border-color: var(--got-gold);
+}

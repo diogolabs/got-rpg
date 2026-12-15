@@ -1,5 +1,6 @@
 import { GOT_CONFIG } from "../config.mjs";
 import { GotRoll } from "../rolls/got-roll.mjs";
+import { HeraldryCreatorV2 } from "./heraldry-creator.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -12,6 +13,8 @@ export class HouseSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     form: { submitOnChange: true },
     actions: {
       rollFortune: HouseSheetV2.#onRollFortune,
+      editCoatOfArms: HouseSheetV2.#onEditCoatOfArms,
+      createItem: HouseSheetV2.#onCreateItem,
       editItem: HouseSheetV2.#onEditItem,
       deleteItem: HouseSheetV2.#onDeleteItem
     }
@@ -50,6 +53,18 @@ export class HouseSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
       difficulty: 9
     });
     return roll.execute(this.actor);
+  }
+
+  static #onEditCoatOfArms() {
+    new HeraldryCreatorV2({ actor: this.actor }).render(true);
+  }
+
+  static async #onCreateItem(_event, target) {
+    const type = target.dataset.type;
+    if (!type) return;
+    const name = game.i18n.localize(`TYPES.Item.${type}`);
+    const [created] = await this.actor.createEmbeddedDocuments("Item", [{ name, type }]);
+    created?.sheet.render(true);
   }
 
   static #onEditItem(_event, target) {

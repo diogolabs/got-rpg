@@ -16,6 +16,7 @@ export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
       rollSpecialty: CharacterSheetV2.#onRollSpecialty,
       addSpecialty: CharacterSheetV2.#onAddSpecialty,
       deleteSpecialty: CharacterSheetV2.#onDeleteSpecialty,
+      createItem: CharacterSheetV2.#onCreateItem,
       editItem: CharacterSheetV2.#onEditItem,
       deleteItem: CharacterSheetV2.#onDeleteItem,
       cycleWeaponEquip: CharacterSheetV2.#onCycleWeaponEquip,
@@ -138,6 +139,14 @@ export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     const current = foundry.utils.deepClone(this.actor.system.abilities[abilityKey]?.specialties ?? []);
     current.splice(index, 1);
     await this.actor.update({ [`system.abilities.${abilityKey}.specialties`]: current });
+  }
+
+  static async #onCreateItem(_event, target) {
+    const type = target.dataset.type;
+    if (!type) return;
+    const name = game.i18n.localize(`TYPES.Item.${type}`);
+    const [created] = await this.actor.createEmbeddedDocuments("Item", [{ name, type }]);
+    created?.sheet.render(true);
   }
 
   static #onEditItem(_event, target) {

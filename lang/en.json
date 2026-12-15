@@ -32,6 +32,7 @@
       "Edit": "Edit",
       "Delete": "Delete",
       "Add": "Add",
+      "New": "New",
       "Difficulty": "Difficulty",
       "DegreesOfSuccess": "Degrees of Success",
       "Failure": "Failure",
@@ -106,6 +107,10 @@
         "Liege": "Liege",
         "Motto": "Motto",
         "Resources": "House Resources",
+        "Base": "Base",
+        "Mod": "Mod.",
+        "Total": "Total",
+        "EditCoatOfArms": "Create / Edit House Coat of Arms",
         "Holdings": "Holdings",
         "Events": "Historical Events",
         "RollFortune": "Roll House Fortune"
@@ -369,6 +374,65 @@
       "ResolveAttack": "Resolve Unit Attack",
       "NetDamage": "Net Damage",
       "RemainingHealth": "Remaining Health"
+    },
+    "Heraldry": {
+      "Title": "House Coat of Arms Creator",
+      "Shield": "Shield Shape",
+      "Division": "Field Division",
+      "Ordinary": "Ordinary",
+      "Charge": "Charge / Emblem",
+      "PrimaryColor": "Primary Tincture",
+      "SecondaryColor": "Secondary Tincture",
+      "ChargeColor": "Charge Tincture",
+      "Randomize": "Randomize",
+      "ChooseFile": "Choose Image",
+      "Apply": "Apply Coat of Arms",
+      "Shields": {
+        "heater": "Heater",
+        "round": "Round",
+        "kite": "Kite",
+        "pavise": "Pavise"
+      },
+      "Divisions": {
+        "plain": "Plain",
+        "perPale": "Per Pale (Vertical)",
+        "perFess": "Per Fess (Horizontal)",
+        "quarterly": "Quarterly",
+        "perBend": "Per Bend (Diagonal)",
+        "perChevron": "Per Chevron"
+      },
+      "Ordinaries": {
+        "none": "None",
+        "pale": "Pale (Vertical Band)",
+        "fess": "Fess (Horizontal Band)",
+        "cross": "Cross",
+        "saltire": "Saltire",
+        "chevron": "Chevron",
+        "bordure": "Bordure"
+      },
+      "Charges": {
+        "none": "None",
+        "wolf": "Direwolf",
+        "dragon": "Dragon",
+        "lion": "Lion",
+        "stag": "Stag",
+        "kraken": "Kraken",
+        "crown": "Crown",
+        "sun": "Sun",
+        "tower": "Tower",
+        "swords": "Crossed Swords",
+        "star": "Star"
+      },
+      "Tinctures": {
+        "gules": "Gules (Red)",
+        "azure": "Azure (Blue)",
+        "sable": "Sable (Black)",
+        "vert": "Vert (Green)",
+        "purpure": "Purpure (Purple)",
+        "or": "Or (Gold)",
+        "argent": "Argent (Silver)",
+        "tenne": "Tenne (Copper)"
+      }
     }
   }
 }

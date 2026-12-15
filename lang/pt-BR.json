@@ -32,6 +32,7 @@
       "Edit": "Editar",
       "Delete": "Excluir",
       "Add": "Adicionar",
+      "New": "Novo",
       "Difficulty": "Dificuldade",
       "DegreesOfSuccess": "Graus de Sucesso",
       "Failure": "Falha",
@@ -106,6 +107,10 @@
         "Liege": "Suserano",
         "Motto": "Lema",
         "Resources": "Recursos da Casa",
+        "Base": "Base",
+        "Mod": "Mod.",
+        "Total": "Total",
+        "EditCoatOfArms": "Criar / Editar Brasão da Casa",
         "Holdings": "Posses",
         "Events": "Eventos Históricos",
         "RollFortune": "Rolar Fortuna da Casa"
@@ -369,6 +374,65 @@
       "ResolveAttack": "Resolver Ataque de Unidade",
       "NetDamage": "Dano Líquido",
       "RemainingHealth": "Saúde Restante"
+    },
+    "Heraldry": {
+      "Title": "Criador de Brasão da Casa",
+      "Shield": "Formato do Escudo",
+      "Division": "Divisão do Campo",
+      "Ordinary": "Peça Heráldica",
+      "Charge": "Símbolo / Carga",
+      "PrimaryColor": "Cor Primária",
+      "SecondaryColor": "Cor Secundária",
+      "ChargeColor": "Cor do Símbolo",
+      "Randomize": "Aleatório",
+      "ChooseFile": "Escolher Imagem",
+      "Apply": "Aplicar Brasão",
+      "Shields": {
+        "heater": "Escudo Clássico",
+        "round": "Redondo",
+        "kite": "Gota (Normando)",
+        "pavise": "Pavês"
+      },
+      "Divisions": {
+        "plain": "Liso",
+        "perPale": "Partido (Vertical)",
+        "perFess": "Cortado (Horizontal)",
+        "quarterly": "Esquartelado",
+        "perBend": "Fendido (Diagonal)",
+        "perChevron": "Em Asna"
+      },
+      "Ordinaries": {
+        "none": "Nenhuma",
+        "pale": "Pala (Faixa Vertical)",
+        "fess": "Faixa (Horizontal)",
+        "cross": "Cruz",
+        "saltire": "Sautor (X)",
+        "chevron": "Asna",
+        "bordure": "Bordadura"
+      },
+      "Charges": {
+        "none": "Nenhum",
+        "wolf": "Lobo",
+        "dragon": "Dragão",
+        "lion": "Leão",
+        "stag": "Cervo",
+        "kraken": "Lula Gigante",
+        "crown": "Coroa",
+        "sun": "Sol",
+        "tower": "Torre",
+        "swords": "Espadas Cruzadas",
+        "star": "Estrela"
+      },
+      "Tinctures": {
+        "gules": "Goles (Vermelho)",
+        "azure": "Blau (Azul)",
+        "sable": "Sable (Preto)",
+        "vert": "Sinople (Verde)",
+        "purpure": "Púrpura",
+        "or": "Ouro (Dourado)",
+        "argent": "Prata (Branco)",
+        "tenne": "Laranja (Cobre)"
+      }
     }
   }
 }
