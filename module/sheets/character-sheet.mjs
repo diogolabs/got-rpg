@@ -5,21 +5,55 @@ import { normalizeCharacterSubmitData } from "./sheet-helpers.mjs";
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
 
+function buildCountdownTrack(current, max) {
+  const cur = Number(current ?? 0);
+  const cap = Number(max ?? 0);
+  const cells = [];
+  for (let n = 21; n >= 1; n--) {
+    cells.push({
+      value: n,
+      active: n <= cur,
+      current: n === cur,
+      exceedsMax: n > cap
+    });
+  }
+  return cells;
+}
+
+function buildPenaltyBoxes(current, suffix = "") {
+  const cur = Number(current ?? 0);
+  const boxes = [];
+  for (let n = 1; n <= 7; n++) {
+    boxes.push({
+      value: n,
+      label: `-${n}${suffix}`,
+      checked: n <= cur
+    });
+  }
+  return boxes;
+}
+
 export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   #addingSpecialtyFor = null;
 
   static DEFAULT_OPTIONS = {
     classes: ["got-rpg", "sheet", "actor", "character"],
-    position: { width: 820, height: 720 },
+    position: { width: 980, height: 820 },
     window: { resizable: true },
     form: { submitOnChange: true },
     actions: {
       rollAbility: CharacterSheetV2.#onRollAbility,
       rollSpecialty: CharacterSheetV2.#onRollSpecialty,
+      rollWeapon: CharacterSheetV2.#onRollWeapon,
       openAddSpecialty: CharacterSheetV2.#onOpenAddSpecialty,
       saveSpecialty: CharacterSheetV2.#onSaveSpecialty,
       cancelAddSpecialty: CharacterSheetV2.#onCancelAddSpecialty,
       deleteSpecialty: CharacterSheetV2.#onDeleteSpecialty,
+      setHealth: CharacterSheetV2.#onSetHealth,
+      setComposure: CharacterSheetV2.#onSetComposure,
+      setFrustration: CharacterSheetV2.#onSetFrustration,
+      setInjuries: CharacterSheetV2.#onSetInjuries,
+      setWounds: CharacterSheetV2.#onSetWounds,
       createItem: CharacterSheetV2.#onCreateItem,
       editItem: CharacterSheetV2.#onEditItem,
       deleteItem: CharacterSheetV2.#onDeleteItem,
@@ -38,12 +72,10 @@ export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   static TABS = {
     primary: {
       tabs: [
-        { id: "main", label: "GOT.Sheets.Tabs.Main" },
-        { id: "combat", label: "GOT.Sheets.Tabs.Combat" },
-        { id: "equipment", label: "GOT.Sheets.Tabs.Equipment" },
-        { id: "bio", label: "GOT.Sheets.Tabs.BioAppearance" }
+        { id: "front", label: "GOT.Sheets.Tabs.FrontPage" },
+        { id: "back", label: "GOT.Sheets.Tabs.BackPage" }
       ],
-      initial: "main"
+      initial: "front"
     }
   };
 
@@ -65,6 +97,7 @@ export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
           label: game.i18n.localize(cfg.label),
           rank: data.rank,
           modifier: data.modifier,
+          isLanguage: key === "language",
           isAddingSpecialty: this.#addingSpecialtyFor === key,
           specialties: specList.map((s, idx) => ({
             ...s,
@@ -76,13 +109,27 @@ export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
       })
       .sort((a, b) => a.label.localeCompare(b.label, lang));
 
-    context.houses = (game.actors?.contents ?? [])
-      .filter((a) => a.type === "house")
-      .map((h) => ({
-        uuid: h.uuid,
-        name: h.name,
-        selected: h.uuid === system.house
-      }));
+    const houseActors = (game.actors?.contents ?? []).filter((a) => a.type === "house");
+    context.houses = houseActors.map((h) => ({
+      uuid: h.uuid,
+      name: h.name,
+      selected: h.uuid === system.house
+    }));
+
+    const selectedHouse = houseActors.find((h) => h.uuid === system.house) ?? null;
+    context.linkedHouse = selectedHouse
+      ? {
+          name: selectedHouse.name,
+          img: selectedHouse.img,
+          motto: selectedHouse.system?.motto ?? ""
+        }
+      : null;
+
+    context.composureTrack = buildCountdownTrack(system.intrigue.composure.value, system.intrigue.composure.max);
+    context.healthTrack = buildCountdownTrack(system.combat.health.value, system.combat.health.max);
+    context.frustrationBoxes = buildPenaltyBoxes(system.intrigue.frustration, "D");
+    context.injuryBoxes = buildPenaltyBoxes(system.combat.injuries, "");
+    context.woundBoxes = buildPenaltyBoxes(system.combat.wounds, "D");
 
     const items = this.actor.items.contents;
     context.weapons = items
@@ -90,11 +137,29 @@ export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
       .map((w) => {
         const isAdaptable = w.system.qualities.includes("adaptable");
         const isTwoHanded = w.system.equippedState === "twoHanded";
+        const abData = system.abilities[w.system.abilityKey] ?? { rank: 2, modifier: 0, specialties: [] };
+        const pool = Number(abData.rank ?? 2) + Number(abData.modifier ?? 0);
+        const spec = w.system.specialtyKey
+          ? (abData.specialties ?? []).find(
+              (s) => s.key === w.system.specialtyKey || s.label === w.system.specialtyKey
+            )
+          : null;
+        const bonus = Number(spec?.rank ?? 0);
+        const testLabel = bonus > 0 ? `${pool}D+${bonus}B` : `${pool}D`;
+        const qualitiesText = (w.system.qualities ?? [])
+          .map((q) => {
+            const labelKey = GOT_CONFIG.WEAPON_QUALITIES[q]?.label;
+            return labelKey ? game.i18n.localize(labelKey) : q;
+          })
+          .join(", ");
+
         return {
           id: w.id,
           name: w.name,
           img: w.img,
           system: w.system,
+          testLabel,
+          qualitiesText,
           equippedLabel: game.i18n.localize(GOT_CONFIG.EQUIPPED_STATES[w.system.equippedState]?.label ?? ""),
           computedDamage: evaluateWeaponDamage(w.system.damageFormula, system.abilities, {
             isAdaptable,
@@ -136,6 +201,14 @@ export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     return this.actor.rollAbility(abilityKey, index, { showDialog: event.shiftKey });
   }
 
+  static async #onRollWeapon(event, target) {
+    const item = this.actor.items.get(target.dataset.itemId);
+    if (!item) return null;
+    return this.actor.rollAbility(item.system.abilityKey || "fighting", item.system.specialtyKey || null, {
+      showDialog: event.shiftKey
+    });
+  }
+
   static #onOpenAddSpecialty(_event, target) {
     this.#addingSpecialtyFor = target.dataset.ability ?? null;
     this.render();
@@ -168,6 +241,46 @@ export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     const current = foundry.utils.deepClone(this.actor.system.abilities[abilityKey]?.specialties ?? []);
     current.splice(index, 1);
     await this.actor.update({ [`system.abilities.${abilityKey}.specialties`]: current });
+  }
+
+  static async #onSetHealth(_event, target) {
+    const clicked = Number(target.dataset.value);
+    if (!Number.isFinite(clicked)) return;
+    const current = Number(this.actor.system.combat.health.value ?? 0);
+    const next = current === clicked ? Math.max(0, clicked - 1) : clicked;
+    await this.actor.update({ "system.combat.health.value": next });
+  }
+
+  static async #onSetComposure(_event, target) {
+    const clicked = Number(target.dataset.value);
+    if (!Number.isFinite(clicked)) return;
+    const current = Number(this.actor.system.intrigue.composure.value ?? 0);
+    const next = current === clicked ? Math.max(0, clicked - 1) : clicked;
+    await this.actor.update({ "system.intrigue.composure.value": next });
+  }
+
+  static async #onSetFrustration(_event, target) {
+    const clicked = Number(target.dataset.value);
+    if (!Number.isFinite(clicked)) return;
+    const current = Number(this.actor.system.intrigue.frustration ?? 0);
+    const next = current === clicked ? Math.max(0, clicked - 1) : clicked;
+    await this.actor.update({ "system.intrigue.frustration": next });
+  }
+
+  static async #onSetInjuries(_event, target) {
+    const clicked = Number(target.dataset.value);
+    if (!Number.isFinite(clicked)) return;
+    const current = Number(this.actor.system.combat.injuries ?? 0);
+    const next = current === clicked ? Math.max(0, clicked - 1) : clicked;
+    await this.actor.update({ "system.combat.injuries": next });
+  }
+
+  static async #onSetWounds(_event, target) {
+    const clicked = Number(target.dataset.value);
+    if (!Number.isFinite(clicked)) return;
+    const current = Number(this.actor.system.combat.wounds ?? 0);
+    const next = current === clicked ? Math.max(0, clicked - 1) : clicked;
+    await this.actor.update({ "system.combat.wounds": next });
   }
 
   static async #onCreateItem(_event, target) {

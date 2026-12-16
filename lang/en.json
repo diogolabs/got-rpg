@@ -54,6 +54,8 @@
     "Sheets": {
       "Tabs": {
         "Main": "Main Sheet",
+        "FrontPage": "Page 1 (Front)",
+        "BackPage": "Page 2 (Back)",
         "Abilities": "Abilities",
         "Combat": "Combat",
         "Intrigue": "Intrigue",
@@ -63,37 +65,60 @@
         "BioAppearance": "Biography & Appearance"
       },
       "Character": {
+        "Name": "Name",
         "House": "House",
         "Age": "Age",
         "Gender": "Gender",
         "Player": "Player",
         "Destiny": "Destiny",
+        "DestinyPoints": "Destiny Points",
         "Glory": "Glory",
         "Experience": "Experience",
+        "ExperienceSpent": "Spent",
         "Motto": "Description / Motto",
         "OtherLanguages": "Other Languages",
         "SpecialtyName": "Specialty Name",
         "BonusDiceShort": "Bonus Dice (B)",
-        "NoSpecialties": "—"
+        "NoSpecialties": "—",
+        "RankShort": "Rank",
+        "Ability": "Ability",
+        "Specialties": "Specialties",
+        "QualitiesAndDrawbacks": "Qualities & Drawbacks",
+        "CoatOfArmsAndMotto": "Coat of Arms & Motto",
+        "HouseMottoPlaceholder": "House Motto..."
       },
       "Combat": {
         "Health": "Health",
-        "Defense": "Defense",
+        "Defense": "Combat Defense",
         "ArmorRating": "Armor Rating",
+        "ArmorValue": "Rating",
         "Movement": "Movement",
+        "Sprint": "Sprint",
         "Injuries": "Injuries",
         "Wounds": "Wounds",
         "Fatigue": "Fatigue",
-        "Weapons": "Weapons",
+        "Weapons": "Weapons / Attacks",
+        "WeaponAttack": "Weapon / Attack",
+        "WeaponTest": "Test",
+        "WeaponQualities": "Qualities",
         "Armors": "Armor",
-        "Damage": "Damage"
+        "Damage": "Damage",
+        "FormulaDefense": "Agility+Athletics+Awareness +Defense Bonus - Armor Penalty",
+        "FormulaHealth": "Endurance x 3",
+        "FormulaMovement": "4m+1m / 2B in Run",
+        "FormulaSprint": "Movement x 4",
+        "LimitEnduranceLte": "≤ Endurance",
+        "LimitEnduranceLt": "< Endurance"
       },
       "Intrigue": {
         "Composure": "Composure",
         "Defense": "Intrigue Defense",
         "Victories": "Victories",
         "Frustration": "Frustration",
-        "Disposition": "Disposition"
+        "Disposition": "Disposition",
+        "FormulaDefense": "Cunning+Awareness+Status",
+        "FormulaComposure": "Will x 3",
+        "LimitWillLt": "< Will"
       },
       "Qualities": {
         "Benefits": "Benefits",
@@ -103,6 +128,11 @@
         "Gold": "Gold Dragons",
         "Silver": "Silver Stags",
         "Copper": "Copper Pennies",
+        "GoldShort": "GD",
+        "SilverShort": "SS",
+        "CopperShort": "CP",
+        "Money": "Coin",
+        "PersonalEquipment": "Personal Equipment",
         "Items": "Equipment",
         "Poisons": "Poisons",
         "Possessions": "Possessions"

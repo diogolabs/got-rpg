@@ -151,13 +151,17 @@ test("house-sheet.hbs has editCoatOfArms, labeled Base/Mod resources, and create
   }
 });
 
-test("character-sheet.hbs uses 4 tabs (main, combat, equipment, bio) and inline specialty editor", () => {
+test("character-sheet.hbs uses 2-page Stitch folio tabs (front, back), trackers, and inline specialty editor", () => {
+  const sys = JSON.parse(readFileSync(resolve(ROOT, "system.json"), "utf8"));
+  assert.ok(sys.styles.includes("styles/character-sheet.css"), "system.json must include styles/character-sheet.css");
+
   const content = readFileSync(resolve(ROOT, "templates/actors/character-sheet.hbs"), "utf8");
-  for (const tab of ["main", "combat", "equipment", "bio"]) {
+  for (const tab of ["front", "back"]) {
     assert.match(content, new RegExp(`data-tab="${tab}"`), `Missing tab ${tab} in character-sheet.hbs`);
   }
-  assert.match(content, /data-action="openAddSpecialty"/);
-  assert.match(content, /data-action="saveSpecialty"/);
+  for (const action of ["openAddSpecialty", "saveSpecialty", "setHealth", "setComposure", "setFrustration", "setInjuries", "setWounds", "rollWeapon"]) {
+    assert.match(content, new RegExp(`data-action="${action}"`), `Missing action ${action} in character-sheet.hbs`);
+  }
   assert.match(content, /data-specialty-name/);
   assert.match(content, /data-specialty-rank/);
 });

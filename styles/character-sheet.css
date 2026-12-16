@@ -1,0 +1,1279 @@
+/* ==========================================================================
+   Guerra dos Tronos RPG — Character Sheet (Stitch Parchment Folio Layout)
+   Scoped to .got-rpg.sheet.character so other sheets remain unaffected.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Imprima&family=Source+Code+Pro:wght@600&display=swap");
+
+.got-rpg.sheet.character {
+  --folio-crimson: #64140E;
+  --folio-crimson-hover: #7D1B13;
+  --folio-bronze: #B87D4B;
+  --folio-bronze-hover: #C88C59;
+  --folio-bronze-dark: #693B0F;
+  --folio-cream: #F4E6C8;
+  --folio-well: #FEEFD1;
+  --folio-ruled: #EFE1C3;
+  --folio-ink: #211B08;
+  --folio-ink-muted: #4F4630;
+  --folio-white: #FFFFFF;
+
+  --folio-font-display: "Cinzel", "Modesto Condensed", Georgia, serif;
+  --folio-font-body: "Imprima", "Signika", sans-serif;
+  --folio-font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.got-rpg.sheet.character .window-content {
+  padding: 0;
+  background: var(--folio-ink);
+  color: var(--folio-ink);
+}
+
+.got-rpg.sheet.character .got-folio-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: 8px;
+  padding: 8px;
+  background: #1B150D;
+  font-family: var(--folio-font-body);
+  color: var(--folio-ink);
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   Top Utility & Page Navigation Bar
+   -------------------------------------------------------------------------- */
+.got-rpg.sheet.character .got-folio-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--folio-cream);
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  flex: 0 0 auto;
+}
+
+.got-rpg.sheet.character .got-folio-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--folio-font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--folio-crimson);
+  text-transform: uppercase;
+}
+
+.got-rpg.sheet.character .got-folio-nav.got-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.got-rpg.sheet.character .got-folio-nav.got-tabs .item,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-nav.got-tabs .item {
+  padding: 4px 12px;
+  background: var(--folio-well);
+  color: var(--folio-ink);
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 4px;
+  font-family: var(--folio-font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  text-decoration: none;
+  transition: background-color 100ms ease-out, color 100ms ease-out;
+}
+
+.got-rpg.sheet.character .got-folio-nav.got-tabs .item:hover,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-nav.got-tabs .item:hover {
+  background: var(--folio-bronze);
+  color: var(--folio-ink);
+  border-color: var(--folio-bronze-dark);
+}
+
+.got-rpg.sheet.character .got-folio-nav.got-tabs .item.active,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-nav.got-tabs .item.active {
+  background: var(--folio-crimson);
+  color: var(--folio-white);
+  border-color: var(--folio-bronze-dark);
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   Scrollable Parchment Folio Container
+   -------------------------------------------------------------------------- */
+.got-rpg.sheet.character .got-folio-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 2px 4px 0;
+  container-type: inline-size;
+}
+
+.got-rpg.sheet.character .got-folio-page {
+  background-color: var(--folio-cream);
+  background-image: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(254, 239, 209, 0.58) 0%,
+    rgba(244, 230, 200, 0.28) 68%,
+    rgba(105, 59, 15, 0.18) 100%
+  );
+  border: 2px solid var(--folio-bronze-dark);
+  border-radius: 4px;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.45),
+    inset 0 0 32px rgba(105, 59, 15, 0.24);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--folio-ink);
+}
+
+.got-rpg.sheet.character .got-folio-page:not(.active) {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Base Form Controls Inside Parchment Folio (overrides Foundry & Marble)
+   -------------------------------------------------------------------------- */
+.got-rpg.sheet.character .got-folio-page input[type="text"],
+.got-rpg.sheet.character .got-folio-page input[type="number"],
+.got-rpg.sheet.character .got-folio-page select,
+.got-rpg.sheet.character .got-folio-page textarea,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-page input[type="text"],
+body.got-theme-marble .got-rpg.sheet.character .got-folio-page input[type="number"],
+body.got-theme-marble .got-rpg.sheet.character .got-folio-page select,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-page textarea {
+  background: transparent;
+  color: var(--folio-ink);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  font-family: var(--folio-font-body);
+  font-size: 13px;
+  height: auto;
+  min-height: 0;
+  line-height: 1.3;
+  box-sizing: border-box;
+}
+
+.got-rpg.sheet.character .got-folio-page input:focus,
+.got-rpg.sheet.character .got-folio-page select:focus,
+.got-rpg.sheet.character .got-folio-page textarea:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--folio-crimson);
+}
+
+.got-rpg.sheet.character .got-folio-page button,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-page button {
+  box-shadow: none;
+  min-height: 0;
+  line-height: 1.2;
+}
+
+/* --------------------------------------------------------------------------
+   Grid & Layout Utilities
+   -------------------------------------------------------------------------- */
+.got-rpg.sheet.character .got-folio-grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.got-rpg.sheet.character .got-folio-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.got-rpg.sheet.character .got-gap-xs { gap: 4px; }
+.got-rpg.sheet.character .got-gap-sm { gap: 8px; }
+.got-rpg.sheet.character .got-align-start { align-items: start; }
+.got-rpg.sheet.character .got-align-center { align-items: center; }
+
+.got-rpg.sheet.character .got-col-3 { grid-column: span 3; }
+.got-rpg.sheet.character .got-col-4 { grid-column: span 4; }
+.got-rpg.sheet.character .got-col-5 { grid-column: span 5; }
+.got-rpg.sheet.character .got-col-6 { grid-column: span 6; }
+.got-rpg.sheet.character .got-col-7 { grid-column: span 7; }
+.got-rpg.sheet.character .got-col-9 { grid-column: span 9; }
+
+.got-rpg.sheet.character .got-flex-1 { flex: 1 1 auto; }
+.got-rpg.sheet.character .got-nowrap { white-space: nowrap; }
+.got-rpg.sheet.character .got-text-center { text-align: center; }
+.got-rpg.sheet.character .got-mono { font-family: var(--folio-font-mono); font-weight: 600; }
+
+.got-rpg.sheet.character .got-folio-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.got-rpg.sheet.character .got-folio-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.got-rpg.sheet.character .got-folio-stack-xs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Headers (Page 1 & Page 2)
+   -------------------------------------------------------------------------- */
+.got-rpg.sheet.character .got-folio-header-p1 {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr) 168px;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--folio-bronze-dark);
+  padding-bottom: 12px;
+}
+
+.got-rpg.sheet.character .got-folio-portrait {
+  width: 82px;
+  height: 92px;
+  object-fit: cover;
+  border: 2px solid var(--folio-crimson);
+  border-radius: 3px;
+  background: var(--folio-well);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(33, 27, 8, 0.25);
+}
+
+.got-rpg.sheet.character .got-folio-header-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.got-rpg.sheet.character .got-folio-labeled {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--folio-well);
+  min-width: 0;
+}
+
+.got-rpg.sheet.character .got-folio-tag {
+  background: var(--folio-crimson);
+  color: var(--folio-white);
+  font-family: var(--folio-font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.35px;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.got-rpg.sheet.character .got-folio-tag-bronze {
+  background: var(--folio-bronze);
+  color: var(--folio-ink);
+  font-family: var(--folio-font-display);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 6px;
+  min-width: 68px;
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  border-right: 1px solid var(--folio-bronze-dark);
+  flex-shrink: 0;
+}
+
+.got-rpg.sheet.character .got-folio-labeled > input,
+.got-rpg.sheet.character .got-folio-labeled > select,
+.got-rpg.sheet.character .got-folio-readonly {
+  width: 100%;
+  min-width: 0;
+  padding: 4px 8px;
+  font-size: 13px;
+  color: var(--folio-ink);
+  display: flex;
+  align-items: center;
+}
+
+.got-rpg.sheet.character .got-folio-labeled > select option {
+  background: var(--folio-well);
+  color: var(--folio-ink);
+}
+
+.got-rpg.sheet.character .got-folio-emblem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  user-select: none;
+  color: var(--folio-crimson);
+}
+
+.got-rpg.sheet.character .got-emblem-top {
+  font-family: var(--folio-font-display);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.8px;
+}
+
+.got-rpg.sheet.character .got-emblem-top span {
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+.got-rpg.sheet.character .got-emblem-main {
+  font-family: var(--folio-font-display);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.6px;
+}
+
+.got-rpg.sheet.character .got-emblem-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 3px;
+}
+
+.got-rpg.sheet.character .got-emblem-rule {
+  height: 1px;
+  background: var(--folio-bronze-dark);
+  flex: 1 1 auto;
+}
+
+.got-rpg.sheet.character .got-emblem-rpg {
+  font-family: var(--folio-font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: var(--folio-ink);
+}
+
+.got-rpg.sheet.character .got-folio-header-p2 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 10px;
+  align-items: center;
+  border-bottom: 1px solid var(--folio-bronze-dark);
+  padding-bottom: 10px;
+}
+
+.got-rpg.sheet.character .got-folio-emblem-sm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.got-rpg.sheet.character .got-emblem-sm-title {
+  font-family: var(--folio-font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--folio-crimson);
+  letter-spacing: 0.5px;
+}
+
+.got-rpg.sheet.character .got-emblem-sm-sub {
+  font-size: 11px;
+  color: var(--folio-ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Section Banners (Crimson & Bronze)
+   -------------------------------------------------------------------------- */
+.got-rpg.sheet.character .got-crimson-bar {
+  background: var(--folio-crimson);
+  color: var(--folio-white);
+  font-family: var(--folio-font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.75px;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 2px;
+}
+
+.got-rpg.sheet.character .got-crimson-bar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: left;
+}
+
+.got-rpg.sheet.character .got-bar-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.got-rpg.sheet.character .got-bar-add,
+body.got-theme-marble .got-rpg.sheet.character .got-bar-add {
+  background: rgba(254, 239, 209, 0.16);
+  color: var(--folio-white);
+  border: 1px solid rgba(254, 239, 209, 0.55);
+  border-radius: 2px;
+  padding: 1px 6px;
+  font-family: var(--folio-font-body);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.got-rpg.sheet.character .got-bar-add:hover,
+body.got-theme-marble .got-rpg.sheet.character .got-bar-add:hover {
+  background: var(--folio-well);
+  color: var(--folio-crimson);
+  border-color: var(--folio-well);
+}
+
+.got-rpg.sheet.character .got-bronze-bar {
+  background: var(--folio-bronze);
+  color: var(--folio-ink);
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  font-family: var(--folio-font-display);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  padding: 3px 6px;
+}
+
+.got-rpg.sheet.character .got-bronze-bar-sm {
+  font-size: 11px;
+  border: none;
+  border-bottom: 1px solid var(--folio-bronze-dark);
+  border-radius: 0;
+}
+
+.got-rpg.sheet.character .got-bronze-bar-split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 8px;
+}
+
+.got-rpg.sheet.character .got-bronze-readout {
+  font-family: var(--folio-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Page 1 Body: 2-Column Layout
+   -------------------------------------------------------------------------- */
+.got-rpg.sheet.character .got-folio-p1-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+/* Skills Table */
+.got-rpg.sheet.character .got-folio-skills-head {
+  display: grid;
+  grid-template-columns: 46px 142px minmax(0, 1fr);
+  gap: 4px;
+}
+
+.got-rpg.sheet.character .got-folio-skills-head .got-crimson-bar {
+  font-size: 11px;
+  padding: 4px 4px;
+}
+
+.got-rpg.sheet.character .got-folio-skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.got-rpg.sheet.character .got-folio-skill-row {
+  display: grid;
+  grid-template-columns: 46px 142px minmax(0, 1fr);
+  gap: 4px;
+  align-items: stretch;
+}
+
+.got-rpg.sheet.character .got-folio-rank-input,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-rank-input {
+  width: 100%;
+  background: var(--folio-well);
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  text-align: center;
+  font-family: var(--folio-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--folio-ink);
+  padding: 2px;
+}
+
+.got-rpg.sheet.character .got-folio-ability-btn,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-ability-btn {
+  width: 100%;
+  background: var(--folio-bronze);
+  color: var(--folio-ink);
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  font-family: var(--folio-font-display);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 6px;
+  text-align: center;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 100ms ease-out, color 100ms ease-out;
+}
+
+.got-rpg.sheet.character .got-folio-ability-btn:hover,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-ability-btn:hover {
+  background: var(--folio-crimson);
+  color: var(--folio-white);
+  border-color: var(--folio-crimson);
+}
+
+.got-rpg.sheet.character .got-folio-spec-well {
+  background: var(--folio-well);
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  padding: 2px 4px 2px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+}
+
+.got-rpg.sheet.character .got-folio-spec-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.got-rpg.sheet.character .got-folio-other-lang {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.got-rpg.sheet.character .got-folio-micro-label {
+  font-size: 10px;
+  color: var(--folio-ink-muted);
+  white-space: nowrap;
+}
+
+.got-rpg.sheet.character .got-folio-other-lang input {
+  width: 100%;
+  min-width: 0;
+  padding: 0 2px;
+  font-size: 12px;
+  border-bottom: 1px dotted var(--folio-bronze-dark);
+}
+
+.got-rpg.sheet.character .got-folio-spec-inline {
+  font-size: 12px;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.got-rpg.sheet.character .got-folio-spec-roll,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-spec-roll {
+  display: inline;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-family: var(--folio-font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--folio-crimson);
+  cursor: pointer;
+}
+
+.got-rpg.sheet.character .got-folio-spec-roll:hover {
+  text-decoration: underline;
+}
+
+.got-rpg.sheet.character .got-folio-spec-del,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-spec-del {
+  display: inline;
+  background: none;
+  border: none;
+  padding: 0 2px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--folio-ink-muted);
+  cursor: pointer;
+}
+
+.got-rpg.sheet.character .got-folio-spec-del:hover {
+  color: var(--folio-crimson);
+}
+
+.got-rpg.sheet.character .got-folio-spec-empty {
+  color: var(--folio-ink-muted);
+  font-size: 12px;
+}
+
+.got-rpg.sheet.character .got-folio-mini-add,
+.got-rpg.sheet.character .got-folio-mini-btn,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-mini-add,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-mini-btn {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--folio-ruled);
+  color: var(--folio-ink);
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.got-rpg.sheet.character .got-folio-mini-add:hover,
+.got-rpg.sheet.character .got-folio-mini-btn:hover,
+.got-rpg.sheet.character .got-folio-mini-btn.is-equipped,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-mini-add:hover,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-mini-btn:hover,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-mini-btn.is-equipped {
+  background: var(--folio-crimson);
+  color: var(--folio-white);
+  border-color: var(--folio-crimson);
+}
+
+.got-rpg.sheet.character .got-folio-spec-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px 22px 22px;
+  gap: 4px;
+  align-items: center;
+  padding: 4px 6px 4px 50px;
+  background: var(--folio-ruled);
+  border: 1px dashed var(--folio-crimson);
+  border-radius: 2px;
+}
+
+.got-rpg.sheet.character .got-folio-spec-editor input[type="text"],
+body.got-theme-marble .got-rpg.sheet.character .got-folio-spec-editor input[type="text"] {
+  background: var(--folio-well);
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  padding: 2px 6px;
+}
+
+/* --------------------------------------------------------------------------
+   Wells, Stat Cards, Derived Values & Formulas
+   -------------------------------------------------------------------------- */
+.got-rpg.sheet.character .got-folio-well {
+  background: var(--folio-well);
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  padding: 6px 8px;
+}
+
+.got-rpg.sheet.character .got-folio-well-input,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-well-input {
+  width: 100%;
+  background: var(--folio-well);
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  padding: 6px;
+  font-size: 16px;
+}
+
+.got-rpg.sheet.character .got-folio-stat-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--folio-well);
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.got-rpg.sheet.character .got-folio-big-num,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-big-num {
+  width: 100%;
+  padding: 8px 4px;
+  text-align: center;
+  font-family: var(--folio-font-mono);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.got-rpg.sheet.character .got-folio-med-num,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-med-num {
+  width: 100%;
+  padding: 5px 4px;
+  text-align: center;
+  font-family: var(--folio-font-mono);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.got-rpg.sheet.character .got-folio-derived-box {
+  background: var(--folio-well);
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--folio-font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--folio-ink);
+}
+
+.got-rpg.sheet.character .got-folio-derived-sm {
+  background: var(--folio-well);
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  min-width: 48px;
+  height: 40px;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--folio-font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--folio-ink);
+}
+
+.got-rpg.sheet.character .got-folio-formula {
+  font-size: 10px;
+  line-height: 1.25;
+  color: var(--folio-ink-muted);
+  text-align: center;
+}
+
+.got-rpg.sheet.character .got-folio-bar-with-limit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.got-rpg.sheet.character .got-folio-limit {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--folio-ink);
+  white-space: nowrap;
+}
+
+.got-rpg.sheet.character .got-folio-inline-select {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10px;
+  color: var(--folio-ink-muted);
+}
+
+.got-rpg.sheet.character .got-folio-inline-select select,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-inline-select select {
+  width: 100%;
+  background: var(--folio-well);
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  padding: 2px 4px;
+  font-size: 12px;
+  color: var(--folio-ink);
+}
+
+/* --------------------------------------------------------------------------
+   21 -> 1 Countdown Trackers (Compostura & Saúde)
+   -------------------------------------------------------------------------- */
+.got-rpg.sheet.character .got-folio-tracker-grid {
+  background: var(--folio-well);
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  padding: 4px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.got-rpg.sheet.character .got-tracker-btn,
+body.got-theme-marble .got-rpg.sheet.character .got-tracker-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  padding: 3px 0;
+  font-family: var(--folio-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--folio-ink);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 100ms ease-out, color 100ms ease-out;
+}
+
+.got-rpg.sheet.character .got-tracker-btn:hover,
+body.got-theme-marble .got-rpg.sheet.character .got-tracker-btn:hover {
+  background: var(--folio-ruled);
+  border-color: var(--folio-bronze);
+}
+
+.got-rpg.sheet.character .got-tracker-btn.is-over-max {
+  opacity: 0.35;
+}
+
+.got-rpg.sheet.character .got-tracker-btn.is-active,
+body.got-theme-marble .got-rpg.sheet.character .got-tracker-btn.is-active {
+  background: rgba(184, 125, 75, 0.35);
+  color: var(--folio-ink);
+  opacity: 1;
+}
+
+.got-rpg.sheet.character .got-tracker-btn.is-current,
+body.got-theme-marble .got-rpg.sheet.character .got-tracker-btn.is-current {
+  background: var(--folio-crimson);
+  color: var(--folio-white);
+  border-color: var(--folio-crimson);
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Penalty Checkboxes (Frustrações, Lesões, Ferimentos)
+   -------------------------------------------------------------------------- */
+.got-rpg.sheet.character .got-folio-penalty-grid {
+  background: var(--folio-well);
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  padding: 4px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.got-rpg.sheet.character .got-penalty-cell,
+body.got-theme-marble .got-rpg.sheet.character .got-penalty-cell {
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  color: var(--folio-ink);
+  cursor: pointer;
+}
+
+.got-rpg.sheet.character .got-penalty-box {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  background: var(--folio-cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--folio-white);
+}
+
+.got-rpg.sheet.character .got-penalty-cell.is-checked .got-penalty-box {
+  background: var(--folio-crimson);
+  border-color: var(--folio-crimson);
+}
+
+/* Movement Pair */
+.got-rpg.sheet.character .got-folio-move-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px;
+  align-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   Tables (Armadura & Armas) and Item Lists
+   -------------------------------------------------------------------------- */
+.got-rpg.sheet.character .got-folio-table {
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--folio-well);
+}
+
+.got-rpg.sheet.character .got-folio-table-head {
+  background: var(--folio-bronze);
+  border-bottom: 1px solid var(--folio-bronze-dark);
+  font-family: var(--folio-font-display);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--folio-ink);
+  text-align: center;
+  padding: 4px 4px;
+}
+
+.got-rpg.sheet.character .got-folio-table-row {
+  border-bottom: 1px solid rgba(105, 59, 15, 0.4);
+  padding: 3px 4px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.got-rpg.sheet.character .got-folio-table-row:last-child {
+  border-bottom: none;
+}
+
+.got-rpg.sheet.character .got-armor-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38px 54px 44px 42px;
+  gap: 4px;
+}
+
+.got-rpg.sheet.character .got-weapon-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) 54px 40px minmax(0, 1fr) 68px;
+  gap: 4px;
+}
+
+.got-rpg.sheet.character .got-folio-table-empty {
+  padding: 10px;
+  text-align: center;
+  color: var(--folio-ink-muted);
+  font-size: 12px;
+}
+
+.got-rpg.sheet.character .got-folio-item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.got-rpg.sheet.character .got-folio-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  border-bottom: 1px solid rgba(105, 59, 15, 0.25);
+  padding: 2px 0;
+}
+
+.got-rpg.sheet.character .got-folio-item-row:last-child {
+  border-bottom: none;
+}
+
+.got-rpg.sheet.character .got-folio-item-link,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-item-link {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-family: var(--folio-font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--folio-ink);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.got-rpg.sheet.character .got-folio-item-link:hover {
+  color: var(--folio-crimson);
+  text-decoration: underline;
+}
+
+.got-rpg.sheet.character .got-folio-item-del,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-item-del {
+  background: none;
+  border: none;
+  padding: 0 3px;
+  font-size: 13px;
+  color: var(--folio-ink-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.got-rpg.sheet.character .got-folio-item-del:hover {
+  color: var(--folio-crimson);
+}
+
+.got-rpg.sheet.character .got-folio-test-btn,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-test-btn {
+  background: var(--folio-ruled);
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  padding: 2px 4px;
+  font-size: 11px;
+  color: var(--folio-crimson);
+  cursor: pointer;
+}
+
+.got-rpg.sheet.character .got-folio-test-btn:hover,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-test-btn:hover {
+  background: var(--folio-crimson);
+  color: var(--folio-white);
+}
+
+.got-rpg.sheet.character .got-folio-equip-btn,
+body.got-theme-marble .got-rpg.sheet.character .got-folio-equip-btn {
+  background: var(--folio-ruled);
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  padding: 1px 4px;
+  font-size: 10px;
+  color: var(--folio-ink);
+  cursor: pointer;
+  max-width: 48px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.got-rpg.sheet.character .got-folio-row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.got-rpg.sheet.character .got-folio-qualities-text {
+  font-size: 11px;
+  color: var(--folio-ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.got-rpg.sheet.character .got-folio-sublist-title {
+  font-family: var(--folio-font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--folio-crimson);
+  margin: 4px 0 2px;
+  text-transform: uppercase;
+}
+
+.got-rpg.sheet.character .got-folio-sublist-title:first-child {
+  margin-top: 0;
+}
+
+.got-rpg.sheet.character .got-folio-qualities-box,
+.got-rpg.sheet.character .got-folio-equip-box {
+  min-height: 104px;
+}
+
+.got-rpg.sheet.character .got-folio-empty-lines {
+  height: 92px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 21px,
+    rgba(105, 59, 15, 0.45) 21px,
+    rgba(105, 59, 15, 0.45) 22px
+  );
+}
+
+/* --------------------------------------------------------------------------
+   Page 2 Body: 3-Column Layout (5 / 3 / 4)
+   -------------------------------------------------------------------------- */
+.got-rpg.sheet.character .got-folio-p2-body {
+  display: grid;
+  grid-template-columns: 5fr 3fr 4fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.got-rpg.sheet.character .got-ruled-textarea,
+body.got-theme-marble .got-rpg.sheet.character .got-ruled-textarea {
+  width: 100%;
+  background-color: var(--folio-well);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 23px,
+    rgba(105, 59, 15, 0.65) 23px,
+    rgba(105, 59, 15, 0.65) 24px
+  );
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  padding: 2px 8px;
+  line-height: 24px;
+  font-size: 13px;
+  color: var(--folio-ink);
+  resize: vertical;
+}
+
+.got-rpg.sheet.character .got-folio-editor-well {
+  background: var(--folio-well);
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  padding: 4px 6px;
+  min-height: 118px;
+  color: var(--folio-ink);
+}
+
+.got-rpg.sheet.character .got-folio-editor-tall {
+  min-height: 190px;
+}
+
+.got-rpg.sheet.character .got-folio-editor-well prose-mirror {
+  min-height: 108px;
+  color: var(--folio-ink);
+}
+
+.got-rpg.sheet.character .got-folio-editor-tall prose-mirror {
+  min-height: 180px;
+}
+
+/* Heraldry Shield & Motto Scroll */
+.got-rpg.sheet.character .got-folio-shield-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.got-rpg.sheet.character .got-folio-shield-svg,
+.got-rpg.sheet.character .got-folio-house-arms {
+  width: 150px;
+  height: 164px;
+  object-fit: contain;
+  display: block;
+}
+
+.got-rpg.sheet.character .got-folio-motto-scroll {
+  width: 100%;
+  background: var(--folio-well);
+  border: 2px solid var(--folio-crimson);
+  border-radius: 4px;
+  padding: 6px 10px;
+  text-align: center;
+  font-family: var(--folio-font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--folio-crimson);
+  box-shadow: 0 2px 4px rgba(33, 27, 8, 0.15);
+}
+
+/* Coin Bar & XP */
+.got-rpg.sheet.character .got-folio-coin-bar {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--folio-bronze-dark);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--folio-well);
+}
+
+.got-rpg.sheet.character .got-folio-coin-title {
+  background: var(--folio-ruled);
+  border-right: 1px solid var(--folio-bronze-dark);
+  padding: 4px 8px;
+  font-family: var(--folio-font-display);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+}
+
+.got-rpg.sheet.character .got-folio-coin-field {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 5px;
+  border-right: 1px solid rgba(105, 59, 15, 0.35);
+  min-width: 0;
+}
+
+.got-rpg.sheet.character .got-folio-coin-field:last-child {
+  border-right: none;
+}
+
+.got-rpg.sheet.character .got-folio-coin-field span {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--folio-ink-muted);
+}
+
+.got-rpg.sheet.character .got-folio-coin-field input {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+  font-family: var(--folio-font-mono);
+  font-size: 12px;
+  padding: 2px;
+}
+
+.got-rpg.sheet.character .got-folio-xp-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.got-rpg.sheet.character .got-folio-xp-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px;
+  border-right: 1px solid rgba(105, 59, 15, 0.35);
+}
+
+.got-rpg.sheet.character .got-folio-xp-cell:last-child {
+  border-right: none;
+}
+
+.got-rpg.sheet.character .got-folio-xp-cell span {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--folio-ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Container Breakpoint (narrow Foundry windows)
+   -------------------------------------------------------------------------- */
+@container (max-width: 780px) {
+  .got-rpg.sheet.character .got-folio-header-p1 {
+    grid-template-columns: 74px minmax(0, 1fr);
+  }
+  .got-rpg.sheet.character .got-folio-emblem {
+    display: none;
+  }
+  .got-rpg.sheet.character .got-folio-p1-body,
+  .got-rpg.sheet.character .got-folio-p2-body {
+    grid-template-columns: 1fr;
+  }
+}
