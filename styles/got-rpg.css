@@ -19,10 +19,21 @@
   --color-border-highlight: var(--got-gold);
 }
 
+.got-rpg.sheet .window-content {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
 .got-sheet-container {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  gap: 0.55rem;
   padding: 0.5rem;
 }
 
@@ -30,10 +41,11 @@
 .got-sheet-header {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  flex: 0 0 auto;
+  gap: 0.65rem;
   align-items: center;
   border-bottom: 1px solid var(--got-border);
-  padding-bottom: 0.65rem;
+  padding-bottom: 0.55rem;
 }
 
 .got-portrait {
@@ -75,7 +87,7 @@
 .got-header-meta {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-  gap: 0.45rem;
+  gap: 0.35rem;
   align-items: end;
 }
 
@@ -121,9 +133,17 @@
 .got-tabs {
   display: flex;
   flex-wrap: wrap;
+  flex: 0 0 auto;
   gap: 0.4rem;
   border-bottom: 1px solid var(--got-border);
   padding-bottom: 0.35rem;
+}
+
+.got-tab-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.35rem;
 }
 
 .got-tabs .item {
@@ -459,7 +479,7 @@
   background: var(--got-surface-alt);
   border: 1px solid var(--got-border);
   border-radius: 4px;
-  padding: 0.25rem 0.4rem;
+  padding: 0.2rem 0.35rem;
 }
 
 .got-specialties-inline {

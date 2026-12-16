@@ -30,7 +30,8 @@ export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static PARTS = {
     sheet: {
-      template: "systems/got-rpg/templates/actors/character-sheet.hbs"
+      template: "systems/got-rpg/templates/actors/character-sheet.hbs",
+      scrollable: [".got-tab-body"]
     }
   };
 
