@@ -581,9 +581,7 @@
           <!-- HISTÓRIA -->
           <div class="got-folio-block">
             <div class="got-crimson-bar">{{localize "GOT.Sheets.Bio.History"}}</div>
-            <div class="got-folio-editor-well got-folio-editor-tall">
-              <prose-mirror name="system.bio.history" value="{{system.bio.history}}">{{{system.bio.history}}}</prose-mirror>
-            </div>
+            <textarea class="got-ruled-textarea" name="system.bio.history" rows="10" aria-label="{{localize 'GOT.Sheets.Bio.History'}}">{{system.bio.history}}</textarea>
           </div>
         </div>
 
@@ -591,30 +589,22 @@
         <div class="got-folio-col">
           <div class="got-folio-block">
             <div class="got-crimson-bar">{{localize "GOT.Sheets.Bio.Oaths"}}</div>
-            <div class="got-folio-editor-well">
-              <prose-mirror name="system.bio.oaths" value="{{system.bio.oaths}}">{{{system.bio.oaths}}}</prose-mirror>
-            </div>
+            <textarea class="got-ruled-textarea" name="system.bio.oaths" rows="6" aria-label="{{localize 'GOT.Sheets.Bio.Oaths'}}">{{system.bio.oaths}}</textarea>
           </div>
 
           <div class="got-folio-block">
             <div class="got-crimson-bar">{{localize "GOT.Sheets.Bio.Obligations"}}</div>
-            <div class="got-folio-editor-well">
-              <prose-mirror name="system.bio.obligations" value="{{system.bio.obligations}}">{{{system.bio.obligations}}}</prose-mirror>
-            </div>
+            <textarea class="got-ruled-textarea" name="system.bio.obligations" rows="6" aria-label="{{localize 'GOT.Sheets.Bio.Obligations'}}">{{system.bio.obligations}}</textarea>
           </div>
 
           <div class="got-folio-block">
             <div class="got-crimson-bar">{{localize "GOT.Sheets.Bio.Allies"}}</div>
-            <div class="got-folio-editor-well">
-              <prose-mirror name="system.bio.allies" value="{{system.bio.allies}}">{{{system.bio.allies}}}</prose-mirror>
-            </div>
+            <textarea class="got-ruled-textarea" name="system.bio.allies" rows="6" aria-label="{{localize 'GOT.Sheets.Bio.Allies'}}">{{system.bio.allies}}</textarea>
           </div>
 
           <div class="got-folio-block">
             <div class="got-crimson-bar">{{localize "GOT.Sheets.Bio.Enemies"}}</div>
-            <div class="got-folio-editor-well">
-              <prose-mirror name="system.bio.enemies" value="{{system.bio.enemies}}">{{{system.bio.enemies}}}</prose-mirror>
-            </div>
+            <textarea class="got-ruled-textarea" name="system.bio.enemies" rows="6" aria-label="{{localize 'GOT.Sheets.Bio.Enemies'}}">{{system.bio.enemies}}</textarea>
           </div>
         </div>
 
@@ -647,9 +637,7 @@
           <!-- POSSES + DINHEIRO -->
           <div class="got-folio-block">
             <div class="got-crimson-bar">{{localize "GOT.Sheets.Equipment.Possessions"}}</div>
-            <div class="got-folio-editor-well got-folio-editor-tall">
-              <prose-mirror name="system.possessions" value="{{system.possessions}}">{{{system.possessions}}}</prose-mirror>
-            </div>
+            <textarea class="got-ruled-textarea" name="system.possessions" rows="11" aria-label="{{localize 'GOT.Sheets.Equipment.Possessions'}}">{{system.possessions}}</textarea>
 
             <div class="got-folio-coin-bar">
               <span class="got-folio-coin-title">{{localize "GOT.Sheets.Equipment.Money"}}:</span>
