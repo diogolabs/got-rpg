@@ -5,10 +5,12 @@ import { HeraldryCreatorV2 } from "./heraldry-creator.mjs";
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
 
+const RESOURCE_ORDER = ["defense", "influence", "law", "power", "population", "wealth", "lands"];
+
 export class HouseSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: ["got-rpg", "sheet", "actor", "house"],
-    position: { width: 760, height: 640 },
+    position: { width: 920, height: 820 },
     window: { resizable: true },
     form: { submitOnChange: true },
     actions: {
@@ -22,7 +24,8 @@ export class HouseSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static PARTS = {
     sheet: {
-      template: "systems/got-rpg/templates/actors/house-sheet.hbs"
+      template: "systems/got-rpg/templates/actors/house-sheet.hbs",
+      scrollable: [".got-house-scroll"]
     }
   };
 
@@ -32,20 +35,36 @@ export class HouseSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
 
     context.actor = this.actor;
     context.system = system;
-    context.resources = Object.entries(GOT_CONFIG.HOUSE_RESOURCES).map(([key, cfg]) => ({
+
+    const allKeys = Object.keys(GOT_CONFIG.HOUSE_RESOURCES);
+    const orderedKeys = [
+      ...RESOURCE_ORDER.filter((k) => k in GOT_CONFIG.HOUSE_RESOURCES),
+      ...allKeys.filter((k) => !RESOURCE_ORDER.includes(k))
+    ];
+
+    context.resources = orderedKeys.map((key) => ({
       key,
-      label: game.i18n.localize(cfg.label),
+      label: game.i18n.localize(GOT_CONFIG.HOUSE_RESOURCES[key].label),
       ...system.resources[key]
     }));
 
     const items = this.actor.items.contents;
-    context.holdings = items.filter((i) => i.type === "holding");
+    const holdings = items.filter((i) => i.type === "holding");
+    context.holdings = holdings;
+    context.defenseHoldings = holdings.filter((h) => h.system.resource === "defense");
+    context.influenceHoldings = holdings.filter((h) =>
+      ["influence", "law", "population"].includes(h.system.resource)
+    );
+    context.wealthHoldings = holdings.filter((h) => h.system.resource === "wealth");
+    context.landsHoldings = holdings.filter((h) => h.system.resource === "lands");
+    context.powerHoldings = holdings.filter((h) => h.system.resource === "power");
+
     context.events = items.filter((i) => i.type === "event");
     return context;
   }
 
   static async #onRollFortune() {
-    const pool = Math.max(1, Number(this.actor.system.resources.status?.total ?? 2));
+    const pool = Math.max(1, Number(this.actor.system.resources.status?.total ?? this.actor.system.resources.influence?.total ?? 2));
     const modifier = Number(this.actor.system.fortuneModifier ?? 0);
     const roll = new GotRoll(game.i18n.localize("GOT.Sheets.House.RollFortune"), {
       pool,
@@ -63,7 +82,11 @@ export class HouseSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     const type = target.dataset.type;
     if (!type) return;
     const name = game.i18n.localize(`TYPES.Item.${type}`);
-    const [created] = await this.actor.createEmbeddedDocuments("Item", [{ name, type }]);
+    const itemData = { name, type };
+    if (type === "holding" && target.dataset.resource) {
+      itemData.system = { resource: target.dataset.resource };
+    }
+    const [created] = await this.actor.createEmbeddedDocuments("Item", [itemData]);
     created?.sheet.render(true);
   }
 

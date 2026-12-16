@@ -1,81 +1,284 @@
-<div class="got-sheet-container">
-  <header class="got-sheet-header">
-    <img class="got-portrait got-portrait-heraldry" src="{{actor.img}}" data-action="editCoatOfArms" alt="{{actor.name}}" title="{{localize 'GOT.Sheets.House.EditCoatOfArms'}}" />
-    <div class="got-header-fields">
-      <input class="got-name-input" type="text" name="name" value="{{actor.name}}" />
-      <div class="got-header-meta">
-        <label class="got-field">
-          <span>{{localize "GOT.Sheets.House.Realm"}}</span>
-          <input type="text" name="system.realm" value="{{system.realm}}" />
-        </label>
-        <label class="got-field">
-          <span>{{localize "GOT.Sheets.House.Liege"}}</span>
-          <input type="text" name="system.liege" value="{{system.liege}}" />
-        </label>
-        <label class="got-field">
-          <span>{{localize "GOT.Sheets.House.Motto"}}</span>
-          <input type="text" name="system.motto" value="{{system.motto}}" />
-        </label>
-        <div class="got-field got-field-action">
-          <button type="button" data-action="rollFortune"><i class="fa-solid fa-dice-d6"></i> {{localize "GOT.Sheets.House.RollFortune"}}</button>
-        </div>
-      </div>
+<div class="got-sheet-container got-house-root">
+  <!-- Barra Superior -->
+  <div class="got-house-topbar">
+    <div class="got-house-brand">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <span>{{localize "GOT.Sheets.House.SheetTitle"}}</span>
     </div>
-  </header>
-
-  <div class="got-section-header">
-    <h3>{{localize "GOT.Sheets.House.Resources"}}</h3>
+    <button type="button" class="got-house-fortune-btn" data-action="rollFortune">
+      <i class="fa-solid fa-dice-d6" aria-hidden="true"></i>
+      <span>{{localize "GOT.Sheets.House.RollFortune"}}</span>
+    </button>
   </div>
-  <div class="got-resources-grid">
-    {{#each resources}}
-      <div class="got-stat-box got-resource-card">
-        <div class="got-resource-header">
-          <strong>{{label}}</strong>
-          <span class="got-resource-total">{{localize "GOT.Sheets.House.Total"}}: <b>{{total}}</b></span>
-        </div>
-        <div class="got-resource-inputs">
-          <label class="got-field">
+
+  <!-- Folha da Casa (Pergaminho Clássico) -->
+  <div class="got-house-scroll">
+    <section class="got-house-page" aria-label="{{localize 'GOT.Sheets.House.SheetTitle'}}">
+
+      <!-- Linha Superior: CASA e CAMPANHA -->
+      <div class="got-house-grid-12 got-gap-sm">
+        <label class="got-house-labeled got-col-7">
+          <span class="got-house-tag got-house-tag-lg">{{localize "GOT.Sheets.House.Name"}}</span>
+          <input type="text" name="name" value="{{actor.name}}" />
+        </label>
+        <label class="got-house-labeled got-col-5">
+          <span class="got-house-tag got-house-tag-lg">{{localize "GOT.Sheets.House.Campaign"}}</span>
+          <input type="text" name="system.campaign" value="{{system.campaign}}" />
+        </label>
+      </div>
+
+      <!-- Bloco Superior: Reino/Senhor/Recursos (Esquerda) + Brasão/Lema (Direita) -->
+      <div class="got-house-upper">
+        <!-- Coluna Esquerda (8 cols) -->
+        <div class="got-house-col-main">
+          <label class="got-house-labeled">
+            <span class="got-house-tag">{{localize "GOT.Sheets.House.Realm"}}</span>
+            <input type="text" name="system.realm" value="{{system.realm}}" />
+          </label>
+          <label class="got-house-labeled">
+            <span class="got-house-tag">{{localize "GOT.Sheets.House.Liege"}}</span>
+            <input type="text" name="system.liege" value="{{system.liege}}" />
+          </label>
+
+          <!-- Cabeçalho RECURSOS -->
+          <div class="got-house-crimson-bar got-mt-xs">{{localize "GOT.Sheets.House.Resources"}}</div>
+
+          <!-- Legenda das colunas de Recursos -->
+          <div class="got-house-res-head">
+            <span>{{localize "GOT.Sheets.House.Total"}}</span>
+            <span>{{localize "GOT.Sheets.House.Resource"}}</span>
             <span>{{localize "GOT.Sheets.House.Base"}}</span>
-            <input type="number" name="system.resources.{{key}}.base" value="{{base}}" min="0" />
-          </label>
-          <label class="got-field">
             <span>{{localize "GOT.Sheets.House.Mod"}}</span>
-            <input type="number" name="system.resources.{{key}}.modifier" value="{{modifier}}" />
-          </label>
+            <span>{{localize "GOT.Sheets.House.Notes"}}</span>
+          </div>
+
+          <!-- 7 Linhas de Recursos -->
+          <div class="got-house-res-list">
+            {{#each resources}}
+              <div class="got-house-res-row">
+                <div class="got-house-shield-cell" title="{{localize 'GOT.Sheets.House.Total'}}">
+                  <span class="got-house-shield-val">{{total}}</span>
+                </div>
+                <div class="got-house-bronze-cell">{{label}}</div>
+                <input
+                  class="got-house-num-input"
+                  type="number"
+                  name="system.resources.{{key}}.base"
+                  value="{{base}}"
+                  min="0"
+                  aria-label="{{label}} {{localize 'GOT.Sheets.House.Base'}}"
+                />
+                <input
+                  class="got-house-num-input"
+                  type="number"
+                  name="system.resources.{{key}}.modifier"
+                  value="{{modifier}}"
+                  aria-label="{{label}} {{localize 'GOT.Sheets.House.Mod'}}"
+                />
+                <input
+                  class="got-house-notes-input"
+                  type="text"
+                  name="system.resources.{{key}}.description"
+                  value="{{description}}"
+                  aria-label="{{label}} {{localize 'GOT.Sheets.House.Notes'}}"
+                />
+              </div>
+            {{/each}}
+          </div>
+        </div>
+
+        <!-- Coluna Direita (4 cols): Brasão & Lema -->
+        <div class="got-house-col-heraldry">
+          <div class="got-house-arms-wrap">
+            <button
+              type="button"
+              class="got-house-arms-btn"
+              data-action="editCoatOfArms"
+              title="{{localize 'GOT.Sheets.House.EditCoatOfArms'}}"
+            >
+              <img class="got-house-arms-img" src="{{actor.img}}" alt="{{actor.name}}" />
+            </button>
+            <button type="button" class="got-house-arms-edit" data-action="editCoatOfArms">
+              <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+              <span>{{localize "GOT.Sheets.House.EditCoatOfArms"}}</span>
+            </button>
+          </div>
+
+          <div class="got-house-motto-card">
+            <div class="got-house-crimson-bar">{{localize "GOT.Sheets.House.Motto"}}</div>
+            <textarea
+              class="got-house-motto-textarea"
+              name="system.motto"
+              rows="3"
+              placeholder="{{localize 'GOT.Sheets.Character.HouseMottoPlaceholder'}}"
+              aria-label="{{localize 'GOT.Sheets.House.Motto'}}"
+            >{{system.motto}}</textarea>
+          </div>
         </div>
       </div>
-    {{/each}}
-  </div>
 
-  <div class="got-section-header">
-    <h3>{{localize "GOT.Sheets.House.Holdings"}}</h3>
-    <button type="button" class="got-add-btn" data-action="createItem" data-type="holding" title="{{localize 'GOT.UI.Add'}}">+</button>
-  </div>
-  <ul class="got-item-list">
-    {{#each holdings}}
-      <li class="got-item-row">
-        <span class="got-item-name">{{name}}</span>
-        <div class="got-item-controls">
-          <button type="button" data-action="editItem" data-item-id="{{id}}">{{localize "GOT.UI.Edit"}}</button>
-          <button type="button" data-action="deleteItem" data-item-id="{{id}}">{{localize "GOT.UI.Delete"}}</button>
+      <!-- Bloco Inferior: Grade 2x4 de Posses, Servos, Herdeiros e Eventos -->
+      <div class="got-house-lower-grid">
+        <!-- POSSES DE DEFESA -->
+        <div class="got-house-box">
+          <div class="got-house-crimson-bar got-house-bar-actions">
+            <span>{{localize "GOT.Sheets.House.DefenseHoldings"}}</span>
+            <button type="button" class="got-house-bar-add" data-action="createItem" data-type="holding" data-resource="defense" title="{{localize 'GOT.UI.Add'}}">+</button>
+          </div>
+          <div class="got-house-box-body">
+            {{#if defenseHoldings.length}}
+              <ul class="got-house-item-list">
+                {{#each defenseHoldings}}
+                  <li class="got-house-item-row">
+                    <button type="button" class="got-house-item-link" data-action="editItem" data-item-id="{{id}}">{{name}}</button>
+                    <span class="got-house-item-meta">{{#if system.investment}}({{system.investment}}){{/if}}</span>
+                    <button type="button" class="got-house-item-del" data-action="deleteItem" data-item-id="{{id}}" title="{{localize 'GOT.UI.Delete'}}">×</button>
+                  </li>
+                {{/each}}
+              </ul>
+            {{else}}
+              <div class="got-house-empty-lines"></div>
+            {{/if}}
+          </div>
         </div>
-      </li>
-    {{/each}}
-  </ul>
 
-  <div class="got-section-header">
-    <h3>{{localize "GOT.Sheets.House.Events"}}</h3>
-    <button type="button" class="got-add-btn" data-action="createItem" data-type="event" title="{{localize 'GOT.UI.Add'}}">+</button>
-  </div>
-  <ul class="got-item-list">
-    {{#each events}}
-      <li class="got-item-row">
-        <span class="got-item-name">{{name}}</span>
-        <div class="got-item-controls">
-          <button type="button" data-action="editItem" data-item-id="{{id}}">{{localize "GOT.UI.Edit"}}</button>
-          <button type="button" data-action="deleteItem" data-item-id="{{id}}">{{localize "GOT.UI.Delete"}}</button>
+        <!-- POSSES DE INFLUÊNCIA -->
+        <div class="got-house-box">
+          <div class="got-house-crimson-bar got-house-bar-actions">
+            <span>{{localize "GOT.Sheets.House.InfluenceHoldings"}}</span>
+            <button type="button" class="got-house-bar-add" data-action="createItem" data-type="holding" data-resource="influence" title="{{localize 'GOT.UI.Add'}}">+</button>
+          </div>
+          <div class="got-house-box-body">
+            {{#if influenceHoldings.length}}
+              <ul class="got-house-item-list">
+                {{#each influenceHoldings}}
+                  <li class="got-house-item-row">
+                    <button type="button" class="got-house-item-link" data-action="editItem" data-item-id="{{id}}">{{name}}</button>
+                    <span class="got-house-item-meta">{{#if system.investment}}({{system.investment}}){{/if}}</span>
+                    <button type="button" class="got-house-item-del" data-action="deleteItem" data-item-id="{{id}}" title="{{localize 'GOT.UI.Delete'}}">×</button>
+                  </li>
+                {{/each}}
+              </ul>
+            {{else}}
+              <div class="got-house-empty-lines"></div>
+            {{/if}}
+          </div>
         </div>
-      </li>
-    {{/each}}
-  </ul>
+
+        <!-- POSSES DE RIQUEZA -->
+        <div class="got-house-box">
+          <div class="got-house-crimson-bar got-house-bar-actions">
+            <span>{{localize "GOT.Sheets.House.WealthHoldings"}}</span>
+            <button type="button" class="got-house-bar-add" data-action="createItem" data-type="holding" data-resource="wealth" title="{{localize 'GOT.UI.Add'}}">+</button>
+          </div>
+          <div class="got-house-box-body">
+            {{#if wealthHoldings.length}}
+              <ul class="got-house-item-list">
+                {{#each wealthHoldings}}
+                  <li class="got-house-item-row">
+                    <button type="button" class="got-house-item-link" data-action="editItem" data-item-id="{{id}}">{{name}}</button>
+                    <span class="got-house-item-meta">{{#if system.investment}}({{system.investment}}){{/if}}</span>
+                    <button type="button" class="got-house-item-del" data-action="deleteItem" data-item-id="{{id}}" title="{{localize 'GOT.UI.Delete'}}">×</button>
+                  </li>
+                {{/each}}
+              </ul>
+            {{else}}
+              <div class="got-house-empty-lines"></div>
+            {{/if}}
+          </div>
+        </div>
+
+        <!-- SERVOS, CRIADOS E BRASÕES VASSALOS -->
+        <div class="got-house-box">
+          <div class="got-house-crimson-bar">{{localize "GOT.Sheets.House.RetainersAndVassals"}}</div>
+          <textarea
+            class="got-house-ruled-textarea"
+            name="system.retainersNotes"
+            rows="5"
+            aria-label="{{localize 'GOT.Sheets.House.RetainersAndVassals'}}"
+          >{{system.retainersNotes}}</textarea>
+        </div>
+
+        <!-- POSSES DE TERRAS -->
+        <div class="got-house-box">
+          <div class="got-house-crimson-bar got-house-bar-actions">
+            <span>{{localize "GOT.Sheets.House.LandsHoldings"}}</span>
+            <button type="button" class="got-house-bar-add" data-action="createItem" data-type="holding" data-resource="lands" title="{{localize 'GOT.UI.Add'}}">+</button>
+          </div>
+          <div class="got-house-box-body">
+            {{#if landsHoldings.length}}
+              <ul class="got-house-item-list">
+                {{#each landsHoldings}}
+                  <li class="got-house-item-row">
+                    <button type="button" class="got-house-item-link" data-action="editItem" data-item-id="{{id}}">{{name}}</button>
+                    <span class="got-house-item-meta">{{#if system.investment}}({{system.investment}}){{/if}}</span>
+                    <button type="button" class="got-house-item-del" data-action="deleteItem" data-item-id="{{id}}" title="{{localize 'GOT.UI.Delete'}}">×</button>
+                  </li>
+                {{/each}}
+              </ul>
+            {{else}}
+              <div class="got-house-empty-lines got-house-empty-sm"></div>
+            {{/if}}
+          </div>
+        </div>
+
+        <!-- HERDEIROS -->
+        <div class="got-house-box">
+          <div class="got-house-crimson-bar">{{localize "GOT.Sheets.House.Heirs"}}</div>
+          <textarea
+            class="got-house-ruled-textarea"
+            name="system.heirsNotes"
+            rows="4"
+            aria-label="{{localize 'GOT.Sheets.House.Heirs'}}"
+          >{{system.heirsNotes}}</textarea>
+        </div>
+
+        <!-- POSSES DE PODER -->
+        <div class="got-house-box">
+          <div class="got-house-crimson-bar got-house-bar-actions">
+            <span>{{localize "GOT.Sheets.House.PowerHoldings"}}</span>
+            <button type="button" class="got-house-bar-add" data-action="createItem" data-type="holding" data-resource="power" title="{{localize 'GOT.UI.Add'}}">+</button>
+          </div>
+          <div class="got-house-box-body">
+            {{#if powerHoldings.length}}
+              <ul class="got-house-item-list">
+                {{#each powerHoldings}}
+                  <li class="got-house-item-row">
+                    <button type="button" class="got-house-item-link" data-action="editItem" data-item-id="{{id}}">{{name}}</button>
+                    <span class="got-house-item-meta">{{#if system.investment}}({{system.investment}}){{/if}}</span>
+                    <button type="button" class="got-house-item-del" data-action="deleteItem" data-item-id="{{id}}" title="{{localize 'GOT.UI.Delete'}}">×</button>
+                  </li>
+                {{/each}}
+              </ul>
+            {{else}}
+              <div class="got-house-empty-lines"></div>
+            {{/if}}
+          </div>
+        </div>
+
+        <!-- EVENTOS HISTÓRICOS -->
+        <div class="got-house-box">
+          <div class="got-house-crimson-bar got-house-bar-actions">
+            <span>{{localize "GOT.Sheets.House.Events"}}</span>
+            <button type="button" class="got-house-bar-add" data-action="createItem" data-type="event" title="{{localize 'GOT.UI.Add'}}">+</button>
+          </div>
+          <div class="got-house-box-body">
+            {{#if events.length}}
+              <ul class="got-house-item-list">
+                {{#each events}}
+                  <li class="got-house-item-row">
+                    <button type="button" class="got-house-item-link" data-action="editItem" data-item-id="{{id}}">{{name}}</button>
+                    <button type="button" class="got-house-item-del" data-action="deleteItem" data-item-id="{{id}}" title="{{localize 'GOT.UI.Delete'}}">×</button>
+                  </li>
+                {{/each}}
+              </ul>
+            {{else}}
+              <div class="got-house-empty-lines"></div>
+            {{/if}}
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </div>
 </div>

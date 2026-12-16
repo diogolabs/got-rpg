@@ -18,10 +18,13 @@ function buildResourcesSchema() {
 export class HouseDataModel extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
+      campaign: new fields.StringField({ blank: true }),
       realm: new fields.StringField({ blank: true }),
       liege: new fields.StringField({ blank: true }),
       motto: new fields.StringField({ blank: true }),
       heraldry: new fields.StringField({ blank: true }),
+      retainersNotes: new fields.StringField({ blank: true }),
+      heirsNotes: new fields.StringField({ blank: true }),
       resources: buildResourcesSchema(),
       members: new fields.SchemaField({
         head: new fields.DocumentUUIDField({ required: false, nullable: true }),

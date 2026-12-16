@@ -1,0 +1,587 @@
+/* ==========================================================================
+   Guerra dos Tronos RPG — House Sheet (Stitch Parchment Folio Layout)
+   Scoped to .got-rpg.sheet.house so other sheets remain unaffected.
+   ========================================================================== */
+
+.got-rpg.sheet.house {
+  --house-crimson: #64140E;
+  --house-crimson-hover: #7D1B13;
+  --house-bronze: #B87D4B;
+  --house-bronze-dark: #693B0F;
+  --house-cream: #F4E6C8;
+  --house-well: #FEEFD1;
+  --house-ruled: #EFE1C3;
+  --house-ink: #211B08;
+  --house-ink-muted: #4F4630;
+  --house-white: #FFFFFF;
+
+  --house-font-display: "Cinzel", "Modesto Condensed", Georgia, serif;
+  --house-font-body: "Imprima", "Signika", sans-serif;
+  --house-font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.got-rpg.sheet.house .window-content {
+  padding: 0;
+  background: #1B150D;
+  color: var(--house-ink);
+}
+
+.got-rpg.sheet.house .got-house-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: 8px;
+  padding: 8px;
+  background: #1B150D;
+  font-family: var(--house-font-body);
+  color: var(--house-ink);
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   Top Utility Bar
+   -------------------------------------------------------------------------- */
+.got-rpg.sheet.house .got-house-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--house-cream);
+  border: 1px solid var(--house-bronze-dark);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  flex: 0 0 auto;
+}
+
+.got-rpg.sheet.house .got-house-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--house-font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--house-crimson);
+  text-transform: uppercase;
+}
+
+.got-rpg.sheet.house .got-house-fortune-btn,
+body.got-theme-marble .got-rpg.sheet.house .got-house-fortune-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  height: auto;
+  min-height: 0;
+  background: var(--house-crimson);
+  color: var(--house-white);
+  border: 1px solid var(--house-bronze-dark);
+  border-radius: 4px;
+  font-family: var(--house-font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.got-rpg.sheet.house .got-house-fortune-btn:hover,
+body.got-theme-marble .got-rpg.sheet.house .got-house-fortune-btn:hover {
+  background: var(--house-crimson-hover);
+  color: var(--house-white);
+}
+
+/* --------------------------------------------------------------------------
+   Scrollable Parchment Folio
+   -------------------------------------------------------------------------- */
+.got-rpg.sheet.house .got-house-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 2px 4px 0;
+  container-type: inline-size;
+}
+
+.got-rpg.sheet.house .got-house-page {
+  background-color: var(--house-cream);
+  background-image: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(254, 239, 209, 0.58) 0%,
+    rgba(244, 230, 200, 0.28) 68%,
+    rgba(105, 59, 15, 0.18) 100%
+  );
+  border: 2px solid var(--house-bronze-dark);
+  border-radius: 4px;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.45),
+    inset 0 0 32px rgba(105, 59, 15, 0.24);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--house-ink);
+}
+
+/* Base Form Resets (beats Foundry & Marble without beating component rules) */
+.got-rpg.sheet.house :where(.got-house-page) input,
+.got-rpg.sheet.house :where(.got-house-page) select,
+.got-rpg.sheet.house :where(.got-house-page) textarea {
+  background: transparent;
+  color: var(--house-ink);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  font-family: var(--house-font-body);
+  font-size: 13px;
+  height: auto;
+  min-height: 0;
+  line-height: 1.3;
+  box-sizing: border-box;
+}
+
+.got-rpg.sheet.house :where(.got-house-page) input:focus,
+.got-rpg.sheet.house :where(.got-house-page) textarea:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--house-crimson);
+}
+
+.got-rpg.sheet.house :where(.got-house-page) button {
+  box-shadow: none;
+  height: auto;
+  min-height: 0;
+  line-height: 1.2;
+}
+
+/* --------------------------------------------------------------------------
+   Layout Grids & Labeled Inputs
+   -------------------------------------------------------------------------- */
+.got-rpg.sheet.house .got-house-grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.got-rpg.sheet.house .got-gap-sm { gap: 8px; }
+.got-rpg.sheet.house .got-mt-xs { margin-top: 4px; }
+.got-rpg.sheet.house .got-col-5 { grid-column: span 5; }
+.got-rpg.sheet.house .got-col-7 { grid-column: span 7; }
+
+.got-rpg.sheet.house .got-house-labeled {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--house-bronze-dark);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--house-well);
+  min-width: 0;
+}
+
+.got-rpg.sheet.house .got-house-tag {
+  background: var(--house-crimson);
+  color: var(--house-white);
+  font-family: var(--house-font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  width: 112px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.got-rpg.sheet.house .got-house-tag-lg {
+  font-size: 13px;
+  width: 124px;
+}
+
+.got-rpg.sheet.house .got-house-labeled > input {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 8px;
+  font-size: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Upper Block: Resources (Left) + Coat of Arms & Motto (Right)
+   -------------------------------------------------------------------------- */
+.got-rpg.sheet.house .got-house-upper {
+  display: grid;
+  grid-template-columns: 8fr 4fr;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.got-rpg.sheet.house .got-house-col-main {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.got-rpg.sheet.house .got-house-crimson-bar {
+  background: var(--house-crimson);
+  color: var(--house-white);
+  font-family: var(--house-font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.75px;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 2px;
+}
+
+.got-rpg.sheet.house .got-house-bar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: left;
+  border-radius: 0;
+}
+
+.got-rpg.sheet.house .got-house-bar-add,
+body.got-theme-marble .got-rpg.sheet.house .got-house-bar-add {
+  background: rgba(254, 239, 209, 0.16);
+  color: var(--house-white);
+  border: 1px solid rgba(254, 239, 209, 0.55);
+  border-radius: 2px;
+  padding: 1px 7px;
+  font-family: var(--house-font-body);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.got-rpg.sheet.house .got-house-bar-add:hover,
+body.got-theme-marble .got-rpg.sheet.house .got-house-bar-add:hover {
+  background: var(--house-well);
+  color: var(--house-crimson);
+  border-color: var(--house-well);
+}
+
+/* Resources Table */
+.got-rpg.sheet.house .got-house-res-head {
+  display: grid;
+  grid-template-columns: 44px 124px 48px 48px minmax(0, 1fr);
+  gap: 4px;
+  padding: 0 2px;
+  font-family: var(--house-font-display);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--house-ink-muted);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.got-rpg.sheet.house .got-house-res-head span:last-child {
+  text-align: left;
+  padding-left: 4px;
+}
+
+.got-rpg.sheet.house .got-house-res-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.got-rpg.sheet.house .got-house-res-row {
+  display: grid;
+  grid-template-columns: 44px 124px 48px 48px minmax(0, 1fr);
+  gap: 4px;
+  align-items: stretch;
+}
+
+.got-rpg.sheet.house .got-house-shield-cell {
+  background: var(--house-well);
+  border: 1px solid var(--house-bronze-dark);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+}
+
+.got-rpg.sheet.house .got-house-shield-val {
+  clip-path: polygon(8% 0%, 92% 0%, 92% 62%, 50% 100%, 8% 62%);
+  background: var(--house-ruled);
+  width: 100%;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--house-font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--house-crimson);
+}
+
+.got-rpg.sheet.house .got-house-bronze-cell {
+  background: var(--house-bronze);
+  border: 1px solid var(--house-bronze-dark);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+  font-family: var(--house-font-display);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--house-ink);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.got-rpg.sheet.house .got-house-num-input {
+  width: 100%;
+  background: var(--house-well);
+  border: 1px solid var(--house-bronze-dark);
+  border-radius: 2px;
+  text-align: center;
+  font-family: var(--house-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 2px;
+}
+
+.got-rpg.sheet.house .got-house-notes-input {
+  width: 100%;
+  min-width: 0;
+  background: var(--house-well);
+  border: 1px solid var(--house-bronze-dark);
+  border-radius: 2px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+/* Heraldry & Motto Column */
+.got-rpg.sheet.house .got-house-col-heraldry {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.got-rpg.sheet.house .got-house-arms-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1 1 auto;
+}
+
+.got-rpg.sheet.house .got-house-arms-btn,
+body.got-theme-marble .got-rpg.sheet.house .got-house-arms-btn {
+  background: transparent;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.got-rpg.sheet.house .got-house-arms-img {
+  width: 176px;
+  height: 192px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(33, 27, 8, 0.28));
+}
+
+.got-rpg.sheet.house .got-house-arms-edit,
+body.got-theme-marble .got-rpg.sheet.house .got-house-arms-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  background: var(--house-well);
+  color: var(--house-crimson);
+  border: 1px solid var(--house-bronze-dark);
+  border-radius: 3px;
+  font-family: var(--house-font-body);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.got-rpg.sheet.house .got-house-arms-edit:hover,
+body.got-theme-marble .got-rpg.sheet.house .got-house-arms-edit:hover {
+  background: var(--house-bronze);
+  color: var(--house-ink);
+}
+
+.got-rpg.sheet.house .got-house-motto-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--house-bronze-dark);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--house-well);
+}
+
+.got-rpg.sheet.house .got-house-motto-card .got-house-crimson-bar {
+  border-radius: 0;
+}
+
+.got-rpg.sheet.house .got-house-motto-textarea {
+  width: 100%;
+  padding: 8px;
+  text-align: center;
+  font-family: var(--house-font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--house-crimson);
+  resize: none;
+}
+
+/* --------------------------------------------------------------------------
+   Lower Block: 2x4 Grid (Holdings, Retainers, Heirs, Events)
+   -------------------------------------------------------------------------- */
+.got-rpg.sheet.house .got-house-lower-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.got-rpg.sheet.house .got-house-box {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--house-bronze-dark);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--house-well);
+  min-width: 0;
+}
+
+.got-rpg.sheet.house .got-house-box > .got-house-crimson-bar {
+  border-radius: 0;
+}
+
+.got-rpg.sheet.house .got-house-box-body {
+  padding: 6px 8px;
+  min-height: 116px;
+  flex: 1 1 auto;
+}
+
+.got-rpg.sheet.house .got-house-item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.got-rpg.sheet.house .got-house-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-bottom: 1px solid rgba(105, 59, 15, 0.28);
+  padding: 2px 0;
+}
+
+.got-rpg.sheet.house .got-house-item-row:last-child {
+  border-bottom: none;
+}
+
+.got-rpg.sheet.house .got-house-item-link,
+body.got-theme-marble .got-rpg.sheet.house .got-house-item-link {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-family: var(--house-font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--house-ink);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.got-rpg.sheet.house .got-house-item-link:hover {
+  color: var(--house-crimson);
+  text-decoration: underline;
+}
+
+.got-rpg.sheet.house .got-house-item-meta {
+  font-family: var(--house-font-mono);
+  font-size: 11px;
+  color: var(--house-ink-muted);
+  flex-shrink: 0;
+}
+
+.got-rpg.sheet.house .got-house-item-del,
+body.got-theme-marble .got-rpg.sheet.house .got-house-item-del {
+  background: none;
+  border: none;
+  padding: 0 3px;
+  font-size: 14px;
+  color: var(--house-ink-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.got-rpg.sheet.house .got-house-item-del:hover {
+  color: var(--house-crimson);
+}
+
+.got-rpg.sheet.house .got-house-empty-lines {
+  height: 108px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 23px,
+    rgba(105, 59, 15, 0.4) 23px,
+    rgba(105, 59, 15, 0.4) 24px
+  );
+}
+
+.got-rpg.sheet.house .got-house-empty-sm {
+  height: 84px;
+}
+
+.got-rpg.sheet.house .got-house-ruled-textarea {
+  width: 100%;
+  flex: 1 1 auto;
+  background-color: var(--house-well);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 23px,
+    rgba(105, 59, 15, 0.5) 23px,
+    rgba(105, 59, 15, 0.5) 24px
+  );
+  background-attachment: local;
+  padding: 2px 8px;
+  line-height: 24px;
+  font-size: 13px;
+  color: var(--house-ink);
+  resize: none;
+  overflow-y: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Container Breakpoint
+   -------------------------------------------------------------------------- */
+@container (max-width: 740px) {
+  .got-rpg.sheet.house .got-house-upper,
+  .got-rpg.sheet.house .got-house-lower-grid {
+    grid-template-columns: 1fr;
+  }
+  .got-rpg.sheet.house .got-col-5,
+  .got-rpg.sheet.house .got-col-7 {
+    grid-column: span 12;
+  }
+}
