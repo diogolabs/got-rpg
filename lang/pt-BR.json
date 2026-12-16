@@ -20,9 +20,11 @@
   "GOT": {
     "SystemTitle": "Guerra dos Tronos RPG",
     "Settings": {
-      "MarbleTheme": {
-        "Name": "Tema Mármore e Ouro (Foundry)",
-        "Hint": "Aplica o visual de mármore claro com detalhes dourados em toda a interface do Foundry VTT."
+      "UiTheme": {
+        "Name": "Tema da Interface (Foundry)",
+        "Hint": "Escolha entre o tema padrão Pergaminho Clássico ou o tema escuro Casa do Dragão para toda a interface e fichas.",
+        "Parchment": "Pergaminho Clássico (Padrão)",
+        "Dragon": "Casa do Dragão (Escuro)"
       }
     },
     "UI": {

@@ -20,9 +20,11 @@
   "GOT": {
     "SystemTitle": "A Song of Ice and Fire RPG",
     "Settings": {
-      "MarbleTheme": {
-        "Name": "Marble & Gold Theme (Foundry)",
-        "Hint": "Applies the light marble and gold trim visual theme across the entire Foundry VTT interface."
+      "UiTheme": {
+        "Name": "Interface Theme (Foundry)",
+        "Hint": "Choose between the default Classic Parchment theme or the dark House of the Dragon theme across the Foundry VTT interface and sheets.",
+        "Parchment": "Classic Parchment (Default)",
+        "Dragon": "House of the Dragon (Dark)"
       }
     },
     "UI": {

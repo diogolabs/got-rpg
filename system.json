@@ -2,7 +2,7 @@
   "id": "got-rpg",
   "title": "Guerra dos Tronos RPG",
   "description": "Sistema não oficial para Foundry VTT v14 baseado em Guerra dos Tronos RPG (Módulo Básico / SIFRP / Chronicle System).",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "compatibility": {
     "minimum": "14",
     "verified": "14"
@@ -12,9 +12,9 @@
   ],
   "styles": [
     "styles/got-rpg.css",
+    "styles/themes.css",
     "styles/character-sheet.css",
-    "styles/house-sheet.css",
-    "styles/marble-theme.css"
+    "styles/house-sheet.css"
   ],
   "languages": [
     {
@@ -66,7 +66,7 @@
   ],
   "url": "https://github.com/diogolabs/got-rpg",
   "manifest": "https://raw.githubusercontent.com/diogolabs/got-rpg/main/system.json",
-  "download": "https://github.com/diogolabs/got-rpg/releases/download/v0.1.8/got-rpg.zip",
+  "download": "https://github.com/diogolabs/got-rpg/releases/download/v0.1.9/got-rpg.zip",
   "authors": [
     {
       "name": "diogolabs",

@@ -15,6 +15,7 @@
   --folio-well: #FEEFD1;
   --folio-ruled: #EFE1C3;
   --folio-ink: #211B08;
+  --folio-on-bronze: #211B08;
   --folio-ink-muted: #4F4630;
   --folio-white: #FFFFFF;
 
@@ -286,7 +287,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-page button {
 
 .got-rpg.sheet.character .got-folio-tag-bronze {
   background: var(--folio-bronze);
-  color: var(--folio-ink);
+  color: var(--folio-on-bronze);
   font-family: var(--folio-font-display);
   font-size: 11px;
   font-weight: 600;
@@ -452,7 +453,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-bar-add:hover {
 
 .got-rpg.sheet.character .got-bronze-bar {
   background: var(--folio-bronze);
-  color: var(--folio-ink);
+  color: var(--folio-on-bronze);
   border: 1px solid var(--folio-bronze-dark);
   border-radius: 2px;
   font-family: var(--folio-font-display);
@@ -535,7 +536,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-rank-input {
 body.got-theme-marble .got-rpg.sheet.character .got-folio-ability-btn {
   width: 100%;
   background: var(--folio-bronze);
-  color: var(--folio-ink);
+  color: var(--folio-on-bronze);
   border: 1px solid var(--folio-bronze-dark);
   border-radius: 2px;
   font-family: var(--folio-font-display);
@@ -942,7 +943,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-penalty-cell {
   font-family: var(--folio-font-display);
   font-size: 11px;
   font-weight: 600;
-  color: var(--folio-ink);
+  color: var(--folio-on-bronze);
   text-align: center;
   padding: 4px 4px;
 }
@@ -1268,4 +1269,88 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-page textarea.got-rule
   .got-rpg.sheet.character .got-folio-p2-body {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   Casa do Dragão (Dark Theme Overrides for Character Sheet)
+   ========================================================================== */
+body.got-theme-dragon .got-rpg.sheet.character {
+  --folio-crimson: #7A0D0D;
+  --folio-crimson-hover: #991515;
+  --folio-bronze: #C89B3C;
+  --folio-bronze-hover: #D2A444;
+  --folio-bronze-dark: #8C6A22;
+  --folio-cream: #161315;
+  --folio-well: #221D20;
+  --folio-ruled: #2C2528;
+  --folio-ink: #F2E8DF;
+  --folio-on-bronze: #1E1B1C;
+  --folio-ink-muted: #C3A4A0;
+}
+
+body.got-theme-dragon .got-rpg.sheet.character .window-content,
+body.got-theme-dragon .got-rpg.sheet.character .got-folio-root {
+  background: #0D0B0C;
+}
+
+body.got-theme-dragon .got-rpg.sheet.character .got-folio-page {
+  background-color: #161315;
+  background-image: radial-gradient(
+    ellipse at 50% 25%,
+    rgba(122, 13, 13, 0.16) 0%,
+    rgba(22, 19, 21, 0.92) 55%,
+    rgba(13, 11, 12, 0.98) 100%
+  );
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.85),
+    inset 0 0 42px rgba(200, 155, 60, 0.12);
+}
+
+body.got-theme-dragon .got-rpg.sheet.character .got-folio-brand,
+body.got-theme-dragon .got-rpg.sheet.character .got-folio-emblem,
+body.got-theme-dragon .got-rpg.sheet.character .got-emblem-sm-title,
+body.got-theme-dragon .got-rpg.sheet.character .got-folio-spec-roll,
+body.got-theme-dragon .got-rpg.sheet.character .got-folio-sublist-title,
+body.got-theme-dragon .got-rpg.sheet.character .got-folio-test-btn,
+body.got-theme-dragon .got-rpg.sheet.character .got-folio-motto-scroll {
+  color: #C89B3C;
+}
+
+body.got-theme-dragon .got-rpg.sheet.character .got-folio-nav.got-tabs .item:hover {
+  background: #C89B3C;
+  color: #1E1B1C;
+}
+
+body.got-theme-dragon .got-rpg.sheet.character .got-folio-page textarea.got-ruled-textarea {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 23px,
+    rgba(140, 106, 34, 0.55) 23px,
+    rgba(140, 106, 34, 0.55) 24px
+  );
+}
+
+body.got-theme-dragon .got-rpg.sheet.character .got-folio-empty-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 21px,
+    rgba(140, 106, 34, 0.35) 21px,
+    rgba(140, 106, 34, 0.35) 22px
+  );
+}
+
+body.got-theme-dragon .got-rpg.sheet.character .got-tracker-btn.is-active {
+  background: rgba(200, 155, 60, 0.28);
+  color: #F2E8DF;
+}
+
+body.got-theme-dragon .got-rpg.sheet.character .got-folio-shield-svg path:first-child {
+  fill: #221D20;
+  stroke: #7A0D0D;
+}
+
+body.got-theme-dragon .got-rpg.sheet.character .got-folio-shield-svg path:last-child {
+  stroke: #C89B3C;
 }

@@ -1,5 +1,5 @@
 import { GOT_CONFIG } from "./config.mjs";
-import { GOT_SETTINGS, registerSettings, applyMarbleTheme } from "./settings.mjs";
+import { GOT_SETTINGS, registerSettings, applyUiTheme } from "./settings.mjs";
 import { CharacterDataModel } from "./data/actor-character.mjs";
 import { HouseDataModel } from "./data/actor-house.mjs";
 import { UnitDataModel } from "./data/actor-unit.mjs";
@@ -90,6 +90,6 @@ Hooks.once("init", () => {
 });
 
 Hooks.once("ready", () => {
-  applyMarbleTheme(game.settings.get("got-rpg", GOT_SETTINGS.MARBLE_THEME));
+  applyUiTheme(game.settings.get("got-rpg", GOT_SETTINGS.UI_THEME));
   console.log("got-rpg | Guerra dos Tronos RPG system ready");
 });

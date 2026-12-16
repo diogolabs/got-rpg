@@ -1,27 +1,38 @@
 export const GOT_SETTINGS = {
-  MARBLE_THEME: "marbleTheme"
+  UI_THEME: "uiTheme"
+};
+
+export const GOT_THEMES = {
+  PARCHMENT: "parchment",
+  DRAGON: "dragon"
 };
 
 /**
- * Applies or removes the global Foundry Marble & Gold theme class on document.body.
- * @param {boolean} enabled
+ * Applies the selected global Foundry UI theme class on document.body.
+ * @param {string} theme
  */
-export function applyMarbleTheme(enabled) {
+export function applyUiTheme(theme) {
   if (typeof document === "undefined" || !document.body) return;
-  document.body.classList.toggle("got-theme-marble", Boolean(enabled));
+  const resolved = theme === GOT_THEMES.DRAGON ? GOT_THEMES.DRAGON : GOT_THEMES.PARCHMENT;
+  document.body.classList.remove("got-theme-marble", "got-theme-parchment", "got-theme-dragon");
+  document.body.classList.add(`got-theme-${resolved}`);
 }
 
 /**
  * Registers got-rpg system settings.
  */
 export function registerSettings() {
-  game.settings.register("got-rpg", GOT_SETTINGS.MARBLE_THEME, {
-    name: "GOT.Settings.MarbleTheme.Name",
-    hint: "GOT.Settings.MarbleTheme.Hint",
+  game.settings.register("got-rpg", GOT_SETTINGS.UI_THEME, {
+    name: "GOT.Settings.UiTheme.Name",
+    hint: "GOT.Settings.UiTheme.Hint",
     scope: "client",
     config: true,
-    type: Boolean,
-    default: true,
-    onChange: (value) => applyMarbleTheme(value)
+    type: String,
+    choices: {
+      [GOT_THEMES.PARCHMENT]: "GOT.Settings.UiTheme.Parchment",
+      [GOT_THEMES.DRAGON]: "GOT.Settings.UiTheme.Dragon"
+    },
+    default: GOT_THEMES.PARCHMENT,
+    onChange: (value) => applyUiTheme(value)
   });
 }

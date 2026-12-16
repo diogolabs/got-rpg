@@ -1,0 +1,530 @@
+/* ==========================================================================
+   Guerra dos Tronos RPG — Global Foundry VTT v14 UI Themes
+   1. Pergaminho Clássico (Default) -> body.got-theme-parchment
+   2. Casa do Dragão (Dark)         -> body.got-theme-dragon
+   ========================================================================== */
+
+/* ==========================================================================
+   1. PERGAMINHO CLÁSSICO (Default Light Theme)
+   ========================================================================== */
+body.got-theme-parchment {
+  --got-bg: #efe1c3;
+  --got-surface: #f4e6c8;
+  --got-surface-alt: #feefd1;
+  --got-parchment: #f4e6c8;
+  --got-parchment-border: #693b0f;
+  --got-accent: #64140e;
+  --got-accent-hover: #7d1b13;
+  --got-gold: #b87d4b;
+  --got-gold-bright: #de9d68;
+  --got-text: #211b08;
+  --got-text-muted: #4f4630;
+  --got-border: #693b0f;
+
+  --color-text-primary: #211b08;
+  --color-text-secondary: #4f4630;
+  --color-text-light-primary: #211b08;
+  --color-text-light-highlight: #64140e;
+  --color-border-light-primary: #693b0f;
+  --color-border-light-tertiary: #b6aa8f;
+  --color-border-highlight: #b87d4b;
+  --color-border-highlight-alt: #64140e;
+  --color-shadow-primary: rgba(33, 27, 8, 0.28);
+
+  color: var(--got-text);
+}
+
+/* Windows & ApplicationV2 Containers */
+body.got-theme-parchment .application,
+body.got-theme-parchment .window-app {
+  background-color: #f4e6c8;
+  background-image: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(254, 239, 209, 0.65) 0%,
+    rgba(244, 230, 200, 0.35) 68%,
+    rgba(105, 59, 15, 0.16) 100%
+  );
+  color: var(--got-text);
+  border: 2px solid var(--got-border);
+  border-radius: 5px;
+  box-shadow:
+    0 12px 32px rgba(20, 14, 6, 0.45),
+    inset 0 0 24px rgba(105, 59, 15, 0.16);
+}
+
+body.got-theme-parchment .application .window-header,
+body.got-theme-parchment .window-app .window-header {
+  background: linear-gradient(180deg, #64140e 0%, #4e0f0a 100%);
+  color: #ffffff;
+  border-bottom: 1.5px solid var(--got-border);
+  font-family: "Cinzel", "Modesto Condensed", Georgia, serif;
+}
+
+body.got-theme-parchment .application .window-header .window-title,
+body.got-theme-parchment .window-app .window-header .window-title,
+body.got-theme-parchment .application .window-header button,
+body.got-theme-parchment .window-app .window-header a {
+  color: #feefd1;
+}
+
+body.got-theme-parchment .application .window-content,
+body.got-theme-parchment .window-app .window-content {
+  background: transparent;
+  color: var(--got-text);
+}
+
+/* Sidebar & Chat */
+body.got-theme-parchment #sidebar,
+body.got-theme-parchment .sidebar-popout {
+  background-color: #f4e6c8;
+  background-image: radial-gradient(
+    ellipse at 50% 35%,
+    rgba(254, 239, 209, 0.6) 0%,
+    rgba(244, 230, 200, 0.3) 70%,
+    rgba(105, 59, 15, 0.18) 100%
+  );
+  color: var(--got-text);
+  border: 2px solid var(--got-border);
+  box-shadow: 0 8px 24px rgba(20, 14, 6, 0.38);
+}
+
+body.got-theme-parchment #sidebar-tabs,
+body.got-theme-parchment #sidebar menu.flexcol {
+  background: linear-gradient(180deg, #64140e 0%, #4e0f0a 100%);
+  border-bottom: 1.5px solid var(--got-border);
+}
+
+body.got-theme-parchment #sidebar-tabs .item,
+body.got-theme-parchment #sidebar-tabs button {
+  color: #efe1c3;
+}
+
+body.got-theme-parchment #sidebar-tabs .item.active,
+body.got-theme-parchment #sidebar-tabs button.active,
+body.got-theme-parchment #sidebar-tabs .item:hover,
+body.got-theme-parchment #sidebar-tabs button:hover {
+  color: #ffffff;
+  background: rgba(184, 125, 75, 0.35);
+  text-shadow: none;
+}
+
+body.got-theme-parchment #chat-log .chat-message,
+body.got-theme-parchment .chat-message {
+  background: #feefd1;
+  color: var(--got-text);
+  border: 1px solid var(--got-border);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(33, 27, 8, 0.14);
+}
+
+body.got-theme-parchment .chat-message .message-header {
+  color: var(--got-text-muted);
+  border-bottom: 1px solid rgba(105, 59, 15, 0.35);
+  padding-bottom: 2px;
+  margin-bottom: 4px;
+}
+
+body.got-theme-parchment .chat-message .message-sender {
+  color: var(--got-accent);
+  font-weight: 700;
+}
+
+body.got-theme-parchment #chat-form textarea,
+body.got-theme-parchment .chat-form textarea {
+  background: #feefd1;
+  color: var(--got-text);
+  border: 1px solid var(--got-border);
+  border-radius: 3px;
+}
+
+/* Scene Controls, Navigation, Hotbar & Players */
+body.got-theme-parchment #players,
+body.got-theme-parchment #hotbar .bar-controls,
+body.got-theme-parchment #hotbar #macro-list,
+body.got-theme-parchment #scene-navigation .scene-navigation-menu,
+body.got-theme-parchment #navigation #scene-list .scene {
+  background: #f4e6c8;
+  color: var(--got-text);
+  border: 1.5px solid var(--got-border);
+  box-shadow: 0 4px 12px rgba(20, 14, 6, 0.3);
+}
+
+body.got-theme-parchment #controls .control-tool,
+body.got-theme-parchment #controls .scene-control,
+body.got-theme-parchment #scene-controls button,
+body.got-theme-parchment .ui-control {
+  background: #feefd1;
+  color: var(--got-text);
+  border: 1px solid var(--got-border);
+  box-shadow: 0 2px 6px rgba(20, 14, 6, 0.22);
+}
+
+body.got-theme-parchment #controls .control-tool.active,
+body.got-theme-parchment #controls .scene-control.active,
+body.got-theme-parchment #controls .control-tool:hover,
+body.got-theme-parchment #controls .scene-control:hover,
+body.got-theme-parchment #scene-controls button.active,
+body.got-theme-parchment #scene-controls button:hover,
+body.got-theme-parchment .ui-control.active,
+body.got-theme-parchment .ui-control:hover {
+  background: #64140e;
+  color: #ffffff;
+  border-color: #693b0f;
+}
+
+body.got-theme-parchment #hotbar .macro {
+  background: #feefd1;
+  border: 1px solid var(--got-border);
+  color: var(--got-text);
+}
+
+body.got-theme-parchment #hotbar .macro:hover {
+  border-color: var(--got-accent);
+}
+
+/* Forms, Inputs, Selects & Buttons */
+body.got-theme-parchment input[type="text"],
+body.got-theme-parchment input[type="number"],
+body.got-theme-parchment input[type="search"],
+body.got-theme-parchment select,
+body.got-theme-parchment textarea {
+  background: #feefd1;
+  color: var(--got-text);
+  border: 1px solid var(--got-border);
+  border-radius: 3px;
+}
+
+body.got-theme-parchment input:focus,
+body.got-theme-parchment select:focus,
+body.got-theme-parchment textarea:focus {
+  border-color: var(--got-accent);
+  box-shadow: 0 0 0 1px var(--got-accent);
+  outline: none;
+}
+
+body.got-theme-parchment button {
+  background: #feefd1;
+  color: var(--got-text);
+  border: 1px solid var(--got-border);
+  border-radius: 3px;
+}
+
+body.got-theme-parchment button:hover {
+  background: #b87d4b;
+  color: #211b08;
+  border-color: var(--got-border);
+}
+
+/* Shared got-rpg Sheet Elements (Unit, Mount, Item, Dialogs) */
+body.got-theme-parchment .got-ability-card,
+body.got-theme-parchment .got-stat-box,
+body.got-theme-parchment .got-item-row {
+  background: #feefd1;
+  border: 1px solid var(--got-border);
+}
+
+body.got-theme-parchment .got-tabs {
+  border-bottom: 1.5px solid var(--got-border);
+}
+
+body.got-theme-parchment .got-tabs .item {
+  background: #feefd1;
+  color: var(--got-text);
+  border: 1px solid var(--got-border);
+  border-radius: 3px;
+}
+
+body.got-theme-parchment .got-tabs .item.active {
+  background: #64140e;
+  color: #ffffff;
+  border-color: var(--got-border);
+}
+
+body.got-theme-parchment .got-die.kept {
+  background: #b87d4b;
+  color: #211b08;
+  border-color: #693b0f;
+}
+
+body.got-theme-parchment .got-die.discarded {
+  background: #efe1c3;
+  color: var(--got-text-muted);
+  opacity: 0.7;
+}
+
+body.got-theme-parchment .got-section-header {
+  border-bottom-color: var(--got-border);
+}
+
+body.got-theme-parchment .got-heraldry-preview {
+  background: #feefd1;
+}
+
+body.got-theme-parchment .got-primary-btn {
+  background: #64140e;
+  color: #ffffff;
+  border-color: var(--got-border);
+}
+
+/* ==========================================================================
+   2. CASA DO DRAGÃO (Dark Obsidian, Crimson & Gold Theme)
+   ========================================================================== */
+body.got-theme-dragon {
+  --got-bg: #0d0b0c;
+  --got-surface: #161315;
+  --got-surface-alt: #221d20;
+  --got-parchment: #161315;
+  --got-parchment-border: #8c6a22;
+  --got-accent: #7a0d0d;
+  --got-accent-hover: #991515;
+  --got-gold: #c89b3c;
+  --got-gold-bright: #d2a444;
+  --got-text: #f2e8df;
+  --got-text-muted: #c3a4a0;
+  --got-border: #8c6a22;
+
+  --color-text-primary: #f2e8df;
+  --color-text-secondary: #d2c5b8;
+  --color-text-light-primary: #f2e8df;
+  --color-text-light-highlight: #c89b3c;
+  --color-border-light-primary: #8c6a22;
+  --color-border-light-tertiary: #58413e;
+  --color-border-highlight: #c89b3c;
+  --color-border-highlight-alt: #7a0d0d;
+  --color-shadow-primary: rgba(0, 0, 0, 0.7);
+
+  color: var(--got-text);
+}
+
+/* Windows & ApplicationV2 Containers */
+body.got-theme-dragon .application,
+body.got-theme-dragon .window-app {
+  background-color: #161315;
+  background-image: radial-gradient(
+    ellipse at 50% 20%,
+    rgba(122, 13, 13, 0.16) 0%,
+    rgba(22, 19, 21, 0.94) 55%,
+    rgba(13, 11, 12, 0.99) 100%
+  );
+  color: var(--got-text);
+  border: 2px solid var(--got-border);
+  border-radius: 5px;
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, 0.85),
+    inset 0 0 30px rgba(200, 155, 60, 0.08);
+}
+
+body.got-theme-dragon .application .window-header,
+body.got-theme-dragon .window-app .window-header {
+  background: linear-gradient(180deg, #2a0a0c 0%, #16090b 100%);
+  color: #f2e8df;
+  border-bottom: 1.5px solid var(--got-border);
+  font-family: "Cinzel", "Modesto Condensed", Georgia, serif;
+}
+
+body.got-theme-dragon .application .window-header .window-title,
+body.got-theme-dragon .window-app .window-header .window-title,
+body.got-theme-dragon .application .window-header button,
+body.got-theme-dragon .window-app .window-header a {
+  color: #c89b3c;
+}
+
+body.got-theme-dragon .application .window-content,
+body.got-theme-dragon .window-app .window-content {
+  background: transparent;
+  color: var(--got-text);
+}
+
+/* Sidebar & Chat */
+body.got-theme-dragon #sidebar,
+body.got-theme-dragon .sidebar-popout {
+  background-color: #161315;
+  background-image: radial-gradient(
+    ellipse at 50% 20%,
+    rgba(122, 13, 13, 0.14) 0%,
+    rgba(22, 19, 21, 0.95) 60%,
+    rgba(13, 11, 12, 0.99) 100%
+  );
+  color: var(--got-text);
+  border: 2px solid var(--got-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8);
+}
+
+body.got-theme-dragon #sidebar-tabs,
+body.got-theme-dragon #sidebar menu.flexcol {
+  background: linear-gradient(180deg, #221d20 0%, #161315 100%);
+  border-bottom: 1.5px solid var(--got-border);
+}
+
+body.got-theme-dragon #sidebar-tabs .item,
+body.got-theme-dragon #sidebar-tabs button {
+  color: #c3a4a0;
+}
+
+body.got-theme-dragon #sidebar-tabs .item.active,
+body.got-theme-dragon #sidebar-tabs button.active,
+body.got-theme-dragon #sidebar-tabs .item:hover,
+body.got-theme-dragon #sidebar-tabs button:hover {
+  color: #c89b3c;
+  background: rgba(122, 13, 13, 0.35);
+  text-shadow: none;
+}
+
+body.got-theme-dragon #chat-log .chat-message,
+body.got-theme-dragon .chat-message {
+  background: #221d20;
+  color: var(--got-text);
+  border: 1px solid #58413e;
+  border-radius: 4px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+body.got-theme-dragon .chat-message .message-header {
+  color: var(--got-text-muted);
+  border-bottom: 1px solid rgba(140, 106, 34, 0.4);
+  padding-bottom: 2px;
+  margin-bottom: 4px;
+}
+
+body.got-theme-dragon .chat-message .message-sender {
+  color: #c89b3c;
+  font-weight: 700;
+}
+
+body.got-theme-dragon #chat-form textarea,
+body.got-theme-dragon .chat-form textarea {
+  background: #221d20;
+  color: var(--got-text);
+  border: 1px solid var(--got-border);
+  border-radius: 3px;
+}
+
+/* Scene Controls, Navigation, Hotbar & Players */
+body.got-theme-dragon #players,
+body.got-theme-dragon #hotbar .bar-controls,
+body.got-theme-dragon #hotbar #macro-list,
+body.got-theme-dragon #scene-navigation .scene-navigation-menu,
+body.got-theme-dragon #navigation #scene-list .scene {
+  background: #161315;
+  color: var(--got-text);
+  border: 1.5px solid var(--got-border);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
+}
+
+body.got-theme-dragon #controls .control-tool,
+body.got-theme-dragon #controls .scene-control,
+body.got-theme-dragon #scene-controls button,
+body.got-theme-dragon .ui-control {
+  background: #221d20;
+  color: var(--got-text);
+  border: 1px solid var(--got-border);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55);
+}
+
+body.got-theme-dragon #controls .control-tool.active,
+body.got-theme-dragon #controls .scene-control.active,
+body.got-theme-dragon #controls .control-tool:hover,
+body.got-theme-dragon #controls .scene-control:hover,
+body.got-theme-dragon #scene-controls button.active,
+body.got-theme-dragon #scene-controls button:hover,
+body.got-theme-dragon .ui-control.active,
+body.got-theme-dragon .ui-control:hover {
+  background: #7a0d0d;
+  color: #ffffff;
+  border-color: #c89b3c;
+  box-shadow: 0 0 8px rgba(200, 155, 60, 0.35);
+}
+
+body.got-theme-dragon #hotbar .macro {
+  background: #221d20;
+  border: 1px solid #58413e;
+  color: var(--got-text);
+}
+
+body.got-theme-dragon #hotbar .macro:hover {
+  border-color: #c89b3c;
+}
+
+/* Forms, Inputs, Selects & Buttons */
+body.got-theme-dragon input[type="text"],
+body.got-theme-dragon input[type="number"],
+body.got-theme-dragon input[type="search"],
+body.got-theme-dragon select,
+body.got-theme-dragon textarea {
+  background: #221d20;
+  color: var(--got-text);
+  border: 1px solid var(--got-border);
+  border-radius: 3px;
+}
+
+body.got-theme-dragon input:focus,
+body.got-theme-dragon select:focus,
+body.got-theme-dragon textarea:focus {
+  border-color: #c89b3c;
+  box-shadow: 0 0 0 1px #c89b3c;
+  outline: none;
+}
+
+body.got-theme-dragon button {
+  background: #221d20;
+  color: var(--got-text);
+  border: 1px solid var(--got-border);
+  border-radius: 3px;
+}
+
+body.got-theme-dragon button:hover {
+  background: #c89b3c;
+  color: #1e1b1c;
+  border-color: #d2a444;
+}
+
+/* Shared got-rpg Sheet Elements (Unit, Mount, Item, Dialogs) */
+body.got-theme-dragon .got-ability-card,
+body.got-theme-dragon .got-stat-box,
+body.got-theme-dragon .got-item-row {
+  background: #221d20;
+  border: 1px solid #58413e;
+}
+
+body.got-theme-dragon .got-tabs {
+  border-bottom: 1.5px solid var(--got-border);
+}
+
+body.got-theme-dragon .got-tabs .item {
+  background: #221d20;
+  color: var(--got-text);
+  border: 1px solid var(--got-border);
+  border-radius: 3px;
+}
+
+body.got-theme-dragon .got-tabs .item.active {
+  background: #7a0d0d;
+  color: #ffffff;
+  border-color: #c89b3c;
+}
+
+body.got-theme-dragon .got-die.kept {
+  background: #c89b3c;
+  color: #1e1b1c;
+  border-color: #8c6a22;
+}
+
+body.got-theme-dragon .got-die.discarded {
+  background: #2c2528;
+  color: var(--got-text-muted);
+  opacity: 0.65;
+}
+
+body.got-theme-dragon .got-section-header {
+  border-bottom-color: var(--got-border);
+}
+
+body.got-theme-dragon .got-heraldry-preview {
+  background: #221d20;
+}
+
+body.got-theme-dragon .got-primary-btn {
+  background: #7a0d0d;
+  color: #ffffff;
+  border-color: #c89b3c;
+}

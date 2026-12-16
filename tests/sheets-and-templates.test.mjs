@@ -108,15 +108,20 @@ test("every template with data-edit='img' also includes data-action='editImage'"
   }
 });
 
-test("marble theme assets and stylesheet are present and registered in system.json", () => {
+test("parchment and dragon UI themes are present and registered in system.json", () => {
   const sys = JSON.parse(readFileSync(resolve(ROOT, "system.json"), "utf8"));
-  assert.ok(sys.styles.includes("styles/marble-theme.css"), "system.json must include styles/marble-theme.css");
+  assert.ok(sys.styles.includes("styles/themes.css"), "system.json must include styles/themes.css");
+  assert.ok(sys.styles.includes("styles/house-sheet.css"), "system.json must include styles/house-sheet.css");
 
-  const css = readFileSync(resolve(ROOT, "styles/marble-theme.css"), "utf8");
-  assert.match(css, /body\.got-theme-marble/);
+  const css = readFileSync(resolve(ROOT, "styles/themes.css"), "utf8");
+  assert.match(css, /body\.got-theme-parchment/);
+  assert.match(css, /body\.got-theme-dragon/);
 
-  const svg = readFileSync(resolve(ROOT, "assets/textures/marble.svg"), "utf8");
-  assert.match(svg, /<svg[\s\S]*<\/svg>/);
+  const charCss = readFileSync(resolve(ROOT, "styles/character-sheet.css"), "utf8");
+  assert.match(charCss, /body\.got-theme-dragon/);
+
+  const houseCss = readFileSync(resolve(ROOT, "styles/house-sheet.css"), "utf8");
+  assert.match(houseCss, /body\.got-theme-dragon/);
 });
 
 test("buildCoatOfArmsSvg produces valid SVG and randomHeraldryConfig returns valid keys", () => {

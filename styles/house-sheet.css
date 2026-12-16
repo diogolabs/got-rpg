@@ -12,6 +12,7 @@
   --house-well: #FEEFD1;
   --house-ruled: #EFE1C3;
   --house-ink: #211B08;
+  --house-on-bronze: #211B08;
   --house-ink-muted: #4F4630;
   --house-white: #FFFFFF;
 
@@ -331,7 +332,7 @@ body.got-theme-marble .got-rpg.sheet.house .got-house-bar-add:hover {
   font-family: var(--house-font-display);
   font-size: 12px;
   font-weight: 600;
-  color: var(--house-ink);
+  color: var(--house-on-bronze);
   text-transform: uppercase;
   text-align: center;
 }
@@ -584,4 +585,70 @@ body.got-theme-marble .got-rpg.sheet.house .got-house-item-del {
   .got-rpg.sheet.house .got-col-7 {
     grid-column: span 12;
   }
+}
+
+/* ==========================================================================
+   Casa do Dragão (Dark Theme Overrides for House Sheet)
+   ========================================================================== */
+body.got-theme-dragon .got-rpg.sheet.house {
+  --house-crimson: #7A0D0D;
+  --house-crimson-hover: #991515;
+  --house-bronze: #C89B3C;
+  --house-bronze-dark: #8C6A22;
+  --house-cream: #161315;
+  --house-well: #221D20;
+  --house-ruled: #2C2528;
+  --house-ink: #F2E8DF;
+  --house-on-bronze: #1E1B1C;
+  --house-ink-muted: #C3A4A0;
+}
+
+body.got-theme-dragon .got-rpg.sheet.house .window-content,
+body.got-theme-dragon .got-rpg.sheet.house .got-house-root {
+  background: #0D0B0C;
+}
+
+body.got-theme-dragon .got-rpg.sheet.house .got-house-page {
+  background-color: #161315;
+  background-image: radial-gradient(
+    ellipse at 50% 25%,
+    rgba(122, 13, 13, 0.16) 0%,
+    rgba(22, 19, 21, 0.92) 55%,
+    rgba(13, 11, 12, 0.98) 100%
+  );
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.85),
+    inset 0 0 42px rgba(200, 155, 60, 0.12);
+}
+
+body.got-theme-dragon .got-rpg.sheet.house .got-house-brand,
+body.got-theme-dragon .got-rpg.sheet.house .got-house-shield-val,
+body.got-theme-dragon .got-rpg.sheet.house .got-house-arms-edit,
+body.got-theme-dragon .got-rpg.sheet.house .got-house-motto-textarea {
+  color: #C89B3C;
+}
+
+body.got-theme-dragon .got-rpg.sheet.house .got-house-arms-edit:hover {
+  background: #C89B3C;
+  color: #1E1B1C;
+}
+
+body.got-theme-dragon .got-rpg.sheet.house .got-house-ruled-textarea {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 23px,
+    rgba(140, 106, 34, 0.5) 23px,
+    rgba(140, 106, 34, 0.5) 24px
+  );
+}
+
+body.got-theme-dragon .got-rpg.sheet.house .got-house-empty-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 23px,
+    rgba(140, 106, 34, 0.35) 23px,
+    rgba(140, 106, 34, 0.35) 24px
+  );
 }
