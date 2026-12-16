@@ -53,18 +53,28 @@
     },
     "Sheets": {
       "Tabs": {
+        "Main": "Ficha Principal",
         "Abilities": "Habilidades",
         "Combat": "Combate",
         "Intrigue": "Intriga",
         "Qualities": "Qualidades",
         "Equipment": "Equipamento",
-        "Bio": "Biografia"
+        "Bio": "Biografia",
+        "BioAppearance": "Biografia & Aparência"
       },
       "Character": {
+        "House": "Casa",
         "Age": "Idade",
+        "Gender": "Sexo",
+        "Player": "Jogador",
         "Destiny": "Destino",
         "Glory": "Glória",
-        "Experience": "Experiência"
+        "Experience": "Experiência",
+        "Motto": "Descrição / Mote",
+        "OtherLanguages": "Outros Idiomas",
+        "SpecialtyName": "Nome da Especialidade",
+        "BonusDiceShort": "Dados Bônus (B)",
+        "NoSpecialties": "—"
       },
       "Combat": {
         "Health": "Saúde",
@@ -81,6 +91,7 @@
       "Intrigue": {
         "Composure": "Compostura",
         "Defense": "Defesa de Intriga",
+        "Victories": "Vitórias",
         "Frustration": "Frustração",
         "Disposition": "Disposição"
       },
@@ -93,13 +104,29 @@
         "Silver": "Veados de Prata",
         "Copper": "Estrelas de Cobre",
         "Items": "Equipamentos",
-        "Poisons": "Venenos"
+        "Poisons": "Venenos",
+        "Possessions": "Posses"
+      },
+      "Appearance": {
+        "Title": "Aparência",
+        "Height": "Altura",
+        "Weight": "Peso",
+        "Eyes": "Olhos",
+        "Hair": "Cabelos",
+        "DistinguishingMarks": "Marcas de Distinção",
+        "Details": "Detalhes"
       },
       "Bio": {
+        "Personality": "Personalidade",
+        "PersonalityNotes": "Notas de Personalidade",
         "Virtue": "Virtude",
         "Vice": "Vício",
         "Motivation": "Motivação",
         "Goal": "Objetivo",
+        "Oaths": "Juramentos",
+        "Obligations": "Obrigações",
+        "Allies": "Aliados",
+        "Enemies": "Inimigos",
         "History": "História"
       },
       "House": {

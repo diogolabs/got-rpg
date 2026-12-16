@@ -14,14 +14,19 @@ export class GotActor extends Actor {
    * @param {number} [options.modifier=0]
    * @returns {Promise<ChatMessage|null>}
    */
-  async rollAbility(abilityKey, specialtyKey = null, options = {}) {
+  async rollAbility(abilityKey, specialtyRef = null, options = {}) {
     const abilityData = this.system.abilities?.[abilityKey];
     if (!abilityData) return null;
 
     const pool = Number(abilityData.rank ?? 2) + Number(abilityData.modifier ?? 0);
     let bonusDice = Number(options.bonusDice ?? 0);
-    if (specialtyKey && Array.isArray(abilityData.specialties)) {
-      const spec = abilityData.specialties.find((s) => s.key === specialtyKey);
+    let spec = null;
+    if (specialtyRef !== null && specialtyRef !== undefined && specialtyRef !== "" && Array.isArray(abilityData.specialties)) {
+      if (typeof specialtyRef === "number" || /^\d+$/.test(String(specialtyRef))) {
+        spec = abilityData.specialties[Number(specialtyRef)] ?? null;
+      } else {
+        spec = abilityData.specialties.find((s) => s.key === specialtyRef || s.label === specialtyRef) ?? null;
+      }
       if (spec) bonusDice += Number(spec.rank ?? 0);
     }
 
@@ -29,7 +34,9 @@ export class GotActor extends Actor {
     const baseMod = Number(this.system.penalties?.testModifier ?? 0) + Number(options.modifier ?? 0);
 
     const abilityLabel = game.i18n.localize(GOT_CONFIG.ABILITIES[abilityKey]?.label ?? abilityKey);
-    const specLabel = specialtyKey ? game.i18n.localize(`GOT.Specialties.${specialtyKey}`) : "";
+    const specLabel = spec
+      ? (spec.label?.trim() || (spec.key ? game.i18n.localize(`GOT.Specialties.${spec.key}`) : ""))
+      : (typeof specialtyRef === "string" && specialtyRef ? game.i18n.localize(`GOT.Specialties.${specialtyRef}`) : "");
     const title = specLabel ? `${abilityLabel} (${specLabel})` : abilityLabel;
 
     let params = {

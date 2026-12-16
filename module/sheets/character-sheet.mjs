@@ -6,15 +6,19 @@ const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
 
 export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
+  #addingSpecialtyFor = null;
+
   static DEFAULT_OPTIONS = {
     classes: ["got-rpg", "sheet", "actor", "character"],
-    position: { width: 780, height: 680 },
+    position: { width: 820, height: 720 },
     window: { resizable: true },
     form: { submitOnChange: true },
     actions: {
       rollAbility: CharacterSheetV2.#onRollAbility,
       rollSpecialty: CharacterSheetV2.#onRollSpecialty,
-      addSpecialty: CharacterSheetV2.#onAddSpecialty,
+      openAddSpecialty: CharacterSheetV2.#onOpenAddSpecialty,
+      saveSpecialty: CharacterSheetV2.#onSaveSpecialty,
+      cancelAddSpecialty: CharacterSheetV2.#onCancelAddSpecialty,
       deleteSpecialty: CharacterSheetV2.#onDeleteSpecialty,
       createItem: CharacterSheetV2.#onCreateItem,
       editItem: CharacterSheetV2.#onEditItem,
@@ -33,14 +37,12 @@ export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   static TABS = {
     primary: {
       tabs: [
-        { id: "abilities", label: "GOT.Sheets.Tabs.Abilities" },
+        { id: "main", label: "GOT.Sheets.Tabs.Main" },
         { id: "combat", label: "GOT.Sheets.Tabs.Combat" },
-        { id: "intrigue", label: "GOT.Sheets.Tabs.Intrigue" },
-        { id: "qualities", label: "GOT.Sheets.Tabs.Qualities" },
         { id: "equipment", label: "GOT.Sheets.Tabs.Equipment" },
-        { id: "bio", label: "GOT.Sheets.Tabs.Bio" }
+        { id: "bio", label: "GOT.Sheets.Tabs.BioAppearance" }
       ],
-      initial: "abilities"
+      initial: "main"
     }
   };
 
@@ -52,24 +54,34 @@ export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     context.system = system;
     context.tabs = this._prepareTabs("primary");
 
-    context.abilities = Object.entries(GOT_CONFIG.ABILITIES).map(([key, cfg]) => {
-      const data = system.abilities[key] ?? { rank: 2, modifier: 0, specialties: [] };
-      return {
-        key,
-        label: game.i18n.localize(cfg.label),
-        rank: data.rank,
-        modifier: data.modifier,
-        availableSpecialties: cfg.specialties.map((s) => ({
-          key: s,
-          label: game.i18n.localize(`GOT.Specialties.${s}`)
-        })),
-        specialties: (data.specialties ?? []).map((s, idx) => ({
-          ...s,
-          index: idx,
-          displayLabel: s.key ? game.i18n.localize(`GOT.Specialties.${s.key}`) : s.label
-        }))
-      };
-    });
+    const lang = game.i18n.lang || "pt-BR";
+    context.abilities = Object.entries(GOT_CONFIG.ABILITIES)
+      .map(([key, cfg]) => {
+        const data = system.abilities[key] ?? { rank: 2, modifier: 0, specialties: [] };
+        const specList = data.specialties ?? [];
+        return {
+          key,
+          label: game.i18n.localize(cfg.label),
+          rank: data.rank,
+          modifier: data.modifier,
+          isAddingSpecialty: this.#addingSpecialtyFor === key,
+          specialties: specList.map((s, idx) => ({
+            ...s,
+            index: idx,
+            displayLabel: s.label?.trim() || (s.key ? game.i18n.localize(`GOT.Specialties.${s.key}`) : ""),
+            isLast: idx === specList.length - 1
+          }))
+        };
+      })
+      .sort((a, b) => a.label.localeCompare(b.label, lang));
+
+    context.houses = (game.actors?.contents ?? [])
+      .filter((a) => a.type === "house")
+      .map((h) => ({
+        uuid: h.uuid,
+        name: h.name,
+        selected: h.uuid === system.house
+      }));
 
     const items = this.actor.items.contents;
     context.weapons = items
@@ -119,17 +131,33 @@ export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static async #onRollSpecialty(event, target) {
     const abilityKey = target.dataset.ability;
-    const specialtyKey = target.dataset.specialty;
-    return this.actor.rollAbility(abilityKey, specialtyKey, { showDialog: event.shiftKey });
+    const index = Number(target.dataset.index);
+    return this.actor.rollAbility(abilityKey, index, { showDialog: event.shiftKey });
   }
 
-  static async #onAddSpecialty(_event, target) {
+  static #onOpenAddSpecialty(_event, target) {
+    this.#addingSpecialtyFor = target.dataset.ability ?? null;
+    this.render();
+  }
+
+  static #onCancelAddSpecialty() {
+    this.#addingSpecialtyFor = null;
+    this.render();
+  }
+
+  static async #onSaveSpecialty(_event, target) {
     const abilityKey = target.dataset.ability;
-    const cfg = GOT_CONFIG.ABILITIES[abilityKey];
-    if (!cfg) return;
+    if (!abilityKey || !GOT_CONFIG.ABILITIES[abilityKey]) return;
+
+    const nameInput = this.element?.querySelector("[data-specialty-name]");
+    const rankInput = this.element?.querySelector("[data-specialty-rank]");
+    const name = String(nameInput?.value ?? "").trim();
+    if (!name) return;
+
+    const rank = Math.max(1, Number(rankInput?.value ?? 1) || 1);
     const current = foundry.utils.deepClone(this.actor.system.abilities[abilityKey]?.specialties ?? []);
-    const firstKey = cfg.specialties[0] ?? "";
-    current.push({ key: firstKey, label: "", rank: 1 });
+    current.push({ key: "", label: name, rank });
+    this.#addingSpecialtyFor = null;
     await this.actor.update({ [`system.abilities.${abilityKey}.specialties`]: current });
   }
 

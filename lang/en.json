@@ -53,18 +53,28 @@
     },
     "Sheets": {
       "Tabs": {
+        "Main": "Main Sheet",
         "Abilities": "Abilities",
         "Combat": "Combat",
         "Intrigue": "Intrigue",
         "Qualities": "Qualities",
         "Equipment": "Equipment",
-        "Bio": "Biography"
+        "Bio": "Biography",
+        "BioAppearance": "Biography & Appearance"
       },
       "Character": {
+        "House": "House",
         "Age": "Age",
+        "Gender": "Gender",
+        "Player": "Player",
         "Destiny": "Destiny",
         "Glory": "Glory",
-        "Experience": "Experience"
+        "Experience": "Experience",
+        "Motto": "Description / Motto",
+        "OtherLanguages": "Other Languages",
+        "SpecialtyName": "Specialty Name",
+        "BonusDiceShort": "Bonus Dice (B)",
+        "NoSpecialties": "—"
       },
       "Combat": {
         "Health": "Health",
@@ -81,6 +91,7 @@
       "Intrigue": {
         "Composure": "Composure",
         "Defense": "Intrigue Defense",
+        "Victories": "Victories",
         "Frustration": "Frustration",
         "Disposition": "Disposition"
       },
@@ -93,13 +104,29 @@
         "Silver": "Silver Stags",
         "Copper": "Copper Pennies",
         "Items": "Equipment",
-        "Poisons": "Poisons"
+        "Poisons": "Poisons",
+        "Possessions": "Possessions"
+      },
+      "Appearance": {
+        "Title": "Appearance",
+        "Height": "Height",
+        "Weight": "Weight",
+        "Eyes": "Eyes",
+        "Hair": "Hair",
+        "DistinguishingMarks": "Distinguishing Marks",
+        "Details": "Details"
       },
       "Bio": {
+        "Personality": "Personality",
+        "PersonalityNotes": "Personality Notes",
         "Virtue": "Virtue",
         "Vice": "Vice",
         "Motivation": "Motivation",
         "Goal": "Goal",
+        "Oaths": "Oaths",
+        "Obligations": "Obligations",
+        "Allies": "Allies",
+        "Enemies": "Enemies",
         "History": "History"
       },
       "House": {

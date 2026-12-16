@@ -150,3 +150,14 @@ test("house-sheet.hbs has editCoatOfArms, labeled Base/Mod resources, and create
     );
   }
 });
+
+test("character-sheet.hbs uses 4 tabs (main, combat, equipment, bio) and inline specialty editor", () => {
+  const content = readFileSync(resolve(ROOT, "templates/actors/character-sheet.hbs"), "utf8");
+  for (const tab of ["main", "combat", "equipment", "bio"]) {
+    assert.match(content, new RegExp(`data-tab="${tab}"`), `Missing tab ${tab} in character-sheet.hbs`);
+  }
+  assert.match(content, /data-action="openAddSpecialty"/);
+  assert.match(content, /data-action="saveSpecialty"/);
+  assert.match(content, /data-specialty-name/);
+  assert.match(content, /data-specialty-rank/);
+});

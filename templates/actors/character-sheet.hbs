@@ -5,8 +5,25 @@
       <input class="got-name-input" type="text" name="name" value="{{actor.name}}" />
       <div class="got-header-meta">
         <label class="got-field">
+          <span>{{localize "GOT.Sheets.Character.House"}}</span>
+          <select name="system.house">
+            <option value="">—</option>
+            {{#each houses}}
+              <option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+            {{/each}}
+          </select>
+        </label>
+        <label class="got-field">
           <span>{{localize "GOT.Sheets.Character.Age"}}</span>
           <input type="number" name="system.age" value="{{system.age}}" min="0" />
+        </label>
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Character.Gender"}}</span>
+          <input type="text" name="system.gender" value="{{system.gender}}" />
+        </label>
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Character.Player"}}</span>
+          <input type="text" name="system.playerName" value="{{system.playerName}}" />
         </label>
         <label class="got-field">
           <span>{{localize "GOT.Sheets.Character.Destiny"}}</span>
@@ -20,6 +37,10 @@
           <span>{{localize "GOT.Sheets.Character.Experience"}}</span>
           <input type="number" name="system.experience.total" value="{{system.experience.total}}" min="0" />
         </label>
+        <label class="got-field got-field-wide">
+          <span>{{localize "GOT.Sheets.Character.Motto"}}</span>
+          <input type="text" name="system.motto" value="{{system.motto}}" />
+        </label>
       </div>
     </div>
   </header>
@@ -31,33 +52,109 @@
   </nav>
 
   <section class="got-tab-body">
-    <div class="tab {{tabs.abilities.cssClass}}" data-tab="abilities" data-group="primary">
-      <div class="got-abilities-grid">
+    <div class="tab {{tabs.main.cssClass}}" data-tab="main" data-group="primary">
+      <div class="got-abilities-table">
         {{#each abilities}}
-          <div class="got-ability-card">
-            <div class="got-ability-row">
-              <button type="button" class="got-roll-btn" data-action="rollAbility" data-ability="{{key}}">{{label}}</button>
-              <input class="got-num-sm" type="number" name="system.abilities.{{key}}.rank" value="{{rank}}" min="0" />
-              <button type="button" class="got-icon-btn" data-action="addSpecialty" data-ability="{{key}}" title="{{localize 'GOT.UI.Add'}}">+</button>
+          <div class="got-ability-line">
+            <input class="got-num-sm" type="number" name="system.abilities.{{key}}.rank" value="{{rank}}" min="0" />
+            <button type="button" class="got-roll-btn" data-action="rollAbility" data-ability="{{key}}">{{label}}</button>
+            <div class="got-specialties-inline">
+              {{#if specialties.length}}
+                {{#each specialties}}
+                  <span class="got-specialty-item">
+                    <button type="button" class="got-specialty-link" data-action="rollSpecialty" data-ability="{{../key}}" data-index="{{index}}" title="{{localize 'GOT.UI.Roll'}}">{{displayLabel}} {{rank}}B</button>
+                    <button type="button" class="got-specialty-remove" data-action="deleteSpecialty" data-ability="{{../key}}" data-index="{{index}}" title="{{localize 'GOT.UI.Delete'}}">×</button>{{#unless isLast}}, {{/unless}}
+                  </span>
+                {{/each}}
+              {{else}}
+                <span class="got-specialty-empty">{{localize "GOT.Sheets.Character.NoSpecialties"}}</span>
+              {{/if}}
             </div>
-            {{#each specialties}}
-              <div class="got-specialty-row">
-                <select name="system.abilities.{{../key}}.specialties.{{index}}.key">
-                  {{#each ../availableSpecialties}}
-                    <option value="{{key}}" {{#if (eq key ../key)}}selected{{/if}}>{{label}}</option>
-                  {{/each}}
-                </select>
-                <input class="got-num-sm" type="number" name="system.abilities.{{../key}}.specialties.{{index}}.rank" value="{{rank}}" min="0" />
-                <button type="button" class="got-icon-btn" data-action="rollSpecialty" data-ability="{{../key}}" data-specialty="{{key}}" title="{{localize 'GOT.UI.Roll'}}">
-                  <i class="fa-solid fa-dice-d6"></i>
-                </button>
-                <button type="button" class="got-icon-btn" data-action="deleteSpecialty" data-ability="{{../key}}" data-index="{{index}}" title="{{localize 'GOT.UI.Delete'}}">
-                  <i class="fa-solid fa-xmark"></i>
-                </button>
-              </div>
-            {{/each}}
+            <button type="button" class="got-icon-btn" data-action="openAddSpecialty" data-ability="{{key}}" title="{{localize 'GOT.UI.Add'}}">+</button>
           </div>
+          {{#if isAddingSpecialty}}
+            <div class="got-specialty-editor">
+              <input type="text" data-specialty-name placeholder="{{localize 'GOT.Sheets.Character.SpecialtyName'}}" />
+              <input class="got-num-sm" type="number" data-specialty-rank value="1" min="1" title="{{localize 'GOT.Sheets.Character.BonusDiceShort'}}" />
+              <button type="button" class="got-icon-btn" data-action="saveSpecialty" data-ability="{{key}}" title="{{localize 'GOT.UI.Confirm'}}">✓</button>
+              <button type="button" class="got-icon-btn" data-action="cancelAddSpecialty" title="{{localize 'GOT.UI.Cancel'}}">×</button>
+            </div>
+          {{/if}}
         {{/each}}
+      </div>
+
+      <div class="got-other-languages">
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Character.OtherLanguages"}}</span>
+          <input type="text" name="system.otherLanguages" value="{{system.otherLanguages}}" />
+        </label>
+      </div>
+
+      <div class="got-section-header">
+        <h3>{{localize "GOT.Sheets.Tabs.Intrigue"}}</h3>
+      </div>
+      <div class="got-stats-bar">
+        <div class="got-stat-box">
+          <label>{{localize "GOT.Sheets.Intrigue.Defense"}}</label>
+          <strong>{{system.intrigue.intrigueDefense}}</strong>
+        </div>
+        <div class="got-stat-box">
+          <label>{{localize "GOT.Sheets.Intrigue.Composure"}}</label>
+          <div class="got-stat-inline"><input type="number" name="system.intrigue.composure.value" value="{{system.intrigue.composure.value}}" min="0" /> <span>/ {{system.intrigue.composure.max}}</span></div>
+        </div>
+        <div class="got-stat-box">
+          <label>{{localize "GOT.Sheets.Intrigue.Victories"}}</label>
+          <input type="number" name="system.intrigue.victories" value="{{system.intrigue.victories}}" min="0" />
+        </div>
+        <div class="got-stat-box">
+          <label>{{localize "GOT.Sheets.Intrigue.Frustration"}}</label>
+          <input type="number" name="system.intrigue.frustration" value="{{system.intrigue.frustration}}" min="0" />
+        </div>
+        <div class="got-stat-box">
+          <label>{{localize "GOT.Sheets.Intrigue.Disposition"}} (RD {{currentDispositionDr}})</label>
+          <select name="system.intrigue.disposition">
+            {{#each dispositions}}
+              <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+            {{/each}}
+          </select>
+        </div>
+      </div>
+
+      <div class="got-qualities-split">
+        <div>
+          <div class="got-section-header">
+            <h3>{{localize "GOT.Sheets.Qualities.Benefits"}}</h3>
+            <button type="button" class="got-add-btn" data-action="createItem" data-type="benefit" title="{{localize 'GOT.UI.Add'}}">+</button>
+          </div>
+          <ul class="got-item-list">
+            {{#each benefits}}
+              <li class="got-item-row">
+                <span class="got-item-name">{{name}}</span>
+                <div class="got-item-controls">
+                  <button type="button" data-action="editItem" data-item-id="{{id}}">{{localize "GOT.UI.Edit"}}</button>
+                  <button type="button" data-action="deleteItem" data-item-id="{{id}}">{{localize "GOT.UI.Delete"}}</button>
+                </div>
+              </li>
+            {{/each}}
+          </ul>
+        </div>
+        <div>
+          <div class="got-section-header">
+            <h3>{{localize "GOT.Sheets.Qualities.Drawbacks"}}</h3>
+            <button type="button" class="got-add-btn" data-action="createItem" data-type="drawback" title="{{localize 'GOT.UI.Add'}}">+</button>
+          </div>
+          <ul class="got-item-list">
+            {{#each drawbacks}}
+              <li class="got-item-row">
+                <span class="got-item-name">{{name}}</span>
+                <div class="got-item-controls">
+                  <button type="button" data-action="editItem" data-item-id="{{id}}">{{localize "GOT.UI.Edit"}}</button>
+                  <button type="button" data-action="deleteItem" data-item-id="{{id}}">{{localize "GOT.UI.Delete"}}</button>
+                </div>
+              </li>
+            {{/each}}
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -117,68 +214,9 @@
       <ul class="got-item-list">
         {{#each armors}}
           <li class="got-item-row">
-            <span class="got-item-name">{{name}} <small>(VA {{system.rating}} / Pen {{system.penalty}})</small></span>
+            <span class="got-item-name">{{name}} <small>(VA {{system.rating}} / Pen {{system.penalty}} / Vol {{system.bulk}})</small></span>
             <div class="got-item-controls">
               <button type="button" data-action="toggleArmorEquip" data-item-id="{{id}}">{{#if system.equipped}}✓{{else}}○{{/if}}</button>
-              <button type="button" data-action="editItem" data-item-id="{{id}}">{{localize "GOT.UI.Edit"}}</button>
-              <button type="button" data-action="deleteItem" data-item-id="{{id}}">{{localize "GOT.UI.Delete"}}</button>
-            </div>
-          </li>
-        {{/each}}
-      </ul>
-    </div>
-
-    <div class="tab {{tabs.intrigue.cssClass}}" data-tab="intrigue" data-group="primary">
-      <div class="got-stats-bar">
-        <div class="got-stat-box">
-          <label>{{localize "GOT.Sheets.Intrigue.Composure"}}</label>
-          <div class="got-stat-inline"><input type="number" name="system.intrigue.composure.value" value="{{system.intrigue.composure.value}}" min="0" /> <span>/ {{system.intrigue.composure.max}}</span></div>
-        </div>
-        <div class="got-stat-box">
-          <label>{{localize "GOT.Sheets.Intrigue.Defense"}}</label>
-          <strong>{{system.intrigue.intrigueDefense}}</strong>
-        </div>
-        <div class="got-stat-box">
-          <label>{{localize "GOT.Sheets.Intrigue.Frustration"}}</label>
-          <input type="number" name="system.intrigue.frustration" value="{{system.intrigue.frustration}}" min="0" />
-        </div>
-        <div class="got-stat-box">
-          <label>{{localize "GOT.Sheets.Intrigue.Disposition"}} (RD {{currentDispositionDr}})</label>
-          <select name="system.intrigue.disposition">
-            {{#each dispositions}}
-              <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>
-            {{/each}}
-          </select>
-        </div>
-      </div>
-    </div>
-
-    <div class="tab {{tabs.qualities.cssClass}}" data-tab="qualities" data-group="primary">
-      <div class="got-section-header">
-        <h3>{{localize "GOT.Sheets.Qualities.Benefits"}}</h3>
-        <button type="button" class="got-add-btn" data-action="createItem" data-type="benefit" title="{{localize 'GOT.UI.Add'}}">+</button>
-      </div>
-      <ul class="got-item-list">
-        {{#each benefits}}
-          <li class="got-item-row">
-            <span class="got-item-name">{{name}}</span>
-            <div class="got-item-controls">
-              <button type="button" data-action="editItem" data-item-id="{{id}}">{{localize "GOT.UI.Edit"}}</button>
-              <button type="button" data-action="deleteItem" data-item-id="{{id}}">{{localize "GOT.UI.Delete"}}</button>
-            </div>
-          </li>
-        {{/each}}
-      </ul>
-
-      <div class="got-section-header">
-        <h3>{{localize "GOT.Sheets.Qualities.Drawbacks"}}</h3>
-        <button type="button" class="got-add-btn" data-action="createItem" data-type="drawback" title="{{localize 'GOT.UI.Add'}}">+</button>
-      </div>
-      <ul class="got-item-list">
-        {{#each drawbacks}}
-          <li class="got-item-row">
-            <span class="got-item-name">{{name}}</span>
-            <div class="got-item-controls">
               <button type="button" data-action="editItem" data-item-id="{{id}}">{{localize "GOT.UI.Edit"}}</button>
               <button type="button" data-action="deleteItem" data-item-id="{{id}}">{{localize "GOT.UI.Delete"}}</button>
             </div>
@@ -234,10 +272,56 @@
           </li>
         {{/each}}
       </ul>
+
+      <div class="got-bio-history">
+        <label class="got-field-label">{{localize "GOT.Sheets.Equipment.Possessions"}}</label>
+        <prose-mirror name="system.possessions" value="{{system.possessions}}">{{{system.possessions}}}</prose-mirror>
+      </div>
     </div>
 
     <div class="tab {{tabs.bio.cssClass}}" data-tab="bio" data-group="primary">
+      <div class="got-section-header">
+        <h3>{{localize "GOT.Sheets.Appearance.Title"}}</h3>
+      </div>
+      <div class="got-appearance-grid">
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Appearance.Height"}}</span>
+          <input type="text" name="system.appearance.height" value="{{system.appearance.height}}" />
+        </label>
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Appearance.Weight"}}</span>
+          <input type="text" name="system.appearance.weight" value="{{system.appearance.weight}}" />
+        </label>
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Appearance.Eyes"}}</span>
+          <input type="text" name="system.appearance.eyes" value="{{system.appearance.eyes}}" />
+        </label>
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Appearance.Hair"}}</span>
+          <input type="text" name="system.appearance.hair" value="{{system.appearance.hair}}" />
+        </label>
+        <label class="got-field got-field-wide">
+          <span>{{localize "GOT.Sheets.Appearance.DistinguishingMarks"}}</span>
+          <input type="text" name="system.appearance.distinguishingMarks" value="{{system.appearance.distinguishingMarks}}" />
+        </label>
+        <label class="got-field got-field-wide">
+          <span>{{localize "GOT.Sheets.Appearance.Details"}}</span>
+          <input type="text" name="system.appearance.details" value="{{system.appearance.details}}" />
+        </label>
+      </div>
+
+      <div class="got-section-header">
+        <h3>{{localize "GOT.Sheets.Bio.Personality"}}</h3>
+      </div>
       <div class="got-bio-fields">
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Bio.Goal"}}</span>
+          <input type="text" name="system.bio.goal" value="{{system.bio.goal}}" />
+        </label>
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Bio.Motivation"}}</span>
+          <input type="text" name="system.bio.motivation" value="{{system.bio.motivation}}" />
+        </label>
         <label class="got-field">
           <span>{{localize "GOT.Sheets.Bio.Virtue"}}</span>
           <input type="text" name="system.bio.virtue" value="{{system.bio.virtue}}" />
@@ -246,15 +330,31 @@
           <span>{{localize "GOT.Sheets.Bio.Vice"}}</span>
           <input type="text" name="system.bio.vice" value="{{system.bio.vice}}" />
         </label>
-        <label class="got-field">
-          <span>{{localize "GOT.Sheets.Bio.Motivation"}}</span>
-          <input type="text" name="system.bio.motivation" value="{{system.bio.motivation}}" />
-        </label>
-        <label class="got-field">
-          <span>{{localize "GOT.Sheets.Bio.Goal"}}</span>
-          <input type="text" name="system.bio.goal" value="{{system.bio.goal}}" />
+        <label class="got-field got-field-wide">
+          <span>{{localize "GOT.Sheets.Bio.PersonalityNotes"}}</span>
+          <input type="text" name="system.bio.personalityNotes" value="{{system.bio.personalityNotes}}" />
         </label>
       </div>
+
+      <div class="got-relations-grid">
+        <div class="got-bio-history">
+          <label class="got-field-label">{{localize "GOT.Sheets.Bio.Oaths"}}</label>
+          <prose-mirror name="system.bio.oaths" value="{{system.bio.oaths}}">{{{system.bio.oaths}}}</prose-mirror>
+        </div>
+        <div class="got-bio-history">
+          <label class="got-field-label">{{localize "GOT.Sheets.Bio.Obligations"}}</label>
+          <prose-mirror name="system.bio.obligations" value="{{system.bio.obligations}}">{{{system.bio.obligations}}}</prose-mirror>
+        </div>
+        <div class="got-bio-history">
+          <label class="got-field-label">{{localize "GOT.Sheets.Bio.Allies"}}</label>
+          <prose-mirror name="system.bio.allies" value="{{system.bio.allies}}">{{{system.bio.allies}}}</prose-mirror>
+        </div>
+        <div class="got-bio-history">
+          <label class="got-field-label">{{localize "GOT.Sheets.Bio.Enemies"}}</label>
+          <prose-mirror name="system.bio.enemies" value="{{system.bio.enemies}}">{{{system.bio.enemies}}}</prose-mirror>
+        </div>
+      </div>
+
       <div class="got-bio-history">
         <label class="got-field-label">{{localize "GOT.Sheets.Bio.History"}}</label>
         <prose-mirror name="system.bio.history" value="{{system.bio.history}}">{{{system.bio.history}}}</prose-mirror>

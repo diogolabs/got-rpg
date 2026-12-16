@@ -27,6 +27,9 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel {
       abilities: buildAbilitiesSchema(),
       age: new fields.NumberField({ required: true, integer: true, min: 0, initial: 20 }),
       gender: new fields.StringField({ blank: true }),
+      playerName: new fields.StringField({ blank: true }),
+      motto: new fields.StringField({ blank: true }),
+      otherLanguages: new fields.StringField({ blank: true }),
       house: new fields.DocumentUUIDField({ required: false, nullable: true }),
       destiny: new fields.SchemaField({
         current: new fields.NumberField({ integer: true, min: 0, initial: 0 }),
@@ -68,6 +71,7 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel {
         }),
         intrigueDefense: new fields.NumberField({ integer: true, min: 1, initial: 6 }),
         intrigueDefenseBonus: new fields.NumberField({ integer: true, initial: 0 }),
+        victories: new fields.NumberField({ integer: true, min: 0, initial: 0 }),
         frustration: new fields.NumberField({ integer: true, min: 0, initial: 0 }),
         disposition: new fields.StringField({
           choices: Object.keys(GOT_CONFIG.DISPOSITIONS),
@@ -79,6 +83,15 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel {
         silverStags: new fields.NumberField({ integer: true, min: 0, initial: 0 }),
         copperPennies: new fields.NumberField({ integer: true, min: 0, initial: 0 })
       }),
+      possessions: new fields.HTMLField({ blank: true }),
+      appearance: new fields.SchemaField({
+        height: new fields.StringField({ blank: true }),
+        weight: new fields.StringField({ blank: true }),
+        eyes: new fields.StringField({ blank: true }),
+        hair: new fields.StringField({ blank: true }),
+        distinguishingMarks: new fields.StringField({ blank: true }),
+        details: new fields.StringField({ blank: true })
+      }),
       penalties: new fields.SchemaField({
         testModifier: new fields.NumberField({ integer: true, initial: 0 }),
         dicePenalty: new fields.NumberField({ integer: true, initial: 0 }),
@@ -89,9 +102,11 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel {
         vice: new fields.StringField({ blank: true }),
         motivation: new fields.StringField({ blank: true }),
         goal: new fields.StringField({ blank: true }),
+        personalityNotes: new fields.StringField({ blank: true }),
         allies: new fields.HTMLField({ blank: true }),
         enemies: new fields.HTMLField({ blank: true }),
         oaths: new fields.HTMLField({ blank: true }),
+        obligations: new fields.HTMLField({ blank: true }),
         history: new fields.HTMLField({ blank: true })
       })
     };

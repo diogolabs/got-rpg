@@ -439,3 +439,101 @@
 .got-roll-outcome.failure {
   color: var(--got-danger);
 }
+
+/* Character Sheet: Compact Alphabetical Abilities Table & Inline Specialties */
+.got-field-wide {
+  grid-column: 1 / -1;
+}
+
+.got-abilities-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.got-ability-line {
+  display: grid;
+  grid-template-columns: 46px 155px minmax(0, 1fr) 26px;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--got-surface-alt);
+  border: 1px solid var(--got-border);
+  border-radius: 4px;
+  padding: 0.25rem 0.4rem;
+}
+
+.got-specialties-inline {
+  font-size: 0.9rem;
+  line-height: 1.35;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.got-specialty-item {
+  display: inline;
+}
+
+.got-specialty-link {
+  display: inline;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--got-gold);
+  cursor: pointer;
+}
+
+.got-specialty-link:hover {
+  text-decoration: underline;
+}
+
+.got-specialty-remove {
+  display: inline;
+  background: none;
+  border: none;
+  padding: 0 0.1rem;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--got-text-muted);
+  cursor: pointer;
+}
+
+.got-specialty-remove:hover {
+  color: var(--got-danger);
+}
+
+.got-specialty-empty {
+  color: var(--got-text-muted);
+  font-size: 0.85rem;
+}
+
+.got-specialty-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px 26px 26px;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.45rem 0.3rem 3.2rem;
+  background: rgba(0, 0, 0, 0.14);
+  border: 1px dashed var(--got-gold);
+  border-radius: 4px;
+}
+
+.got-other-languages {
+  margin-top: 0.45rem;
+}
+
+.got-qualities-split,
+.got-relations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.65rem;
+}
+
+.got-appearance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.55rem;
+}
