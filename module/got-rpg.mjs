@@ -18,6 +18,7 @@ import { GotActor } from "./documents/got-actor.mjs";
 import { GotItem } from "./documents/got-item.mjs";
 import { GotCombat } from "./documents/got-combat.mjs";
 import { GotRoll } from "./rolls/got-roll.mjs";
+import { registerDiceSoNiceHook } from "./rolls/dice-so-nice.mjs";
 import { IntrigueTrackerV2 } from "./encounters/intrigue-tracker.mjs";
 import { TournamentHelperV2 } from "./encounters/tournament-helper.mjs";
 import { WarfareTrackerV2 } from "./encounters/warfare-tracker.mjs";
@@ -93,3 +94,5 @@ Hooks.once("ready", () => {
   applyUiTheme(game.settings.get("got-rpg", GOT_SETTINGS.UI_THEME));
   console.log("got-rpg | Guerra dos Tronos RPG system ready");
 });
+
+registerDiceSoNiceHook();

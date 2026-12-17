@@ -5,6 +5,7 @@ import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { normalizeCharacterSubmitData } from "../module/sheets/sheet-helpers.mjs";
 import { buildCoatOfArmsSvg, randomHeraldryConfig } from "../module/sheets/heraldry-svg.mjs";
+import { registerDiceSoNice, ROYAL_MARBLE_D6_LABELS } from "../module/rolls/dice-so-nice.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -136,6 +137,24 @@ test("parchment and dragon UI themes are present and registered in system.json",
   for (const asset of ["marble-bg.jpg", "crown-top.png", "corner-lg.png", "checkbox-empty.png", "checkbox-checked.png"]) {
     assert.ok(statSync(resolve(ROOT, "assets/themes/royal-marble", asset)).size > 0, `Missing royal-marble asset: ${asset}`);
   }
+  for (let i = 1; i <= 6; i++) {
+    assert.ok(statSync(resolve(ROOT, `assets/themes/royal-marble/dice/d6-${i}.png`)).size > 0, `Missing d6-${i}.png`);
+  }
+});
+
+test("registerDiceSoNice registers Royal Marble 3D d6 preset and colorset", () => {
+  const calls = { system: null, texture: null, colorset: null, preset: null };
+  registerDiceSoNice({
+    addSystem: (cfg) => { calls.system = cfg; },
+    addTexture: (id, cfg) => { calls.texture = { id, cfg }; },
+    addColorset: (cfg) => { calls.colorset = cfg; },
+    addDicePreset: (cfg) => { calls.preset = cfg; }
+  });
+  assert.equal(calls.system?.id, "got-royal-marble");
+  assert.equal(calls.texture?.id, "got-royal-marble");
+  assert.equal(calls.colorset?.name, "got-royal-marble");
+  assert.equal(calls.preset?.type, "d6");
+  assert.deepEqual(calls.preset?.labels, ROYAL_MARBLE_D6_LABELS);
 });
 
 test("buildCoatOfArmsSvg produces valid SVG and randomHeraldryConfig returns valid keys", () => {

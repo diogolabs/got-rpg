@@ -484,7 +484,16 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
-  align-items: start;
+  align-items: stretch;
+}
+
+.got-rpg.sheet.character .got-folio-p1-body > .got-folio-col:first-child > .got-folio-block:last-child {
+  flex: 1 1 auto;
+}
+
+.got-rpg.sheet.character .got-folio-p1-body > .got-folio-col:first-child > .got-folio-block:last-child > .got-folio-grid-12 {
+  flex: 1 1 auto;
+  align-items: stretch;
 }
 
 /* Skills Table */
@@ -1075,10 +1084,17 @@
 .got-rpg.sheet.character .got-folio-qualities-box,
 .got-rpg.sheet.character .got-folio-equip-box {
   min-height: 104px;
+  display: flex;
+  flex-direction: column;
+}
+
+.got-rpg.sheet.character .got-folio-qualities-box {
+  height: 100%;
 }
 
 .got-rpg.sheet.character .got-folio-empty-lines {
-  height: 92px;
+  flex: 1 1 auto;
+  min-height: 92px;
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0px,

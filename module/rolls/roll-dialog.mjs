@@ -17,6 +17,16 @@ export class RollDialogV2 {
     return foundry.applications.api.DialogV2.prompt({
       window: { title: `${game.i18n.localize("GOT.UI.Roll")}: ${title}` },
       content,
+      render: (_event, dialog) => {
+        const root = dialog.element ?? dialog;
+        const preset = root?.querySelector?.('select[name="difficultyPreset"]');
+        const diffInput = root?.querySelector?.('input[name="difficulty"]');
+        if (preset && diffInput) {
+          preset.addEventListener("change", () => {
+            diffInput.value = preset.value;
+          });
+        }
+      },
       ok: {
         label: game.i18n.localize("GOT.UI.Roll"),
         callback: (_event, button) => {

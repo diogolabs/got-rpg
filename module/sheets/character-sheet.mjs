@@ -192,20 +192,20 @@ export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static async #onRollAbility(event, target) {
     const abilityKey = target.dataset.ability;
-    return this.actor.rollAbility(abilityKey, null, { showDialog: event.shiftKey });
+    return this.actor.rollAbility(abilityKey, null, { showDialog: !event.shiftKey });
   }
 
   static async #onRollSpecialty(event, target) {
     const abilityKey = target.dataset.ability;
     const index = Number(target.dataset.index);
-    return this.actor.rollAbility(abilityKey, index, { showDialog: event.shiftKey });
+    return this.actor.rollAbility(abilityKey, index, { showDialog: !event.shiftKey });
   }
 
   static async #onRollWeapon(event, target) {
     const item = this.actor.items.get(target.dataset.itemId);
     if (!item) return null;
     return this.actor.rollAbility(item.system.abilityKey || "fighting", item.system.specialtyKey || null, {
-      showDialog: event.shiftKey
+      showDialog: !event.shiftKey
     });
   }
 

@@ -17,7 +17,14 @@
   </div>
   <div class="form-group">
     <label>{{localize "GOT.UI.Difficulty"}}</label>
-    <input type="number" name="difficulty" value="{{difficulty}}" min="0" />
+    <div style="display:flex;gap:6px;align-items:center;flex:1;">
+      <select name="difficultyPreset" style="flex:1;">
+        {{#each difficulties}}
+          <option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}} ({{this.value}})</option>
+        {{/each}}
+      </select>
+      <input type="number" name="difficulty" value="{{difficulty}}" min="0" style="width:60px;text-align:center;" />
+    </div>
   </div>
   <div class="form-group">
     <label>{{localize "GOT.UI.Reroll"}}</label>

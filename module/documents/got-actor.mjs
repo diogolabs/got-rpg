@@ -48,7 +48,7 @@ export class GotActor extends Actor {
       difficulty: Number(options.difficulty ?? 9)
     };
 
-    if (options.showDialog) {
+    if (options.showDialog !== false) {
       const dialogResult = await RollDialogV2.prompt({ title, ...params });
       if (!dialogResult) return null;
       params = dialogResult;

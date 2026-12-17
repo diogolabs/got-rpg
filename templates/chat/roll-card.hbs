@@ -5,7 +5,7 @@
   </header>
   <div class="got-roll-dice">
     {{#each results}}
-      <span class="got-die {{#if kept}}kept{{else}}discarded{{/if}} {{#if rerolled}}rerolled{{/if}}">{{value}}</span>
+      <span class="got-die {{#if kept}}kept{{else}}discarded{{/if}} {{#if rerolled}}rerolled{{/if}}" data-value="{{value}}">{{value}}</span>
     {{/each}}
   </div>
   <div class="got-roll-summary">
