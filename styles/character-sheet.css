@@ -915,11 +915,18 @@
   background: var(--folio-bronze);
   border-bottom: 1px solid var(--folio-bronze-dark);
   font-family: var(--folio-font-display);
-  font-size: 11px;
+  font-size: 9.5px;
   font-weight: 600;
+  line-height: 1.15;
   color: var(--folio-on-bronze);
   text-align: center;
-  padding: 4px 4px;
+  align-items: center;
+  padding: 4px 3px;
+}
+
+.got-rpg.sheet.character .got-folio-table-head > span {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .got-rpg.sheet.character .got-folio-table-row {
@@ -935,8 +942,8 @@
 
 .got-rpg.sheet.character .got-armor-cols {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 38px 54px 44px 42px;
-  gap: 4px;
+  grid-template-columns: minmax(0, 1.1fr) 54px 62px 48px 42px;
+  gap: 3px;
 }
 
 .got-rpg.sheet.character .got-weapon-cols {
@@ -1331,9 +1338,9 @@ body.got-theme-royal-marble .got-rpg.sheet.character {
   --folio-bronze: #c5a059;
   --folio-bronze-hover: #b08a42;
   --folio-bronze-dark: #9c7838;
-  --folio-cream: #fbf9f4;
-  --folio-well: rgba(255, 254, 250, 0.92);
-  --folio-ruled: #f4eee1;
+  --folio-cream: #f7f5f0;
+  --folio-well: rgba(255, 255, 255, 0.58);
+  --folio-ruled: rgba(250, 247, 240, 0.65);
   --folio-ink: #231d14;
   --folio-on-bronze: #231d14;
   --folio-ink-muted: #5c4e38;
@@ -1341,13 +1348,20 @@ body.got-theme-royal-marble .got-rpg.sheet.character {
 
 body.got-theme-royal-marble .got-rpg.sheet.character .window-content,
 body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-root {
-  background: #f4efe4;
+  background-color: #f4f1ea;
+  background-image: url("../assets/themes/royal-marble/marble-bg.jpg");
+  background-size: cover;
+  background-position: center;
 }
 
 body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-topbar {
-  position: relative;
-  padding-top: 26px;
-  background: url("../assets/themes/royal-marble/crown-top.png") no-repeat center top / 160px auto;
+  min-height: 44px;
+  padding: 6px 12px;
+  background:
+    url("../assets/themes/royal-marble/crown-top.png") no-repeat center center / 145px auto,
+    rgba(255, 254, 250, 0.72);
+  border: 1px solid #9c7838;
+  border-radius: 3px;
 }
 
 body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-brand {
@@ -1374,21 +1388,17 @@ body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-nav.got-tabs .it
 }
 
 body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-page {
-  position: relative;
-  background-color: #fbf9f4;
-  background-image:
-    url("../assets/themes/royal-marble/corner-lg.png"),
-    linear-gradient(rgba(255, 254, 250, 0.76), rgba(248, 244, 236, 0.84)),
-    url("../assets/themes/royal-marble/marble-bg.jpg");
-  background-repeat: no-repeat, no-repeat, no-repeat;
-  background-position: 6px 6px, center, center;
-  background-size: 56px 56px, cover, cover;
+  background-color: #f7f5f0;
+  background-image: url("../assets/themes/royal-marble/marble-bg.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
   border: 2px solid #9c7838;
   box-shadow:
-    0 12px 30px rgba(24, 18, 8, 0.28),
-    inset 0 0 0 3px rgba(255, 253, 248, 0.88),
+    0 12px 30px rgba(24, 18, 8, 0.24),
+    inset 0 0 0 3px rgba(255, 253, 248, 0.78),
     inset 0 0 0 4.5px #c5a059;
-  padding: 20px;
+  padding: 18px 20px;
 }
 
 body.got-theme-royal-marble .got-rpg.sheet.character .got-bar-crimson {
@@ -1403,10 +1413,17 @@ body.got-theme-royal-marble .got-rpg.sheet.character .got-bar-bronze {
   border-bottom: 1px solid #9c7838;
 }
 
-body.got-theme-royal-marble .got-rpg.sheet.character .got-bar-add {
+body.got-theme-royal-marble .got-rpg.sheet.character .got-bar-add,
+body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-mini-add {
   background: linear-gradient(180deg, #d6b672 0%, #9c7838 100%);
   color: #ffffff;
-  border-color: #fff3d6;
+  border: 1px solid #755622;
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .got-bar-add:hover,
+body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-mini-add:hover {
+  background: linear-gradient(180deg, #e0c27e 0%, #ad8741 100%);
+  color: #ffffff;
 }
 
 body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-emblem,
@@ -1418,15 +1435,22 @@ body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-motto-scroll {
 }
 
 body.got-theme-royal-marble .got-rpg.sheet.character .got-penalty-cell {
-  background: url("../assets/themes/royal-marble/checkbox-empty.png") no-repeat center / contain;
+  background: transparent;
   border: none;
-  color: transparent;
+  color: #231d14;
 }
 
-body.got-theme-royal-marble .got-rpg.sheet.character .got-penalty-cell.is-checked {
-  background: url("../assets/themes/royal-marble/checkbox-checked.png") no-repeat center / contain;
-  border: none;
-  color: transparent;
+body.got-theme-royal-marble .got-rpg.sheet.character .got-penalty-box {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid #9c7838;
+  border-radius: 2px;
+  color: #ffffff;
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .got-penalty-cell.is-checked .got-penalty-box {
+  background: linear-gradient(180deg, #b89146 0%, #755622 100%);
+  border-color: #6b4d1b;
+  color: #ffffff;
 }
 
 body.got-theme-royal-marble .got-rpg.sheet.character .got-tracker-btn.is-active {
@@ -1440,7 +1464,7 @@ body.got-theme-royal-marble .got-rpg.sheet.character .got-tracker-btn.is-current
 }
 
 body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-page textarea.got-ruled-textarea {
-  background-color: rgba(255, 254, 250, 0.85);
+  background-color: rgba(255, 255, 255, 0.62);
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0px,
@@ -1461,7 +1485,7 @@ body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-empty-lines {
 }
 
 body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-shield-svg path:first-child {
-  fill: #fbf9f4;
+  fill: rgba(255, 255, 255, 0.85);
   stroke: #9c7838;
 }
 

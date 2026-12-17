@@ -18,7 +18,11 @@ import {
 import { renderCoatOfArmsSvg } from "../heraldry/renderer.mjs";
 import { slugifyFilename, svgToPngBlob, uploadCoatOfArmsImage } from "../heraldry/storage.mjs";
 import { humanizeKey } from "../heraldry/utils.mjs";
-import { normalizeLegacyOrArmoriaConfig, randomHeraldryConfig } from "./heraldry-svg.mjs";
+import {
+  normalizeLegacyOrArmoriaConfig,
+  parseArmoriaImport,
+  randomHeraldryConfig
+} from "./heraldry-svg.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -67,6 +71,7 @@ export class HeraldryCreatorV2 extends HandlebarsApplicationMixin(ApplicationV2)
     actions: {
       switchTab: HeraldryCreatorV2.#onSwitchTab,
       randomize: HeraldryCreatorV2.#onRandomize,
+      importArmoria: HeraldryCreatorV2.#onImportArmoria,
       chooseFile: HeraldryCreatorV2.#onChooseFile,
       downloadPng: HeraldryCreatorV2.#onDownloadPng,
       apply: HeraldryCreatorV2.#onApply,
@@ -530,6 +535,44 @@ export class HeraldryCreatorV2 extends HandlebarsApplicationMixin(ApplicationV2)
     this.coa = randomHeraldryConfig();
     if (keepShield) this.coa.shield = keepShield;
     this.render();
+  }
+
+  static async #onImportArmoria() {
+    const content = `
+      <div class="got-heraldry-import-dialog" style="display:flex;flex-direction:column;gap:8px;">
+        <p style="margin:0;font-size:12px;">${game.i18n.localize("GOT.Heraldry.ImportHint")}</p>
+        <input type="file" name="armoriaFile" accept=".json,application/json" />
+        <textarea name="armoriaText" rows="5" placeholder="${game.i18n.localize("GOT.Heraldry.ImportPlaceholder")}" style="width:100%;font-family:monospace;font-size:11px;"></textarea>
+      </div>
+    `;
+
+    const result = await foundry.applications.api.DialogV2.prompt({
+      window: { title: game.i18n.localize("GOT.Heraldry.ImportTitle") },
+      content,
+      ok: {
+        label: game.i18n.localize("GOT.Heraldry.ImportArmoria"),
+        callback: async (_event, button) => {
+          const form = button.form;
+          const fileInput = form?.querySelector('input[name="armoriaFile"]');
+          const textArea = form?.querySelector('textarea[name="armoriaText"]');
+          if (fileInput?.files?.length) {
+            return await fileInput.files[0].text();
+          }
+          return textArea?.value ?? "";
+        }
+      },
+      rejectClose: false
+    });
+
+    if (!result) return;
+    try {
+      this.coa = parseArmoriaImport(result);
+      await this.render();
+      ui.notifications?.info(game.i18n.localize("GOT.Heraldry.ImportSuccess"));
+    } catch (err) {
+      console.warn("got-rpg | Invalid Armoria import:", err);
+      ui.notifications?.error(game.i18n.localize("GOT.Heraldry.ImportError"));
+    }
   }
 
   static #onAddOrdinary() {

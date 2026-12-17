@@ -68,6 +68,19 @@ body.got-theme-parchment .window-app .window-header a {
   color: #feefd1;
 }
 
+body.got-theme-parchment .application .window-header button,
+body.got-theme-parchment .window-app .window-header button {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+body.got-theme-parchment .application .window-header button:hover,
+body.got-theme-parchment .window-app .window-header button:hover {
+  background: rgba(254, 239, 209, 0.16);
+  color: #ffffff;
+}
+
 body.got-theme-parchment .application .window-content,
 body.got-theme-parchment .window-app .window-content {
   background: transparent;
@@ -338,6 +351,19 @@ body.got-theme-dragon .window-app .window-header a {
   color: #c89b3c;
 }
 
+body.got-theme-dragon .application .window-header button,
+body.got-theme-dragon .window-app .window-header button {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+body.got-theme-dragon .application .window-header button:hover,
+body.got-theme-dragon .window-app .window-header button:hover {
+  background: rgba(200, 155, 60, 0.18);
+  color: #f2e8df;
+}
+
 body.got-theme-dragon .application .window-content,
 body.got-theme-dragon .window-app .window-content {
   background: transparent;
@@ -579,10 +605,8 @@ body.got-theme-royal-marble {
 /* Windows & ApplicationV2 Containers */
 body.got-theme-royal-marble .application,
 body.got-theme-royal-marble .window-app {
-  background-color: #fbf9f4;
-  background-image:
-    linear-gradient(rgba(252, 250, 245, 0.82), rgba(246, 242, 233, 0.88)),
-    url("../assets/themes/royal-marble/marble-bg.jpg");
+  background-color: #f7f5f0;
+  background-image: url("../assets/themes/royal-marble/marble-bg.jpg");
   background-size: cover;
   background-position: center;
   color: var(--got-text);
@@ -610,6 +634,19 @@ body.got-theme-royal-marble .window-app .window-header a {
   color: #fffaf0;
 }
 
+body.got-theme-royal-marble .application .window-header button,
+body.got-theme-royal-marble .window-app .window-header button {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+body.got-theme-royal-marble .application .window-header button:hover,
+body.got-theme-royal-marble .window-app .window-header button:hover {
+  background: rgba(255, 248, 224, 0.2);
+  color: #ffffff;
+}
+
 body.got-theme-royal-marble .application .window-content,
 body.got-theme-royal-marble .window-app .window-content {
   background: transparent;
@@ -619,10 +656,8 @@ body.got-theme-royal-marble .window-app .window-content {
 /* Sidebar & Chat */
 body.got-theme-royal-marble #sidebar,
 body.got-theme-royal-marble .sidebar-popout {
-  background-color: #fbf9f4;
-  background-image:
-    linear-gradient(rgba(252, 250, 245, 0.84), rgba(246, 242, 233, 0.9)),
-    url("../assets/themes/royal-marble/marble-bg.jpg");
+  background-color: #f7f5f0;
+  background-image: url("../assets/themes/royal-marble/marble-bg.jpg");
   background-size: cover;
   color: var(--got-text);
   border: 2px solid #9c7838;

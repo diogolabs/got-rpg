@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { generate } from "../module/heraldry/generator.mjs";
 import { renderCoatOfArmsSvg } from "../module/heraldry/renderer.mjs";
 import { parseStorageTarget, slugifyFilename } from "../module/heraldry/storage.mjs";
-import { normalizeLegacyOrArmoriaConfig } from "../module/sheets/heraldry-svg.mjs";
+import { normalizeLegacyOrArmoriaConfig, parseArmoriaImport } from "../module/sheets/heraldry-svg.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -93,4 +93,27 @@ test("storage helpers sanitize house filenames and parse Foundry storage targets
     bucket: "my-bucket",
     target: "assets/heraldry"
   });
+});
+
+test("parseArmoriaImport accepts Armoria JSON object, Armoria JSON array file, and share URLs", () => {
+  const sample = {
+    t1: "sable",
+    shield: "heater",
+    charges: [{ charge: "dragonPassant", t: "gules", p: "e", size: 1.5 }]
+  };
+
+  const fromObj = parseArmoriaImport(JSON.stringify(sample));
+  assert.equal(fromObj.t1, "sable");
+  assert.equal(fromObj.charges[0].charge, "dragonPassant");
+
+  const fromArray = parseArmoriaImport(JSON.stringify([sample]));
+  assert.equal(fromArray.t1, "sable");
+  assert.equal(fromArray.charges[0].charge, "dragonPassant");
+
+  const shareUrl = `https://armoria.azgaarsfmg.com/?size=500&coa=${encodeURIComponent(JSON.stringify(sample))}`;
+  const fromUrl = parseArmoriaImport(shareUrl);
+  assert.equal(fromUrl.t1, "sable");
+  assert.equal(fromUrl.charges[0].charge, "dragonPassant");
+
+  assert.throws(() => parseArmoriaImport("not-valid-json"));
 });

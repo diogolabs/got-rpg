@@ -652,9 +652,9 @@ body.got-theme-royal-marble .got-rpg.sheet.house {
   --house-crimson-hover: #6e4f1c;
   --house-bronze: #c5a059;
   --house-bronze-dark: #9c7838;
-  --house-cream: #fbf9f4;
-  --house-well: rgba(255, 254, 250, 0.92);
-  --house-ruled: #f4eee1;
+  --house-cream: #f7f5f0;
+  --house-well: rgba(255, 255, 255, 0.58);
+  --house-ruled: rgba(250, 247, 240, 0.65);
   --house-ink: #231d14;
   --house-on-bronze: #231d14;
   --house-ink-muted: #5c4e38;
@@ -662,12 +662,20 @@ body.got-theme-royal-marble .got-rpg.sheet.house {
 
 body.got-theme-royal-marble .got-rpg.sheet.house .window-content,
 body.got-theme-royal-marble .got-rpg.sheet.house .got-house-root {
-  background: #f4efe4;
+  background-color: #f4f1ea;
+  background-image: url("../assets/themes/royal-marble/marble-bg.jpg");
+  background-size: cover;
+  background-position: center;
 }
 
 body.got-theme-royal-marble .got-rpg.sheet.house .got-house-topbar {
-  padding-top: 26px;
-  background: url("../assets/themes/royal-marble/crown-top.png") no-repeat center top / 160px auto;
+  min-height: 44px;
+  padding: 6px 12px;
+  background:
+    url("../assets/themes/royal-marble/crown-top.png") no-repeat center center / 145px auto,
+    rgba(255, 254, 250, 0.72);
+  border: 1px solid #9c7838;
+  border-radius: 3px;
 }
 
 body.got-theme-royal-marble .got-rpg.sheet.house .got-house-brand,
@@ -688,20 +696,17 @@ body.got-theme-royal-marble .got-rpg.sheet.house .got-house-fortune-btn:hover {
 }
 
 body.got-theme-royal-marble .got-rpg.sheet.house .got-house-page {
-  background-color: #fbf9f4;
-  background-image:
-    url("../assets/themes/royal-marble/corner-lg.png"),
-    linear-gradient(rgba(255, 254, 250, 0.76), rgba(248, 244, 236, 0.84)),
-    url("../assets/themes/royal-marble/marble-bg.jpg");
-  background-repeat: no-repeat, no-repeat, no-repeat;
-  background-position: 6px 6px, center, center;
-  background-size: 56px 56px, cover, cover;
+  background-color: #f7f5f0;
+  background-image: url("../assets/themes/royal-marble/marble-bg.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
   border: 2px solid #9c7838;
   box-shadow:
-    0 12px 30px rgba(24, 18, 8, 0.28),
-    inset 0 0 0 3px rgba(255, 253, 248, 0.88),
+    0 12px 30px rgba(24, 18, 8, 0.24),
+    inset 0 0 0 3px rgba(255, 253, 248, 0.78),
     inset 0 0 0 4.5px #c5a059;
-  padding: 20px;
+  padding: 18px 20px;
 }
 
 body.got-theme-royal-marble .got-rpg.sheet.house .got-house-bar-crimson {
@@ -716,13 +721,19 @@ body.got-theme-royal-marble .got-rpg.sheet.house .got-house-bar-bronze {
   border-bottom: 1px solid #9c7838;
 }
 
+body.got-theme-royal-marble .got-rpg.sheet.house .got-house-bar-add {
+  background: linear-gradient(180deg, #d6b672 0%, #9c7838 100%);
+  color: #ffffff;
+  border: 1px solid #755622;
+}
+
 body.got-theme-royal-marble .got-rpg.sheet.house .got-house-arms-edit:hover {
   background: linear-gradient(180deg, #b89146 0%, #8a6627 100%);
   color: #ffffff;
 }
 
 body.got-theme-royal-marble .got-rpg.sheet.house .got-house-ruled-textarea {
-  background-color: rgba(255, 254, 250, 0.85);
+  background-color: rgba(255, 255, 255, 0.62);
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0px,

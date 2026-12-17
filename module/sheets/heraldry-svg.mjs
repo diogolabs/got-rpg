@@ -133,3 +133,37 @@ export function normalizeLegacyOrArmoriaConfig(input) {
   }
   return coa;
 }
+
+/**
+ * Parses an Armoria export from a JSON object string, an Armoria JSON array file (`[{...}]`),
+ * or a shared Armoria URL containing a `?coa=` query parameter.
+ * @param {string} rawInput
+ * @returns {object}
+ */
+export function parseArmoriaImport(rawInput) {
+  const trimmed = String(rawInput ?? "").trim();
+  if (!trimmed) throw new Error("Empty Armoria import");
+
+  let jsonText = trimmed;
+
+  // Support Armoria share URLs like https://armoria.azgaarsfmg.com/?coa=%7B...%7D
+  if (/^https?:\/\//i.test(trimmed) || trimmed.includes("coa=")) {
+    try {
+      const url = new URL(trimmed.startsWith("http") ? trimmed : `https://armoria.local/?${trimmed.replace(/^\?/, "")}`);
+      const coaParam = url.searchParams.get("coa");
+      if (coaParam) jsonText = coaParam;
+    } catch {
+      // Fall through to JSON.parse attempt
+    }
+  }
+
+  let parsed = JSON.parse(jsonText);
+  if (Array.isArray(parsed)) {
+    parsed = parsed.find((entry) => entry && typeof entry === "object");
+  }
+  if (!parsed || typeof parsed !== "object" || (!("t1" in parsed) && !("primaryColor" in parsed))) {
+    throw new Error("Invalid Armoria COA payload");
+  }
+
+  return normalizeLegacyOrArmoriaConfig(parsed);
+}
