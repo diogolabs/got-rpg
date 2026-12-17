@@ -95,16 +95,24 @@ body.got-theme-parchment #sidebar menu.flexcol {
 }
 
 body.got-theme-parchment #sidebar-tabs .item,
-body.got-theme-parchment #sidebar-tabs button {
-  color: #efe1c3;
+body.got-theme-parchment #sidebar-tabs button,
+body.got-theme-parchment #sidebar-tabs button.ui-control {
+  background: #feefd1;
+  color: var(--got-text);
+  border: 1px solid var(--got-border);
+  box-shadow: 0 2px 6px rgba(20, 14, 6, 0.22);
 }
 
 body.got-theme-parchment #sidebar-tabs .item.active,
+body.got-theme-parchment #sidebar-tabs .item[aria-selected="true"],
 body.got-theme-parchment #sidebar-tabs button.active,
+body.got-theme-parchment #sidebar-tabs button[aria-pressed="true"],
+body.got-theme-parchment #sidebar-tabs button[aria-selected="true"],
 body.got-theme-parchment #sidebar-tabs .item:hover,
 body.got-theme-parchment #sidebar-tabs button:hover {
   color: #ffffff;
-  background: rgba(184, 125, 75, 0.35);
+  background: #64140e;
+  border-color: #b87d4b;
   text-shadow: none;
 }
 
@@ -357,16 +365,24 @@ body.got-theme-dragon #sidebar menu.flexcol {
 }
 
 body.got-theme-dragon #sidebar-tabs .item,
-body.got-theme-dragon #sidebar-tabs button {
-  color: #c3a4a0;
+body.got-theme-dragon #sidebar-tabs button,
+body.got-theme-dragon #sidebar-tabs button.ui-control {
+  background: #221d20;
+  color: var(--got-text);
+  border: 1px solid var(--got-border);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 
 body.got-theme-dragon #sidebar-tabs .item.active,
+body.got-theme-dragon #sidebar-tabs .item[aria-selected="true"],
 body.got-theme-dragon #sidebar-tabs button.active,
+body.got-theme-dragon #sidebar-tabs button[aria-pressed="true"],
+body.got-theme-dragon #sidebar-tabs button[aria-selected="true"],
 body.got-theme-dragon #sidebar-tabs .item:hover,
 body.got-theme-dragon #sidebar-tabs button:hover {
-  color: #c89b3c;
-  background: rgba(122, 13, 13, 0.35);
+  color: #ffffff;
+  background: #7a0d0d;
+  border-color: #c89b3c;
   text-shadow: none;
 }
 

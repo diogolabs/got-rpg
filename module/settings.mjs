@@ -14,7 +14,7 @@ export const GOT_THEMES = {
 export function applyUiTheme(theme) {
   if (typeof document === "undefined" || !document.body) return;
   const resolved = theme === GOT_THEMES.DRAGON ? GOT_THEMES.DRAGON : GOT_THEMES.PARCHMENT;
-  document.body.classList.remove("got-theme-marble", "got-theme-parchment", "got-theme-dragon");
+  document.body.classList.remove("got-theme-parchment", "got-theme-dragon");
   document.body.classList.add(`got-theme-${resolved}`);
 }
 

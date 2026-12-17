@@ -81,8 +81,7 @@
   margin: 0;
 }
 
-.got-rpg.sheet.character .got-folio-nav.got-tabs .item,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-nav.got-tabs .item {
+.got-rpg.sheet.character .got-folio-nav.got-tabs .item {
   padding: 4px 12px;
   background: var(--folio-well);
   color: var(--folio-ink);
@@ -96,15 +95,13 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-nav.got-tabs .item {
   transition: background-color 100ms ease-out, color 100ms ease-out;
 }
 
-.got-rpg.sheet.character .got-folio-nav.got-tabs .item:hover,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-nav.got-tabs .item:hover {
+.got-rpg.sheet.character .got-folio-nav.got-tabs .item:hover {
   background: var(--folio-bronze);
   color: var(--folio-ink);
   border-color: var(--folio-bronze-dark);
 }
 
-.got-rpg.sheet.character .got-folio-nav.got-tabs .item.active,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-nav.got-tabs .item.active {
+.got-rpg.sheet.character .got-folio-nav.got-tabs .item.active {
   background: var(--folio-crimson);
   color: var(--folio-white);
   border-color: var(--folio-bronze-dark);
@@ -147,7 +144,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-nav.got-tabs .item.act
 }
 
 /* --------------------------------------------------------------------------
-   Base Form Controls Inside Parchment Folio (overrides Foundry & Marble)
+   Base Form Controls Inside Parchment Folio (overrides Foundry defaults)
    -------------------------------------------------------------------------- */
 .got-rpg.sheet.character :where(.got-folio-page) input,
 .got-rpg.sheet.character :where(.got-folio-page) select,
@@ -172,8 +169,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-nav.got-tabs .item.act
   box-shadow: inset 0 0 0 1px var(--folio-crimson);
 }
 
-.got-rpg.sheet.character .got-folio-page button,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-page button {
+.got-rpg.sheet.character .got-folio-page button {
   box-shadow: none;
   height: auto;
   min-height: 0;
@@ -429,8 +425,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-page button {
   gap: 4px;
 }
 
-.got-rpg.sheet.character .got-bar-add,
-body.got-theme-marble .got-rpg.sheet.character .got-bar-add {
+.got-rpg.sheet.character .got-bar-add {
   background: rgba(254, 239, 209, 0.16);
   color: var(--folio-white);
   border: 1px solid rgba(254, 239, 209, 0.55);
@@ -444,8 +439,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-bar-add {
   cursor: pointer;
 }
 
-.got-rpg.sheet.character .got-bar-add:hover,
-body.got-theme-marble .got-rpg.sheet.character .got-bar-add:hover {
+.got-rpg.sheet.character .got-bar-add:hover {
   background: var(--folio-well);
   color: var(--folio-crimson);
   border-color: var(--folio-well);
@@ -518,8 +512,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-bar-add:hover {
   align-items: stretch;
 }
 
-.got-rpg.sheet.character .got-folio-rank-input,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-rank-input {
+.got-rpg.sheet.character .got-folio-rank-input {
   width: 100%;
   background: var(--folio-well);
   border: 1px solid var(--folio-bronze-dark);
@@ -532,8 +525,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-rank-input {
   padding: 2px;
 }
 
-.got-rpg.sheet.character .got-folio-ability-btn,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-ability-btn {
+.got-rpg.sheet.character .got-folio-ability-btn {
   width: 100%;
   background: var(--folio-bronze);
   color: var(--folio-on-bronze);
@@ -551,8 +543,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-ability-btn {
   transition: background-color 100ms ease-out, color 100ms ease-out;
 }
 
-.got-rpg.sheet.character .got-folio-ability-btn:hover,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-ability-btn:hover {
+.got-rpg.sheet.character .got-folio-ability-btn:hover {
   background: var(--folio-crimson);
   color: var(--folio-white);
   border-color: var(--folio-crimson);
@@ -604,8 +595,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-ability-btn:hover {
   word-break: break-word;
 }
 
-.got-rpg.sheet.character .got-folio-spec-roll,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-spec-roll {
+.got-rpg.sheet.character .got-folio-spec-roll {
   display: inline;
   background: none;
   border: none;
@@ -622,8 +612,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-spec-roll {
   text-decoration: underline;
 }
 
-.got-rpg.sheet.character .got-folio-spec-del,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-spec-del {
+.got-rpg.sheet.character .got-folio-spec-del {
   display: inline;
   background: none;
   border: none;
@@ -644,9 +633,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-spec-del {
 }
 
 .got-rpg.sheet.character .got-folio-mini-add,
-.got-rpg.sheet.character .got-folio-mini-btn,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-mini-add,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-mini-btn {
+.got-rpg.sheet.character .got-folio-mini-btn {
   width: 20px;
   height: 20px;
   padding: 0;
@@ -665,10 +652,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-mini-btn {
 
 .got-rpg.sheet.character .got-folio-mini-add:hover,
 .got-rpg.sheet.character .got-folio-mini-btn:hover,
-.got-rpg.sheet.character .got-folio-mini-btn.is-equipped,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-mini-add:hover,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-mini-btn:hover,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-mini-btn.is-equipped {
+.got-rpg.sheet.character .got-folio-mini-btn.is-equipped {
   background: var(--folio-crimson);
   color: var(--folio-white);
   border-color: var(--folio-crimson);
@@ -685,8 +669,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-mini-btn.is-equipped {
   border-radius: 2px;
 }
 
-.got-rpg.sheet.character .got-folio-spec-editor input[type="text"],
-body.got-theme-marble .got-rpg.sheet.character .got-folio-spec-editor input[type="text"] {
+.got-rpg.sheet.character .got-folio-spec-editor input[type="text"] {
   background: var(--folio-well);
   border: 1px solid var(--folio-bronze-dark);
   border-radius: 2px;
@@ -703,8 +686,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-spec-editor input[type
   padding: 6px 8px;
 }
 
-.got-rpg.sheet.character .got-folio-well-input,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-well-input {
+.got-rpg.sheet.character .got-folio-well-input {
   width: 100%;
   background: var(--folio-well);
   border: 1px solid var(--folio-bronze-dark);
@@ -722,8 +704,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-well-input {
   overflow: hidden;
 }
 
-.got-rpg.sheet.character .got-folio-big-num,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-big-num {
+.got-rpg.sheet.character .got-folio-big-num {
   width: 100%;
   padding: 8px 4px;
   text-align: center;
@@ -732,8 +713,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-big-num {
   font-weight: 700;
 }
 
-.got-rpg.sheet.character .got-folio-med-num,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-med-num {
+.got-rpg.sheet.character .got-folio-med-num {
   width: 100%;
   padding: 5px 4px;
   text-align: center;
@@ -800,8 +780,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-med-num {
   color: var(--folio-ink-muted);
 }
 
-.got-rpg.sheet.character .got-folio-inline-select select,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-inline-select select {
+.got-rpg.sheet.character .got-folio-inline-select select {
   width: 100%;
   background: var(--folio-well);
   border: 1px solid var(--folio-bronze-dark);
@@ -824,8 +803,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-inline-select select {
   gap: 2px;
 }
 
-.got-rpg.sheet.character .got-tracker-btn,
-body.got-theme-marble .got-rpg.sheet.character .got-tracker-btn {
+.got-rpg.sheet.character .got-tracker-btn {
   background: transparent;
   border: 1px solid transparent;
   border-radius: 9999px;
@@ -839,8 +817,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-tracker-btn {
   transition: background-color 100ms ease-out, color 100ms ease-out;
 }
 
-.got-rpg.sheet.character .got-tracker-btn:hover,
-body.got-theme-marble .got-rpg.sheet.character .got-tracker-btn:hover {
+.got-rpg.sheet.character .got-tracker-btn:hover {
   background: var(--folio-ruled);
   border-color: var(--folio-bronze);
 }
@@ -849,15 +826,13 @@ body.got-theme-marble .got-rpg.sheet.character .got-tracker-btn:hover {
   opacity: 0.35;
 }
 
-.got-rpg.sheet.character .got-tracker-btn.is-active,
-body.got-theme-marble .got-rpg.sheet.character .got-tracker-btn.is-active {
+.got-rpg.sheet.character .got-tracker-btn.is-active {
   background: rgba(184, 125, 75, 0.35);
   color: var(--folio-ink);
   opacity: 1;
 }
 
-.got-rpg.sheet.character .got-tracker-btn.is-current,
-body.got-theme-marble .got-rpg.sheet.character .got-tracker-btn.is-current {
+.got-rpg.sheet.character .got-tracker-btn.is-current {
   background: var(--folio-crimson);
   color: var(--folio-white);
   border-color: var(--folio-crimson);
@@ -877,8 +852,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-tracker-btn.is-current {
   gap: 2px;
 }
 
-.got-rpg.sheet.character .got-penalty-cell,
-body.got-theme-marble .got-rpg.sheet.character .got-penalty-cell {
+.got-rpg.sheet.character .got-penalty-cell {
   background: transparent;
   border: none;
   padding: 2px 0;
@@ -1000,8 +974,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-penalty-cell {
   border-bottom: none;
 }
 
-.got-rpg.sheet.character .got-folio-item-link,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-item-link {
+.got-rpg.sheet.character .got-folio-item-link {
   background: none;
   border: none;
   padding: 0;
@@ -1021,8 +994,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-item-link {
   text-decoration: underline;
 }
 
-.got-rpg.sheet.character .got-folio-item-del,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-item-del {
+.got-rpg.sheet.character .got-folio-item-del {
   background: none;
   border: none;
   padding: 0 3px;
@@ -1036,8 +1008,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-item-del {
   color: var(--folio-crimson);
 }
 
-.got-rpg.sheet.character .got-folio-test-btn,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-test-btn {
+.got-rpg.sheet.character .got-folio-test-btn {
   background: var(--folio-ruled);
   border: 1px solid var(--folio-bronze-dark);
   border-radius: 2px;
@@ -1047,14 +1018,12 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-test-btn {
   cursor: pointer;
 }
 
-.got-rpg.sheet.character .got-folio-test-btn:hover,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-test-btn:hover {
+.got-rpg.sheet.character .got-folio-test-btn:hover {
   background: var(--folio-crimson);
   color: var(--folio-white);
 }
 
-.got-rpg.sheet.character .got-folio-equip-btn,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-equip-btn {
+.got-rpg.sheet.character .got-folio-equip-btn {
   background: var(--folio-ruled);
   border: 1px solid var(--folio-bronze-dark);
   border-radius: 2px;
@@ -1122,8 +1091,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-equip-btn {
   align-items: start;
 }
 
-.got-rpg.sheet.character .got-folio-page textarea.got-ruled-textarea,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-page textarea.got-ruled-textarea {
+.got-rpg.sheet.character .got-folio-page textarea.got-ruled-textarea {
   width: 100%;
   background-color: var(--folio-well);
   background-image: repeating-linear-gradient(
@@ -1145,8 +1113,7 @@ body.got-theme-marble .got-rpg.sheet.character .got-folio-page textarea.got-rule
   overflow-y: auto;
 }
 
-.got-rpg.sheet.character .got-folio-page textarea.got-ruled-textarea:focus,
-body.got-theme-marble .got-rpg.sheet.character .got-folio-page textarea.got-ruled-textarea:focus {
+.got-rpg.sheet.character .got-folio-page textarea.got-ruled-textarea:focus {
   border-color: var(--folio-crimson);
   box-shadow: inset 0 0 0 1px var(--folio-crimson);
 }
