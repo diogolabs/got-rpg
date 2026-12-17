@@ -1321,3 +1321,150 @@ body.got-theme-dragon .got-rpg.sheet.character .got-folio-shield-svg path:first-
 body.got-theme-dragon .got-rpg.sheet.character .got-folio-shield-svg path:last-child {
   stroke: #C89B3C;
 }
+
+/* ==========================================================================
+   Mármore & Ouro Real (Carrara Marble & Antique Gold Overrides for Character)
+   ========================================================================== */
+body.got-theme-royal-marble .got-rpg.sheet.character {
+  --folio-crimson: #8a6627;
+  --folio-crimson-hover: #6e4f1c;
+  --folio-bronze: #c5a059;
+  --folio-bronze-hover: #b08a42;
+  --folio-bronze-dark: #9c7838;
+  --folio-cream: #fbf9f4;
+  --folio-well: rgba(255, 254, 250, 0.92);
+  --folio-ruled: #f4eee1;
+  --folio-ink: #231d14;
+  --folio-on-bronze: #231d14;
+  --folio-ink-muted: #5c4e38;
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .window-content,
+body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-root {
+  background: #f4efe4;
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-topbar {
+  position: relative;
+  padding-top: 26px;
+  background: url("../assets/themes/royal-marble/crown-top.png") no-repeat center top / 160px auto;
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-brand {
+  color: #755622;
+  letter-spacing: 0.8px;
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-nav.got-tabs .item {
+  background: linear-gradient(180deg, #fcfaf4 0%, #ede3cd 100%);
+  color: #3a2d18;
+  border: 1px solid #9c7838;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-nav.got-tabs .item:hover {
+  background: linear-gradient(180deg, #d6b672 0%, #a8833e 100%);
+  color: #ffffff;
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-nav.got-tabs .item.active {
+  background: linear-gradient(180deg, #a8833e 0%, #755622 100%);
+  color: #fffaf0;
+  border-color: #6b4d1b;
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-page {
+  position: relative;
+  background-color: #fbf9f4;
+  background-image:
+    url("../assets/themes/royal-marble/corner-lg.png"),
+    linear-gradient(rgba(255, 254, 250, 0.76), rgba(248, 244, 236, 0.84)),
+    url("../assets/themes/royal-marble/marble-bg.jpg");
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-position: 6px 6px, center, center;
+  background-size: 56px 56px, cover, cover;
+  border: 2px solid #9c7838;
+  box-shadow:
+    0 12px 30px rgba(24, 18, 8, 0.28),
+    inset 0 0 0 3px rgba(255, 253, 248, 0.88),
+    inset 0 0 0 4.5px #c5a059;
+  padding: 20px;
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .got-bar-crimson {
+  background: linear-gradient(180deg, #9d7936 0%, #755622 100%);
+  color: #fffaf0;
+  border-bottom: 1px solid #c5a059;
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .got-bar-bronze {
+  background: linear-gradient(180deg, #e7d5af 0%, #cfb378 100%);
+  color: #2c2212;
+  border-bottom: 1px solid #9c7838;
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .got-bar-add {
+  background: linear-gradient(180deg, #d6b672 0%, #9c7838 100%);
+  color: #ffffff;
+  border-color: #fff3d6;
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-emblem,
+body.got-theme-royal-marble .got-rpg.sheet.character .got-emblem-sm-title,
+body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-spec-roll,
+body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-sublist-title,
+body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-motto-scroll {
+  color: #755622;
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .got-penalty-cell {
+  background: url("../assets/themes/royal-marble/checkbox-empty.png") no-repeat center / contain;
+  border: none;
+  color: transparent;
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .got-penalty-cell.is-checked {
+  background: url("../assets/themes/royal-marble/checkbox-checked.png") no-repeat center / contain;
+  border: none;
+  color: transparent;
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .got-tracker-btn.is-active {
+  background: rgba(197, 160, 89, 0.3);
+  color: #231d14;
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .got-tracker-btn.is-current {
+  background: linear-gradient(180deg, #a8833e 0%, #755622 100%);
+  color: #ffffff;
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-page textarea.got-ruled-textarea {
+  background-color: rgba(255, 254, 250, 0.85);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 23px,
+    rgba(156, 120, 56, 0.42) 23px,
+    rgba(156, 120, 56, 0.42) 24px
+  );
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-empty-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 21px,
+    rgba(156, 120, 56, 0.3) 21px,
+    rgba(156, 120, 56, 0.3) 22px
+  );
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-shield-svg path:first-child {
+  fill: #fbf9f4;
+  stroke: #9c7838;
+}
+
+body.got-theme-royal-marble .got-rpg.sheet.character .got-folio-shield-svg path:last-child {
+  stroke: #c5a059;
+}

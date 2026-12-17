@@ -5,7 +5,8 @@ export const GOT_SETTINGS = {
 
 export const GOT_THEMES = {
   PARCHMENT: "parchment",
-  DRAGON: "dragon"
+  DRAGON: "dragon",
+  ROYAL_MARBLE: "royal-marble"
 };
 
 /**
@@ -14,8 +15,9 @@ export const GOT_THEMES = {
  */
 export function applyUiTheme(theme) {
   if (typeof document === "undefined" || !document.body) return;
-  const resolved = theme === GOT_THEMES.DRAGON ? GOT_THEMES.DRAGON : GOT_THEMES.PARCHMENT;
-  document.body.classList.remove("got-theme-parchment", "got-theme-dragon");
+  const valid = Object.values(GOT_THEMES);
+  const resolved = valid.includes(theme) ? theme : GOT_THEMES.PARCHMENT;
+  document.body.classList.remove("got-theme-parchment", "got-theme-dragon", "got-theme-royal-marble");
   document.body.classList.add(`got-theme-${resolved}`);
 }
 
@@ -31,7 +33,8 @@ export function registerSettings() {
     type: String,
     choices: {
       [GOT_THEMES.PARCHMENT]: "GOT.Settings.UiTheme.Parchment",
-      [GOT_THEMES.DRAGON]: "GOT.Settings.UiTheme.Dragon"
+      [GOT_THEMES.DRAGON]: "GOT.Settings.UiTheme.Dragon",
+      [GOT_THEMES.ROYAL_MARBLE]: "GOT.Settings.UiTheme.RoyalMarble"
     },
     default: GOT_THEMES.PARCHMENT,
     onChange: (value) => applyUiTheme(value)

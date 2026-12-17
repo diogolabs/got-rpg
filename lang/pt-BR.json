@@ -22,9 +22,10 @@
     "Settings": {
       "UiTheme": {
         "Name": "Tema da Interface (Foundry)",
-        "Hint": "Escolha entre o tema padrão Pergaminho Clássico ou o tema escuro Casa do Dragão para toda a interface e fichas.",
+        "Hint": "Escolha entre Pergaminho Clássico, Casa do Dragão (Escuro) ou Mármore & Ouro Real para toda a interface e fichas.",
         "Parchment": "Pergaminho Clássico (Padrão)",
-        "Dragon": "Casa do Dragão (Escuro)"
+        "Dragon": "Casa do Dragão (Escuro)",
+        "RoyalMarble": "Mármore & Ouro Real"
       },
       "HeraldryDirectory": {
         "Name": "Pasta de Brasões das Casas",

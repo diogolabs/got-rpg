@@ -2,6 +2,7 @@
    Guerra dos Tronos RPG — Global Foundry VTT v14 UI Themes
    1. Pergaminho Clássico (Default) -> body.got-theme-parchment
    2. Casa do Dragão (Dark)         -> body.got-theme-dragon
+   3. Mármore & Ouro Real           -> body.got-theme-royal-marble
    ========================================================================== */
 
 /* ==========================================================================
@@ -543,4 +544,275 @@ body.got-theme-dragon .got-primary-btn {
   background: #7a0d0d;
   color: #ffffff;
   border-color: #c89b3c;
+}
+
+/* ==========================================================================
+   3. MÁRMORE & OURO REAL (Carrara Marble & Antique Gold Filigree Theme)
+   ========================================================================== */
+body.got-theme-royal-marble {
+  --got-bg: #f6f3ec;
+  --got-surface: #fbf9f4;
+  --got-surface-alt: #f5efe2;
+  --got-parchment: #fbf9f4;
+  --got-parchment-border: #9c7838;
+  --got-accent: #8a6627;
+  --got-accent-hover: #6e4f1c;
+  --got-gold: #c5a059;
+  --got-gold-bright: #dfbe78;
+  --got-text: #231d14;
+  --got-text-muted: #5c4e38;
+  --got-border: #9c7838;
+
+  --color-text-primary: #231d14;
+  --color-text-secondary: #5c4e38;
+  --color-text-light-primary: #231d14;
+  --color-text-light-highlight: #8a6627;
+  --color-border-light-primary: #9c7838;
+  --color-border-light-tertiary: #d4c39f;
+  --color-border-highlight: #c5a059;
+  --color-border-highlight-alt: #8a6627;
+  --color-shadow-primary: rgba(45, 34, 14, 0.25);
+
+  color: var(--got-text);
+}
+
+/* Windows & ApplicationV2 Containers */
+body.got-theme-royal-marble .application,
+body.got-theme-royal-marble .window-app {
+  background-color: #fbf9f4;
+  background-image:
+    linear-gradient(rgba(252, 250, 245, 0.82), rgba(246, 242, 233, 0.88)),
+    url("../assets/themes/royal-marble/marble-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  color: var(--got-text);
+  border: 2px solid #9c7838;
+  border-radius: 4px;
+  box-shadow:
+    0 14px 36px rgba(24, 18, 8, 0.38),
+    inset 0 0 0 1px rgba(223, 190, 120, 0.65),
+    inset 0 0 22px rgba(156, 120, 56, 0.14);
+}
+
+body.got-theme-royal-marble .application .window-header,
+body.got-theme-royal-marble .window-app .window-header {
+  background: linear-gradient(180deg, #9b7735 0%, #755622 100%);
+  color: #fffaf0;
+  border-bottom: 2px solid #c5a059;
+  font-family: "Cinzel", "Modesto Condensed", Georgia, serif;
+  box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.35);
+}
+
+body.got-theme-royal-marble .application .window-header .window-title,
+body.got-theme-royal-marble .window-app .window-header .window-title,
+body.got-theme-royal-marble .application .window-header button,
+body.got-theme-royal-marble .window-app .window-header a {
+  color: #fffaf0;
+}
+
+body.got-theme-royal-marble .application .window-content,
+body.got-theme-royal-marble .window-app .window-content {
+  background: transparent;
+  color: var(--got-text);
+}
+
+/* Sidebar & Chat */
+body.got-theme-royal-marble #sidebar,
+body.got-theme-royal-marble .sidebar-popout {
+  background-color: #fbf9f4;
+  background-image:
+    linear-gradient(rgba(252, 250, 245, 0.84), rgba(246, 242, 233, 0.9)),
+    url("../assets/themes/royal-marble/marble-bg.jpg");
+  background-size: cover;
+  color: var(--got-text);
+  border: 2px solid #9c7838;
+  box-shadow:
+    0 10px 28px rgba(24, 18, 8, 0.34),
+    inset 0 0 0 1px rgba(223, 190, 120, 0.5);
+}
+
+body.got-theme-royal-marble #sidebar-tabs,
+body.got-theme-royal-marble #sidebar menu.flexcol {
+  background: linear-gradient(180deg, #8a6627 0%, #6b4d1b 100%);
+  border-bottom: 1.5px solid #c5a059;
+}
+
+body.got-theme-royal-marble #sidebar-tabs .item,
+body.got-theme-royal-marble #sidebar-tabs button,
+body.got-theme-royal-marble #sidebar-tabs button.ui-control {
+  background: linear-gradient(180deg, #fcfaf4 0%, #efe6d2 100%);
+  color: var(--got-text);
+  border: 1px solid #9c7838;
+  box-shadow: 0 2px 6px rgba(24, 18, 8, 0.2);
+}
+
+body.got-theme-royal-marble #sidebar-tabs .item.active,
+body.got-theme-royal-marble #sidebar-tabs .item[aria-selected="true"],
+body.got-theme-royal-marble #sidebar-tabs button.active,
+body.got-theme-royal-marble #sidebar-tabs button[aria-pressed="true"],
+body.got-theme-royal-marble #sidebar-tabs button[aria-selected="true"],
+body.got-theme-royal-marble #sidebar-tabs .item:hover,
+body.got-theme-royal-marble #sidebar-tabs button:hover {
+  color: #ffffff;
+  background: linear-gradient(180deg, #b08a42 0%, #7d5c24 100%);
+  border-color: #dfbe78;
+  text-shadow: none;
+}
+
+body.got-theme-royal-marble #chat-log .chat-message,
+body.got-theme-royal-marble .chat-message {
+  background: rgba(255, 253, 248, 0.94);
+  color: var(--got-text);
+  border: 1px solid #b89858;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(45, 34, 14, 0.12);
+}
+
+body.got-theme-royal-marble .chat-message .message-header {
+  color: var(--got-text-muted);
+  border-bottom: 1px solid rgba(156, 120, 56, 0.35);
+  padding-bottom: 2px;
+  margin-bottom: 4px;
+}
+
+body.got-theme-royal-marble .chat-message .message-sender {
+  color: #755622;
+  font-weight: 700;
+}
+
+body.got-theme-royal-marble #chat-form textarea,
+body.got-theme-royal-marble .chat-form textarea {
+  background: #ffffff;
+  color: var(--got-text);
+  border: 1px solid #9c7838;
+  border-radius: 3px;
+}
+
+/* Scene Controls, Navigation, Hotbar & Players */
+body.got-theme-royal-marble #players,
+body.got-theme-royal-marble #hotbar .bar-controls,
+body.got-theme-royal-marble #hotbar #macro-list,
+body.got-theme-royal-marble #scene-navigation .scene-navigation-menu,
+body.got-theme-royal-marble #navigation #scene-list .scene {
+  background: rgba(251, 249, 244, 0.95);
+  color: var(--got-text);
+  border: 1.5px solid #9c7838;
+  box-shadow: 0 4px 12px rgba(24, 18, 8, 0.25);
+}
+
+body.got-theme-royal-marble #controls .control-tool,
+body.got-theme-royal-marble #controls .scene-control,
+body.got-theme-royal-marble #scene-controls button,
+body.got-theme-royal-marble .ui-control {
+  background: linear-gradient(180deg, #fcfaf4 0%, #efe6d2 100%);
+  color: var(--got-text);
+  border: 1px solid #9c7838;
+  box-shadow: 0 2px 6px rgba(24, 18, 8, 0.2);
+}
+
+body.got-theme-royal-marble #controls .control-tool.active,
+body.got-theme-royal-marble #controls .scene-control.active,
+body.got-theme-royal-marble #controls .control-tool:hover,
+body.got-theme-royal-marble #controls .scene-control:hover,
+body.got-theme-royal-marble #scene-controls button.active,
+body.got-theme-royal-marble #scene-controls button:hover,
+body.got-theme-royal-marble .ui-control.active,
+body.got-theme-royal-marble .ui-control:hover {
+  background: linear-gradient(180deg, #b08a42 0%, #7d5c24 100%);
+  color: #ffffff;
+  border-color: #dfbe78;
+}
+
+body.got-theme-royal-marble #hotbar .macro {
+  background: #fcfaf4;
+  border: 1px solid #9c7838;
+  color: var(--got-text);
+}
+
+body.got-theme-royal-marble #hotbar .macro:hover {
+  border-color: #c5a059;
+}
+
+/* Forms, Inputs, Selects & Buttons */
+body.got-theme-royal-marble input[type="text"],
+body.got-theme-royal-marble input[type="number"],
+body.got-theme-royal-marble input[type="search"],
+body.got-theme-royal-marble select,
+body.got-theme-royal-marble textarea {
+  background: rgba(255, 254, 250, 0.94);
+  color: var(--got-text);
+  border: 1px solid #b59454;
+  border-radius: 3px;
+}
+
+body.got-theme-royal-marble input:focus,
+body.got-theme-royal-marble select:focus,
+body.got-theme-royal-marble textarea:focus {
+  border-color: #8a6627;
+  box-shadow: 0 0 0 1px #c5a059;
+  outline: none;
+}
+
+body.got-theme-royal-marble button {
+  background: linear-gradient(180deg, #fcfaf4 0%, #efe5cf 100%);
+  color: var(--got-text);
+  border: 1px solid #9c7838;
+  border-radius: 3px;
+}
+
+body.got-theme-royal-marble button:hover {
+  background: linear-gradient(180deg, #c9a65d 0%, #9c7838 100%);
+  color: #ffffff;
+  border-color: #755622;
+}
+
+/* Shared got-rpg Sheet Elements (Unit, Mount, Item, Dialogs) */
+body.got-theme-royal-marble .got-ability-card,
+body.got-theme-royal-marble .got-stat-box,
+body.got-theme-royal-marble .got-item-row {
+  background: rgba(255, 253, 248, 0.9);
+  border: 1px solid #b89858;
+}
+
+body.got-theme-royal-marble .got-tabs {
+  border-bottom: 1.5px solid #9c7838;
+}
+
+body.got-theme-royal-marble .got-tabs .item {
+  background: linear-gradient(180deg, #fcfaf4 0%, #efe6d2 100%);
+  color: var(--got-text);
+  border: 1px solid #9c7838;
+  border-radius: 3px;
+}
+
+body.got-theme-royal-marble .got-tabs .item.active {
+  background: linear-gradient(180deg, #b08a42 0%, #7d5c24 100%);
+  color: #ffffff;
+  border-color: #755622;
+}
+
+body.got-theme-royal-marble .got-die.kept {
+  background: linear-gradient(180deg, #d4b065 0%, #9c7838 100%);
+  color: #ffffff;
+  border-color: #755622;
+}
+
+body.got-theme-royal-marble .got-die.discarded {
+  background: #f0e9da;
+  color: var(--got-text-muted);
+  opacity: 0.7;
+}
+
+body.got-theme-royal-marble .got-section-header {
+  border-bottom-color: #9c7838;
+}
+
+body.got-theme-royal-marble .got-heraldry-preview {
+  background: rgba(255, 253, 248, 0.9);
+}
+
+body.got-theme-royal-marble .got-primary-btn {
+  background: linear-gradient(180deg, #b08a42 0%, #7d5c24 100%);
+  color: #ffffff;
+  border-color: #6b4d1b;
 }

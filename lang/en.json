@@ -22,9 +22,10 @@
     "Settings": {
       "UiTheme": {
         "Name": "Interface Theme (Foundry)",
-        "Hint": "Choose between the default Classic Parchment theme or the dark House of the Dragon theme across the Foundry VTT interface and sheets.",
+        "Hint": "Choose between Classic Parchment, House of the Dragon (Dark), or Royal Marble & Gold across the Foundry VTT interface and sheets.",
         "Parchment": "Classic Parchment (Default)",
-        "Dragon": "House of the Dragon (Dark)"
+        "Dragon": "House of the Dragon (Dark)",
+        "RoyalMarble": "Royal Marble & Gold"
       },
       "HeraldryDirectory": {
         "Name": "House Coat of Arms Folder",

@@ -116,6 +116,7 @@ test("parchment and dragon UI themes are present and registered in system.json",
   const css = readFileSync(resolve(ROOT, "styles/themes.css"), "utf8");
   assert.match(css, /body\.got-theme-parchment/);
   assert.match(css, /body\.got-theme-dragon/);
+  assert.match(css, /body\.got-theme-royal-marble/);
   assert.doesNotMatch(css, /got-theme-marble/);
   assert.match(
     css,
@@ -124,11 +125,17 @@ test("parchment and dragon UI themes are present and registered in system.json",
 
   const charCss = readFileSync(resolve(ROOT, "styles/character-sheet.css"), "utf8");
   assert.match(charCss, /body\.got-theme-dragon/);
+  assert.match(charCss, /body\.got-theme-royal-marble/);
   assert.doesNotMatch(charCss, /got-theme-marble/);
 
   const houseCss = readFileSync(resolve(ROOT, "styles/house-sheet.css"), "utf8");
   assert.match(houseCss, /body\.got-theme-dragon/);
+  assert.match(houseCss, /body\.got-theme-royal-marble/);
   assert.doesNotMatch(houseCss, /got-theme-marble/);
+
+  for (const asset of ["marble-bg.jpg", "crown-top.png", "corner-lg.png", "checkbox-empty.png", "checkbox-checked.png"]) {
+    assert.ok(statSync(resolve(ROOT, "assets/themes/royal-marble", asset)).size > 0, `Missing royal-marble asset: ${asset}`);
+  }
 });
 
 test("buildCoatOfArmsSvg produces valid SVG and randomHeraldryConfig returns valid keys", () => {
