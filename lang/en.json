@@ -188,6 +188,8 @@
         "PowerHoldings": "Power Holdings",
         "RetainersAndVassals": "Retainers, Servants & Banner Houses",
         "Heirs": "Heirs",
+        "Members": "House Members",
+        "NoMembers": "No characters linked yet. Select this House on a character sheet.",
         "Events": "Historical Events",
         "RollFortune": "Roll House Fortune"
       },

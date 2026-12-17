@@ -188,6 +188,8 @@
         "PowerHoldings": "Posses de Poder",
         "RetainersAndVassals": "Servos, Criados e Brasões Vassalos",
         "Heirs": "Herdeiros",
+        "Members": "Membros da Casa",
+        "NoMembers": "Nenhum personagem vinculado. Selecione esta Casa na ficha de um personagem.",
         "Events": "Eventos Históricos",
         "RollFortune": "Rolar Fortuna da Casa"
       },

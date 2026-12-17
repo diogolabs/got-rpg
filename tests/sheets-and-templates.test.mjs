@@ -175,9 +175,11 @@ test("character-sheet.hbs has createItem '+' buttons for all item sections", () 
   }
 });
 
-test("house-sheet.hbs has editCoatOfArms, labeled Base/Mod resources, and createItem buttons", () => {
+test("house-sheet.hbs has editCoatOfArms, labeled Base/Mod resources, members list, and createItem buttons", () => {
   const content = readFileSync(resolve(ROOT, "templates/actors/house-sheet.hbs"), "utf8");
   assert.match(content, /data-action="editCoatOfArms"/);
+  assert.match(content, /data-action="openMember"/);
+  assert.match(content, /GOT\.Sheets\.House\.Members/);
   assert.match(content, /GOT\.Sheets\.House\.Base/);
   assert.match(content, /GOT\.Sheets\.House\.Mod/);
   for (const type of ["holding", "event"]) {

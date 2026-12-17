@@ -96,3 +96,15 @@ Hooks.once("ready", () => {
 });
 
 registerDiceSoNiceHook();
+
+Hooks.on("updateActor", (actor, changes) => {
+  if (actor.type !== "character") return;
+  if (!("name" in changes) && !("img" in changes) && !changes.system?.house && changes.system?.house !== null && !changes.system?.playerName) {
+    return;
+  }
+  for (const app of foundry.applications.instances?.values?.() ?? []) {
+    if (app instanceof HouseSheetV2 && app.rendered) {
+      app.render();
+    }
+  }
+});

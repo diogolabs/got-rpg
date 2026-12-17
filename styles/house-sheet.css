@@ -565,6 +565,85 @@
 }
 
 /* --------------------------------------------------------------------------
+   House Members (Linked Characters)
+   -------------------------------------------------------------------------- */
+.got-rpg.sheet.house .got-house-members-count {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.got-rpg.sheet.house .got-house-members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 8px;
+  padding: 6px;
+}
+
+.got-rpg.sheet.house .got-house-member-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  background: var(--house-well);
+  border: 1px solid var(--house-bronze-dark);
+  border-radius: 3px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--house-ink);
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.got-rpg.sheet.house .got-house-member-card:hover {
+  border-color: var(--house-crimson);
+  background: var(--house-ruled);
+}
+
+.got-rpg.sheet.house .got-house-member-img {
+  width: 34px;
+  height: 34px;
+  border-radius: 3px;
+  object-fit: cover;
+  border: 1px solid var(--house-bronze-dark);
+  flex-shrink: 0;
+}
+
+.got-rpg.sheet.house .got-house-member-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.got-rpg.sheet.house .got-house-member-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--house-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.got-rpg.sheet.house .got-house-member-player {
+  font-size: 10.5px;
+  color: var(--house-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.got-rpg.sheet.house .got-house-members-empty {
+  margin: 0;
+  padding: 10px 12px;
+  text-align: center;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--house-ink-muted);
+}
+
+/* --------------------------------------------------------------------------
    Responsive Container Breakpoint
    -------------------------------------------------------------------------- */
 @container (max-width: 740px) {

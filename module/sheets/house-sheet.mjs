@@ -16,6 +16,7 @@ export class HouseSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     actions: {
       rollFortune: HouseSheetV2.#onRollFortune,
       editCoatOfArms: HouseSheetV2.#onEditCoatOfArms,
+      openMember: HouseSheetV2.#onOpenMember,
       createItem: HouseSheetV2.#onCreateItem,
       editItem: HouseSheetV2.#onEditItem,
       deleteItem: HouseSheetV2.#onDeleteItem
@@ -60,6 +61,18 @@ export class HouseSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     context.powerHoldings = holdings.filter((h) => h.system.resource === "power");
 
     context.events = items.filter((i) => i.type === "event");
+
+    context.houseMembers = (game.actors?.contents ?? [])
+      .filter((a) => a.type === "character" && a.system?.house === this.actor.uuid)
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((c) => ({
+        id: c.id,
+        uuid: c.uuid,
+        name: c.name,
+        img: c.img,
+        playerName: c.system?.playerName || ""
+      }));
+
     return context;
   }
 
@@ -76,6 +89,12 @@ export class HouseSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static #onEditCoatOfArms() {
     new HeraldryCreatorV2({ actor: this.actor }).render(true);
+  }
+
+  static #onOpenMember(_event, target) {
+    const actorId = target.dataset.actorId;
+    if (!actorId) return;
+    game.actors?.get(actorId)?.sheet?.render(true);
   }
 
   static async #onCreateItem(_event, target) {

@@ -117,6 +117,33 @@
         </div>
       </div>
 
+      <!-- Membros da Casa (Personagens vinculados automaticamente) -->
+      <div class="got-house-box got-house-members-box">
+        <div class="got-house-crimson-bar got-house-bar-actions">
+          <span>{{localize "GOT.Sheets.House.Members"}}</span>
+          <span class="got-house-members-count">{{houseMembers.length}}</span>
+        </div>
+        <div class="got-house-box-body">
+          {{#if houseMembers.length}}
+            <div class="got-house-members-grid">
+              {{#each houseMembers}}
+                <button type="button" class="got-house-member-card" data-action="openMember" data-actor-id="{{this.id}}">
+                  <img class="got-house-member-img" src="{{this.img}}" alt="{{this.name}}" />
+                  <span class="got-house-member-info">
+                    <strong class="got-house-member-name">{{this.name}}</strong>
+                    {{#if this.playerName}}
+                      <span class="got-house-member-player">{{this.playerName}}</span>
+                    {{/if}}
+                  </span>
+                </button>
+              {{/each}}
+            </div>
+          {{else}}
+            <p class="got-house-members-empty">{{localize "GOT.Sheets.House.NoMembers"}}</p>
+          {{/if}}
+        </div>
+      </div>
+
       <!-- Bloco Inferior: Grade 2x4 de Posses, Servos, Herdeiros e Eventos -->
       <div class="got-house-lower-grid">
         <!-- POSSES DE DEFESA -->
