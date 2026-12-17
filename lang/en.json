@@ -25,6 +25,10 @@
         "Hint": "Choose between the default Classic Parchment theme or the dark House of the Dragon theme across the Foundry VTT interface and sheets.",
         "Parchment": "Classic Parchment (Default)",
         "Dragon": "House of the Dragon (Dark)"
+      },
+      "HeraldryDirectory": {
+        "Name": "House Coat of Arms Folder",
+        "Hint": "Foundry server directory where generated House Coat of Arms PNGs are uploaded. Leave blank to use worlds/<world>/got-heraldry."
       }
     },
     "UI": {
@@ -447,52 +451,130 @@
       "RemainingHealth": "Remaining Health"
     },
     "Heraldry": {
-      "Title": "House Coat of Arms Creator",
+      "Title": "House Coat of Arms Creator (Armoria)",
       "Shield": "Shield Shape",
       "Division": "Field Division",
+      "DivisionType": "Division Type",
       "Ordinary": "Ordinary",
       "Charge": "Charge / Emblem",
       "PrimaryColor": "Primary Tincture",
       "SecondaryColor": "Secondary Tincture",
-      "ChargeColor": "Charge Tincture",
-      "Randomize": "Randomize",
+      "ChargeColor": "Primary Charge Color",
+      "ChargeColor2": "Secondary Color",
+      "ChargeColor3": "Tertiary Color",
+      "StrokeColor": "Stroke Color",
+      "Randomize": "Randomize (Armoria)",
       "ChooseFile": "Choose Image",
-      "Apply": "Apply Coat of Arms",
+      "DownloadPng": "Download PNG",
+      "Apply": "Apply to House Portrait",
+      "ApplyToToken": "Also apply to House Token",
+      "Gradient": "Lighting / Shading",
+      "Diaper": "Diapering Texture",
+      "BorderColor": "Border Color",
+      "BorderWidth": "Border Width",
+      "Zoom": "Zoom",
+      "FieldHeading": "Main Field",
+      "FieldMode": "Fill Mode",
+      "ModeSolid": "Solid Tincture",
+      "ModePattern": "Heraldic Pattern",
+      "Pattern": "Pattern",
+      "PatternSize": "Pattern Size",
+      "SemyCharge": "Semy Charge",
+      "Line": "Division Line",
+      "DividedMode": "Division Placement",
+      "AboveCharges": "Render above charges",
+      "AddOrdinary": "Add Ordinary",
+      "NoOrdinaries": "No ordinaries added.",
+      "AddCharge": "Add Charge",
+      "NoCharges": "No charges added.",
+      "SearchCharge": "Search charge (e.g. wolf, dragon, stag...)",
+      "AllCategories": "All Categories",
+      "Position": "Heraldic Position",
+      "Size": "Size",
+      "Angle": "Rotation",
+      "FlipHorizontal": "Flip Horizontal",
+      "FlipVertical": "Flip Vertical",
+      "Duplicate": "Duplicate",
+      "SavedUploaded": "Coat of arms uploaded as PNG and applied to the House portrait!",
+      "SavedFallback": "Coat of arms applied to the House portrait (embedded SVG — file upload unavailable).",
+      "Tabs": {
+        "Shield": "Shield & Style",
+        "Field": "Field & Division",
+        "Ordinaries": "Ordinaries",
+        "Charges": "Charges"
+      },
+      "ShieldCategories": {
+        "basic": "Basic",
+        "regional": "Regional",
+        "historical": "Historical",
+        "specific": "Specific",
+        "banner": "Banners",
+        "simple": "Simple",
+        "middleEarth": "Classic Fantasy",
+        "fantasy": "Fantasy"
+      },
+      "Gradients": {
+        "no": "None",
+        "backlight": "Backlight",
+        "luster": "Metallic Luster",
+        "spotlight": "Spotlight",
+        "brink": "Shaded Brink"
+      },
+      "Diapers": {
+        "no": "None",
+        "sulzbach": "Sulzbach",
+        "sennwald": "Sennwald",
+        "tessellation": "Tessellation",
+        "nourse": "Nourse"
+      },
+      "DividedModes": {
+        "overall": "Overall",
+        "field": "Field only",
+        "division": "Division only",
+        "counter": "Counterchanged"
+      },
       "Shields": {
         "heater": "Heater",
+        "spanish": "Spanish",
+        "french": "French",
         "round": "Round",
         "kite": "Kite",
-        "pavise": "Pavise"
+        "pavise": "Pavise",
+        "horsehead": "Horsehead",
+        "renaissance": "Renaissance",
+        "baroque": "Baroque",
+        "gonfalon": "Gonfalon",
+        "banner": "Banner"
       },
       "Divisions": {
-        "plain": "Plain",
+        "plain": "Plain (No Division)",
         "perPale": "Per Pale (Vertical)",
         "perFess": "Per Fess (Horizontal)",
-        "quarterly": "Quarterly",
+        "perCross": "Per Cross (Quarterly)",
         "perBend": "Per Bend (Diagonal)",
-        "perChevron": "Per Chevron"
+        "perBendSinister": "Per Bend Sinister",
+        "perChevron": "Per Chevron",
+        "perChevronReversed": "Per Chevron Reversed",
+        "perSaltire": "Per Saltire (X)",
+        "perPile": "Per Pile",
+        "gyronny": "Gyronny (8)",
+        "chevronny": "Chevronny"
       },
       "Ordinaries": {
         "none": "None",
         "pale": "Pale (Vertical Band)",
         "fess": "Fess (Horizontal Band)",
+        "bend": "Bend (Diagonal)",
+        "bendSinister": "Bend Sinister",
         "cross": "Cross",
         "saltire": "Saltire",
         "chevron": "Chevron",
-        "bordure": "Bordure"
-      },
-      "Charges": {
-        "none": "None",
-        "wolf": "Direwolf",
-        "dragon": "Dragon",
-        "lion": "Lion",
-        "stag": "Stag",
-        "kraken": "Kraken",
-        "crown": "Crown",
-        "sun": "Sun",
-        "tower": "Tower",
-        "swords": "Crossed Swords",
-        "star": "Star"
+        "chief": "Chief (Top)",
+        "bordure": "Bordure",
+        "orle": "Orle",
+        "pile": "Pile",
+        "canton": "Canton",
+        "terrace": "Terrace (Base)"
       },
       "Tinctures": {
         "gules": "Gules (Red)",
@@ -502,7 +584,12 @@
         "purpure": "Purpure (Purple)",
         "or": "Or (Gold)",
         "argent": "Argent (Silver)",
-        "tenne": "Tenne (Copper)"
+        "carnation": "Carnation (Peach)",
+        "celeste": "Celeste (Sky Blue)",
+        "cendrée": "Cendrée (Ash Grey)",
+        "murrey": "Murrey (Mulberry)",
+        "sanguine": "Sanguine (Blood Red)",
+        "tenné": "Tenné (Tawny/Orange)"
       }
     }
   }

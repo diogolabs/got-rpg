@@ -1,56 +1,435 @@
-<div class="got-heraldry-dialog-body">
-  <div class="got-heraldry-layout">
-    <div class="got-heraldry-preview">
-      {{{svgPreview}}}
+<div class="got-heraldry-studio">
+  <!-- Left Column: Live Preview & Primary Actions -->
+  <aside class="got-heraldry-sidebar">
+    <div class="got-heraldry-preview-frame">
+      <div class="got-heraldry-preview">{{{svgPreview}}}</div>
     </div>
-    <div class="got-heraldry-controls">
-      <label class="got-field">
-        <span>{{localize "GOT.Heraldry.Shield"}}</span>
-        <select data-heraldry-field="shield">
-          {{#each shields}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
-        </select>
-      </label>
-      <label class="got-field">
-        <span>{{localize "GOT.Heraldry.Division"}}</span>
-        <select data-heraldry-field="division">
-          {{#each divisions}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
-        </select>
-      </label>
-      <label class="got-field">
-        <span>{{localize "GOT.Heraldry.Ordinary"}}</span>
-        <select data-heraldry-field="ordinary">
-          {{#each ordinaries}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
-        </select>
-      </label>
-      <label class="got-field">
-        <span>{{localize "GOT.Heraldry.Charge"}}</span>
-        <select data-heraldry-field="charge">
-          {{#each charges}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
-        </select>
-      </label>
-      <label class="got-field">
-        <span>{{localize "GOT.Heraldry.PrimaryColor"}}</span>
-        <select data-heraldry-field="primaryColor">
-          {{#each tincturesPrimary}}<option value="{{hex}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
-        </select>
-      </label>
-      <label class="got-field">
-        <span>{{localize "GOT.Heraldry.SecondaryColor"}}</span>
-        <select data-heraldry-field="secondaryColor">
-          {{#each tincturesSecondary}}<option value="{{hex}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
-        </select>
-      </label>
-      <label class="got-field">
-        <span>{{localize "GOT.Heraldry.ChargeColor"}}</span>
-        <select data-heraldry-field="chargeColor">
-          {{#each tincturesCharge}}<option value="{{hex}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
-        </select>
-      </label>
+
+    <div class="got-heraldry-quick-actions">
+      <button type="button" data-action="randomize">
+        <i class="fas fa-dice"></i> {{localize "GOT.Heraldry.Randomize"}}
+      </button>
+      <button type="button" data-action="chooseFile">
+        <i class="fas fa-folder-open"></i> {{localize "GOT.Heraldry.ChooseFile"}}
+      </button>
+      <button type="button" data-action="downloadPng">
+        <i class="fas fa-download"></i> {{localize "GOT.Heraldry.DownloadPng"}}
+      </button>
     </div>
-  </div>
-  <footer class="got-heraldry-actions">
-    <button type="button" data-action="randomize"><i class="fa-solid fa-shuffle"></i> {{localize "GOT.Heraldry.Randomize"}}</button>
-    <button type="button" data-action="chooseFile"><i class="fa-solid fa-folder-open"></i> {{localize "GOT.Heraldry.ChooseFile"}}</button>
-    <button type="button" class="got-primary-btn" data-action="apply"><i class="fa-solid fa-check"></i> {{localize "GOT.Heraldry.Apply"}}</button>
-  </footer>
+
+    <label class="got-heraldry-token-toggle">
+      <input type="checkbox" data-apply-token {{#if applyToToken}}checked{{/if}} />
+      <span>{{localize "GOT.Heraldry.ApplyToToken"}}</span>
+    </label>
+
+    <button type="button" class="got-primary-btn got-heraldry-apply-btn" data-action="apply">
+      <i class="fas fa-shield-alt"></i> {{localize "GOT.Heraldry.Apply"}}
+    </button>
+  </aside>
+
+  <!-- Right Column: Tabbed Armoria Editor -->
+  <section class="got-heraldry-editor">
+    <nav class="got-heraldry-tabs" role="tablist">
+      <button type="button" class="got-heraldry-tab {{#if isShieldTab}}active{{/if}}" data-action="switchTab" data-tab="shield">
+        <i class="fas fa-shield-halved"></i> {{localize "GOT.Heraldry.Tabs.Shield"}}
+      </button>
+      <button type="button" class="got-heraldry-tab {{#if isFieldTab}}active{{/if}}" data-action="switchTab" data-tab="field">
+        <i class="fas fa-border-all"></i> {{localize "GOT.Heraldry.Tabs.Field"}}
+      </button>
+      <button type="button" class="got-heraldry-tab {{#if isOrdinariesTab}}active{{/if}}" data-action="switchTab" data-tab="ordinaries">
+        <i class="fas fa-shapes"></i> {{localize "GOT.Heraldry.Tabs.Ordinaries"}} ({{ordinaries.length}})
+      </button>
+      <button type="button" class="got-heraldry-tab {{#if isChargesTab}}active{{/if}}" data-action="switchTab" data-tab="charges">
+        <i class="fas fa-dragon"></i> {{localize "GOT.Heraldry.Tabs.Charges"}} ({{charges.length}})
+      </button>
+    </nav>
+
+    <div class="got-heraldry-panel-body">
+      {{#if isShieldTab}}
+        <div class="got-heraldry-section">
+          <div class="got-heraldry-grid-2">
+            <label>
+              <span>{{localize "GOT.Heraldry.Shield"}}</span>
+              <select data-coa-bind="shield">
+                {{#each shieldGroups}}
+                  <optgroup label="{{this.label}}">
+                    {{#each this.items}}
+                      <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                    {{/each}}
+                  </optgroup>
+                {{/each}}
+              </select>
+            </label>
+
+            <label>
+              <span>{{localize "GOT.Heraldry.Gradient"}}</span>
+              <select data-coa-bind="gradient">
+                {{#each gradientOptions}}
+                  <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                {{/each}}
+              </select>
+            </label>
+
+            <label>
+              <span>{{localize "GOT.Heraldry.Diaper"}}</span>
+              <select data-coa-bind="diaper">
+                {{#each diaperOptions}}
+                  <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                {{/each}}
+              </select>
+            </label>
+
+            <label>
+              <span>{{localize "GOT.Heraldry.BorderColor"}}</span>
+              <input type="color" data-coa-bind="border" value="{{borderColor}}" />
+            </label>
+
+            <label>
+              <span>{{localize "GOT.Heraldry.BorderWidth"}} ({{borderWidth}})</span>
+              <input type="range" min="0" max="4" step="0.5" data-coa-bind="borderWidth" value="{{borderWidth}}" />
+            </label>
+
+            <label>
+              <span>{{localize "GOT.Heraldry.Zoom"}} ({{zoom}})</span>
+              <input type="range" min="0.7" max="1.3" step="0.05" data-coa-bind="zoom" value="{{zoom}}" />
+            </label>
+          </div>
+        </div>
+      {{/if}}
+
+      {{#if isFieldTab}}
+        <div class="got-heraldry-section">
+          <h4 class="got-heraldry-subtitle">{{localize "GOT.Heraldry.FieldHeading"}}</h4>
+          <div class="got-heraldry-grid-2">
+            <label>
+              <span>{{localize "GOT.Heraldry.FieldMode"}}</span>
+              <select data-coa-bind="field.mode">
+                <option value="solid" {{#unless fieldIsPattern}}selected{{/unless}}>{{localize "GOT.Heraldry.ModeSolid"}}</option>
+                <option value="pattern" {{#if fieldIsPattern}}selected{{/if}}>{{localize "GOT.Heraldry.ModePattern"}}</option>
+              </select>
+            </label>
+
+            {{#unless fieldIsPattern}}
+              <label>
+                <span>{{localize "GOT.Heraldry.PrimaryColor"}}</span>
+                <select data-coa-bind="field.solid">
+                  {{#each fieldSolidOptions}}
+                    <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                  {{/each}}
+                </select>
+              </label>
+            {{else}}
+              <label>
+                <span>{{localize "GOT.Heraldry.Pattern"}}</span>
+                <select data-coa-bind="field.pattern">
+                  {{#each fieldPatOptions}}
+                    <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                  {{/each}}
+                </select>
+              </label>
+              <label>
+                <span>{{localize "GOT.Heraldry.PrimaryColor"}}</span>
+                <select data-coa-bind="field.patT1">
+                  {{#each fieldPatT1Options}}
+                    <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                  {{/each}}
+                </select>
+              </label>
+              <label>
+                <span>{{localize "GOT.Heraldry.SecondaryColor"}}</span>
+                <select data-coa-bind="field.patT2">
+                  {{#each fieldPatT2Options}}
+                    <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                  {{/each}}
+                </select>
+              </label>
+              <label>
+                <span>{{localize "GOT.Heraldry.PatternSize"}}</span>
+                <select data-coa-bind="field.patSize">
+                  {{#each fieldPatSizeOptions}}
+                    <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                  {{/each}}
+                </select>
+              </label>
+              {{#if fieldPatIsSemy}}
+                <label>
+                  <span>{{localize "GOT.Heraldry.SemyCharge"}}</span>
+                  <select data-coa-bind="field.semyCharge">
+                    {{#each fieldPatSemyOptions}}
+                      <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+              {{/if}}
+            {{/unless}}
+          </div>
+        </div>
+
+        <div class="got-heraldry-section">
+          <h4 class="got-heraldry-subtitle">{{localize "GOT.Heraldry.Division"}}</h4>
+          <div class="got-heraldry-grid-2">
+            <label>
+              <span>{{localize "GOT.Heraldry.DivisionType"}}</span>
+              <select data-coa-bind="division.type">
+                {{#each divisionOptions}}
+                  <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                {{/each}}
+              </select>
+            </label>
+
+            {{#if hasDivision}}
+              <label>
+                <span>{{localize "GOT.Heraldry.Line"}}</span>
+                <select data-coa-bind="division.line">
+                  {{#each divisionLineOptions}}
+                    <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                  {{/each}}
+                </select>
+              </label>
+
+              <label>
+                <span>{{localize "GOT.Heraldry.FieldMode"}}</span>
+                <select data-coa-bind="division.mode">
+                  <option value="solid" {{#unless divisionIsPattern}}selected{{/unless}}>{{localize "GOT.Heraldry.ModeSolid"}}</option>
+                  <option value="pattern" {{#if divisionIsPattern}}selected{{/if}}>{{localize "GOT.Heraldry.ModePattern"}}</option>
+                </select>
+              </label>
+
+              {{#unless divisionIsPattern}}
+                <label>
+                  <span>{{localize "GOT.Heraldry.SecondaryColor"}}</span>
+                  <select data-coa-bind="division.solid">
+                    {{#each divisionSolidOptions}}
+                      <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+              {{else}}
+                <label>
+                  <span>{{localize "GOT.Heraldry.Pattern"}}</span>
+                  <select data-coa-bind="division.pattern">
+                    {{#each divisionPatOptions}}
+                      <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+                <label>
+                  <span>{{localize "GOT.Heraldry.PrimaryColor"}}</span>
+                  <select data-coa-bind="division.patT1">
+                    {{#each divisionPatT1Options}}
+                      <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+                <label>
+                  <span>{{localize "GOT.Heraldry.SecondaryColor"}}</span>
+                  <select data-coa-bind="division.patT2">
+                    {{#each divisionPatT2Options}}
+                      <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+                <label>
+                  <span>{{localize "GOT.Heraldry.PatternSize"}}</span>
+                  <select data-coa-bind="division.patSize">
+                    {{#each divisionPatSizeOptions}}
+                      <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+              {{/unless}}
+            {{/if}}
+          </div>
+        </div>
+      {{/if}}
+
+      {{#if isOrdinariesTab}}
+        <div class="got-heraldry-toolbar">
+          <button type="button" data-action="addOrdinary">
+            <i class="fas fa-plus"></i> {{localize "GOT.Heraldry.AddOrdinary"}}
+          </button>
+        </div>
+
+        {{#if ordinaries.length}}
+          {{#each ordinaries}}
+            <div class="got-heraldry-card">
+              <div class="got-heraldry-card-head">
+                <strong>{{localize "GOT.Heraldry.Ordinary"}} #{{this.index}}</strong>
+                <button type="button" class="got-heraldry-icon-btn" data-action="removeOrdinary" data-index="{{this.index}}" title="{{localize 'GOT.UI.Delete'}}">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+              <div class="got-heraldry-grid-2">
+                <label>
+                  <span>{{localize "GOT.Heraldry.Ordinary"}}</span>
+                  <select data-coa-bind="ordinary.ordinary" data-index="{{this.index}}">
+                    {{#each this.ordinaryOptions}}
+                      <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+                <label>
+                  <span>{{localize "GOT.Heraldry.Line"}}</span>
+                  <select data-coa-bind="ordinary.line" data-index="{{this.index}}">
+                    {{#each this.lineOptions}}
+                      <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+                <label>
+                  <span>{{localize "GOT.Heraldry.PrimaryColor"}}</span>
+                  <select data-coa-bind="ordinary.t" data-index="{{this.index}}">
+                    {{#each this.tinctureOptions}}
+                      <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+                <label>
+                  <span>{{localize "GOT.Heraldry.DividedMode"}}</span>
+                  <select data-coa-bind="ordinary.divided" data-index="{{this.index}}">
+                    {{#each this.dividedOptions}}
+                      <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+                <label class="got-heraldry-checkbox">
+                  <input type="checkbox" data-coa-bind="ordinary.above" data-index="{{this.index}}" {{#if this.above}}checked{{/if}} />
+                  <span>{{localize "GOT.Heraldry.AboveCharges"}}</span>
+                </label>
+              </div>
+            </div>
+          {{/each}}
+        {{else}}
+          <p class="got-heraldry-empty">{{localize "GOT.Heraldry.NoOrdinaries"}}</p>
+        {{/if}}
+      {{/if}}
+
+      {{#if isChargesTab}}
+        <div class="got-heraldry-toolbar got-heraldry-charge-filters">
+          <button type="button" data-action="addCharge">
+            <i class="fas fa-plus"></i> {{localize "GOT.Heraldry.AddCharge"}}
+          </button>
+          <select data-charge-category>
+            {{#each chargeCategoryOptions}}
+              <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+            {{/each}}
+          </select>
+          <input type="search" data-charge-search value="{{chargeSearch}}" placeholder="{{localize 'GOT.Heraldry.SearchCharge'}}" />
+          <span class="got-heraldry-charge-count">({{chargeCount}})</span>
+        </div>
+
+        {{#if charges.length}}
+          {{#each charges}}
+            <div class="got-heraldry-card">
+              <div class="got-heraldry-card-head">
+                <strong>{{localize "GOT.Heraldry.Charge"}} #{{this.index}}</strong>
+                <div class="got-heraldry-card-actions">
+                  <button type="button" class="got-heraldry-icon-btn" data-action="duplicateCharge" data-index="{{this.index}}" title="{{localize 'GOT.Heraldry.Duplicate'}}">
+                    <i class="fas fa-copy"></i>
+                  </button>
+                  <button type="button" class="got-heraldry-icon-btn" data-action="removeCharge" data-index="{{this.index}}" title="{{localize 'GOT.UI.Delete'}}">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="got-heraldry-grid-3">
+                <label class="got-heraldry-span-2">
+                  <span>{{localize "GOT.Heraldry.Charge"}}</span>
+                  <select data-coa-bind="charge.charge" data-index="{{this.index}}">
+                    {{#each this.chargeOptions}}
+                      <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+
+                <label>
+                  <span>{{localize "GOT.Heraldry.Position"}}</span>
+                  <select data-coa-bind="charge.p" data-index="{{this.index}}">
+                    {{#each this.positionOptions}}
+                      <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+
+                <label>
+                  <span>{{localize "GOT.Heraldry.ChargeColor"}}</span>
+                  <select data-coa-bind="charge.t" data-index="{{this.index}}">
+                    {{#each this.t1Options}}
+                      <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+
+                <label>
+                  <span>{{localize "GOT.Heraldry.ChargeColor2"}}</span>
+                  <select data-coa-bind="charge.t2" data-index="{{this.index}}">
+                    {{#each this.t2Options}}
+                      <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+
+                <label>
+                  <span>{{localize "GOT.Heraldry.ChargeColor3"}}</span>
+                  <select data-coa-bind="charge.t3" data-index="{{this.index}}">
+                    {{#each this.t3Options}}
+                      <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+
+                <label>
+                  <span>{{localize "GOT.Heraldry.Size"}}</span>
+                  <input type="range" min="0.2" max="2.2" step="0.05" data-coa-bind="charge.size" data-index="{{this.index}}" value="{{this.size}}" />
+                </label>
+
+                <label>
+                  <span>{{localize "GOT.Heraldry.Angle"}}</span>
+                  <input type="range" min="-180" max="180" step="5" data-coa-bind="charge.angle" data-index="{{this.index}}" value="{{this.angle}}" />
+                </label>
+
+                <label>
+                  <span>{{localize "GOT.Heraldry.DividedMode"}}</span>
+                  <select data-coa-bind="charge.divided" data-index="{{this.index}}">
+                    {{#each this.dividedOptions}}
+                      <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+
+                <label>
+                  <span>X</span>
+                  <input type="range" min="-80" max="80" step="2" data-coa-bind="charge.x" data-index="{{this.index}}" value="{{this.x}}" />
+                </label>
+
+                <label>
+                  <span>Y</span>
+                  <input type="range" min="-80" max="80" step="2" data-coa-bind="charge.y" data-index="{{this.index}}" value="{{this.y}}" />
+                </label>
+
+                <label>
+                  <span>{{localize "GOT.Heraldry.StrokeColor"}}</span>
+                  <input type="color" data-coa-bind="charge.stroke" data-index="{{this.index}}" value="{{this.stroke}}" />
+                </label>
+              </div>
+
+              <div class="got-heraldry-toggles">
+                <label class="got-heraldry-checkbox">
+                  <input type="checkbox" data-coa-bind="charge.sinister" data-index="{{this.index}}" {{#if this.sinister}}checked{{/if}} />
+                  <span>{{localize "GOT.Heraldry.FlipHorizontal"}}</span>
+                </label>
+                <label class="got-heraldry-checkbox">
+                  <input type="checkbox" data-coa-bind="charge.reversed" data-index="{{this.index}}" {{#if this.reversed}}checked{{/if}} />
+                  <span>{{localize "GOT.Heraldry.FlipVertical"}}</span>
+                </label>
+              </div>
+            </div>
+          {{/each}}
+        {{else}}
+          <p class="got-heraldry-empty">{{localize "GOT.Heraldry.NoCharges"}}</p>
+        {{/if}}
+      {{/if}}
+    </div>
+  </section>
 </div>

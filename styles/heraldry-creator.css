@@ -1,0 +1,267 @@
+/* ==========================================================================
+   Guerra dos Tronos RPG — Armoria Heraldry Studio (HeraldryCreatorV2)
+   Supports both Classic Parchment and House of the Dragon Dark Theme
+   ========================================================================== */
+
+.got-rpg.got-heraldry-dialog .window-content {
+  padding: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.got-heraldry-studio {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+}
+
+/* Left Preview Sidebar */
+.got-heraldry-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.got-heraldry-preview-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border: 1.5px solid var(--got-border, #693b0f);
+  border-radius: 6px;
+  background: var(--got-surface-alt, #feefd1);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.14);
+}
+
+.got-heraldry-preview {
+  width: 252px;
+  height: 252px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.got-heraldry-preview svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+}
+
+.got-heraldry-quick-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.got-heraldry-quick-actions button,
+.got-heraldry-apply-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.got-heraldry-token-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  padding: 4px 2px;
+  cursor: pointer;
+}
+
+.got-heraldry-apply-btn {
+  margin-top: auto;
+  padding: 9px 12px;
+  font-size: 14px;
+}
+
+/* Right Tabbed Editor */
+.got-heraldry-editor {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 10px;
+}
+
+.got-heraldry-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1.5px solid var(--got-border, #693b0f);
+  padding-bottom: 8px;
+}
+
+.got-heraldry-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.got-heraldry-tab.active {
+  background: var(--got-accent, #64140e);
+  color: #ffffff;
+  border-color: var(--got-gold, #b87d4b);
+}
+
+.got-heraldry-panel-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.got-heraldry-section {
+  padding: 10px;
+  border: 1px solid var(--got-border, #693b0f);
+  border-radius: 5px;
+  background: var(--got-surface-alt, #feefd1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.got-heraldry-subtitle {
+  margin: 0 0 2px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 1px solid var(--got-border, #693b0f);
+  padding-bottom: 4px;
+}
+
+.got-heraldry-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 10px;
+}
+
+.got-heraldry-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 10px;
+}
+
+.got-heraldry-span-2 {
+  grid-column: span 2;
+}
+
+.got-heraldry-section label,
+.got-heraldry-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+}
+
+.got-heraldry-section label > span,
+.got-heraldry-card label > span {
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.got-heraldry-section select,
+.got-heraldry-card select,
+.got-heraldry-charge-filters select,
+.got-heraldry-charge-filters input[type="search"] {
+  width: 100%;
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+.got-heraldry-section input[type="color"],
+.got-heraldry-card input[type="color"] {
+  width: 100%;
+  height: 28px;
+  padding: 2px;
+  cursor: pointer;
+}
+
+.got-heraldry-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.got-heraldry-charge-filters select {
+  width: 150px;
+}
+
+.got-heraldry-charge-filters input[type="search"] {
+  flex: 1 1 160px;
+}
+
+.got-heraldry-charge-count {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.got-heraldry-card {
+  padding: 10px;
+  border: 1px solid var(--got-border, #693b0f);
+  border-radius: 5px;
+  background: var(--got-surface-alt, #feefd1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.got-heraldry-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--got-border, #693b0f);
+  padding-bottom: 4px;
+}
+
+.got-heraldry-card-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.got-heraldry-icon-btn {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.got-heraldry-toggles {
+  display: flex;
+  gap: 16px;
+  padding-top: 2px;
+}
+
+.got-heraldry-card label.got-heraldry-checkbox,
+.got-heraldry-section label.got-heraldry-checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.got-heraldry-empty {
+  text-align: center;
+  font-style: italic;
+  opacity: 0.75;
+  padding: 20px 8px;
+}

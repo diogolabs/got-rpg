@@ -135,7 +135,7 @@ test("buildCoatOfArmsSvg produces valid SVG and randomHeraldryConfig returns val
   const cfg = randomHeraldryConfig();
   const svg = buildCoatOfArmsSvg(cfg);
   assert.match(svg, /^<svg[^>]*>[\s\S]*<\/svg>$/);
-  assert.match(svg, /clip-path="url\(#got-shield-clip\)"/);
+  assert.match(svg, /clip-path="url\(#got_shield_[^"]+\)"/);
 });
 
 test("character-sheet.hbs has createItem '+' buttons for all item sections", () => {

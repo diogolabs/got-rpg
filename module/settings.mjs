@@ -1,5 +1,6 @@
 export const GOT_SETTINGS = {
-  UI_THEME: "uiTheme"
+  UI_THEME: "uiTheme",
+  HERALDRY_DIRECTORY: "heraldryDirectory"
 };
 
 export const GOT_THEMES = {
@@ -34,5 +35,14 @@ export function registerSettings() {
     },
     default: GOT_THEMES.PARCHMENT,
     onChange: (value) => applyUiTheme(value)
+  });
+
+  game.settings.register("got-rpg", GOT_SETTINGS.HERALDRY_DIRECTORY, {
+    name: "GOT.Settings.HeraldryDirectory.Name",
+    hint: "GOT.Settings.HeraldryDirectory.Hint",
+    scope: "world",
+    config: true,
+    type: String,
+    default: ""
   });
 }

@@ -25,6 +25,10 @@
         "Hint": "Escolha entre o tema padrão Pergaminho Clássico ou o tema escuro Casa do Dragão para toda a interface e fichas.",
         "Parchment": "Pergaminho Clássico (Padrão)",
         "Dragon": "Casa do Dragão (Escuro)"
+      },
+      "HeraldryDirectory": {
+        "Name": "Pasta de Brasões das Casas",
+        "Hint": "Pasta no servidor Foundry para salvar os PNGs gerados pelo Criador de Brasões. Deixe em branco para usar worlds/<mundo>/got-heraldry."
       }
     },
     "UI": {
@@ -447,52 +451,130 @@
       "RemainingHealth": "Saúde Restante"
     },
     "Heraldry": {
-      "Title": "Criador de Brasão da Casa",
+      "Title": "Criador de Brasão da Casa (Armoria)",
       "Shield": "Formato do Escudo",
       "Division": "Divisão do Campo",
+      "DivisionType": "Tipo de Divisão",
       "Ordinary": "Peça Heráldica",
-      "Charge": "Símbolo / Carga",
+      "Charge": "Figura / Carga",
       "PrimaryColor": "Cor Primária",
       "SecondaryColor": "Cor Secundária",
-      "ChargeColor": "Cor do Símbolo",
-      "Randomize": "Aleatório",
+      "ChargeColor": "Cor Primária da Figura",
+      "ChargeColor2": "Cor Secundária",
+      "ChargeColor3": "Cor Terciária",
+      "StrokeColor": "Cor do Contorno",
+      "Randomize": "Randomizar (Armoria)",
       "ChooseFile": "Escolher Imagem",
-      "Apply": "Aplicar Brasão",
+      "DownloadPng": "Baixar PNG",
+      "Apply": "Aplicar ao Retrato da Casa",
+      "ApplyToToken": "Aplicar também ao Token da Casa",
+      "Gradient": "Iluminação / Relevo",
+      "Diaper": "Textura (Diaper)",
+      "BorderColor": "Cor da Borda",
+      "BorderWidth": "Espessura da Borda",
+      "Zoom": "Zoom",
+      "FieldHeading": "Campo Principal",
+      "FieldMode": "Tipo de Preenchimento",
+      "ModeSolid": "Cor Sólida",
+      "ModePattern": "Padrão Heráldico",
+      "Pattern": "Padrão",
+      "PatternSize": "Tamanho do Padrão",
+      "SemyCharge": "Figura do Semy",
+      "Line": "Linha Heráldica",
+      "DividedMode": "Aplicação na Divisão",
+      "AboveCharges": "Desenhar acima das figuras",
+      "AddOrdinary": "Adicionar Peça",
+      "NoOrdinaries": "Nenhuma peça heráldica adicionada.",
+      "AddCharge": "Adicionar Figura",
+      "NoCharges": "Nenhuma figura adicionada.",
+      "SearchCharge": "Buscar figura (ex: wolf, dragon, stag...)",
+      "AllCategories": "Todas as Categorias",
+      "Position": "Posição Heráldica",
+      "Size": "Tamanho",
+      "Angle": "Rotação",
+      "FlipHorizontal": "Espelhar Horizontal",
+      "FlipVertical": "Inverter Vertical",
+      "Duplicate": "Duplicar",
+      "SavedUploaded": "Brasão salvo em PNG e aplicado ao retrato da Casa!",
+      "SavedFallback": "Brasão aplicado ao retrato da Casa (SVG embutido — sem permissão de upload de arquivos).",
+      "Tabs": {
+        "Shield": "Escudo & Estilo",
+        "Field": "Campo & Divisão",
+        "Ordinaries": "Peças",
+        "Charges": "Figuras"
+      },
+      "ShieldCategories": {
+        "basic": "Básicos",
+        "regional": "Regionais",
+        "historical": "Históricos",
+        "specific": "Específicos",
+        "banner": "Estandartes",
+        "simple": "Simples",
+        "middleEarth": "Fantasia Clássica",
+        "fantasy": "Fantasia"
+      },
+      "Gradients": {
+        "no": "Nenhum",
+        "backlight": "Contraluz",
+        "luster": "Brilho Metálico",
+        "spotlight": "Holofote",
+        "brink": "Borda Sombreada"
+      },
+      "Diapers": {
+        "no": "Nenhuma",
+        "sulzbach": "Sulzbach",
+        "sennwald": "Sennwald",
+        "tessellation": "Mosaico",
+        "nourse": "Nourse"
+      },
+      "DividedModes": {
+        "overall": "Sobre todo o escudo",
+        "field": "Apenas no campo",
+        "division": "Apenas na divisão",
+        "counter": "Contra-alterado (Counterchanged)"
+      },
       "Shields": {
-        "heater": "Escudo Clássico",
+        "heater": "Escudo Clássico (Heater)",
+        "spanish": "Espanhol",
+        "french": "Francês",
         "round": "Redondo",
         "kite": "Gota (Normando)",
-        "pavise": "Pavês"
+        "pavise": "Pavês",
+        "horsehead": "Cabeça de Cavalo",
+        "renaissance": "Renascentista",
+        "baroque": "Barroco",
+        "gonfalon": "Gonfalão",
+        "banner": "Estandarte"
       },
       "Divisions": {
-        "plain": "Liso",
+        "plain": "Liso (Sem Divisão)",
         "perPale": "Partido (Vertical)",
         "perFess": "Cortado (Horizontal)",
-        "quarterly": "Esquartelado",
+        "perCross": "Esquartelado (Cruz)",
         "perBend": "Fendido (Diagonal)",
-        "perChevron": "Em Asna"
+        "perBendSinister": "Talhado (Diagonal Inv.)",
+        "perChevron": "Em Asna",
+        "perChevronReversed": "Em Asna Invertida",
+        "perSaltire": "Em Sautor (X)",
+        "perPile": "Em Pilha",
+        "gyronny": "Gironado (8)",
+        "chevronny": "Asnas Múltiplas"
       },
       "Ordinaries": {
         "none": "Nenhuma",
         "pale": "Pala (Faixa Vertical)",
         "fess": "Faixa (Horizontal)",
+        "bend": "Banda (Diagonal)",
+        "bendSinister": "Contrabanda",
         "cross": "Cruz",
         "saltire": "Sautor (X)",
         "chevron": "Asna",
-        "bordure": "Bordadura"
-      },
-      "Charges": {
-        "none": "Nenhum",
-        "wolf": "Lobo",
-        "dragon": "Dragão",
-        "lion": "Leão",
-        "stag": "Cervo",
-        "kraken": "Lula Gigante",
-        "crown": "Coroa",
-        "sun": "Sol",
-        "tower": "Torre",
-        "swords": "Espadas Cruzadas",
-        "star": "Estrela"
+        "chief": "Chefe (Topo)",
+        "bordure": "Bordadura",
+        "orle": "Orla",
+        "pile": "Pilha",
+        "canton": "Cantão",
+        "terrace": "Terraço (Base)"
       },
       "Tinctures": {
         "gules": "Goles (Vermelho)",
@@ -502,7 +584,12 @@
         "purpure": "Púrpura",
         "or": "Ouro (Dourado)",
         "argent": "Prata (Branco)",
-        "tenne": "Laranja (Cobre)"
+        "carnation": "Carnation (Pêssego)",
+        "celeste": "Celeste (Azul Claro)",
+        "cendrée": "Cinza (Cendrée)",
+        "murrey": "Murrey (Vinho)",
+        "sanguine": "Sanguíneo",
+        "tenné": "Tenné (Laranja/Cobre)"
       }
     }
   }
