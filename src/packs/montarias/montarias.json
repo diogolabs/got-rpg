@@ -1,6 +1,6 @@
 [
   {
-    "name": "Corcel de Guerra",
+    "name": "Puro-Sangue",
     "type": "mount",
     "system": {
       "abilities": {
@@ -9,15 +9,130 @@
         "awareness": 3,
         "endurance": 5,
         "fighting": 3,
-        "will": 3
+        "will": 4
       },
-      "defense": 11,
-      "armorRating": 3,
-      "movement": 10
+      "health": {
+        "value": 15,
+        "max": 15
+      },
+      "defense": 9,
+      "armorRating": 0,
+      "movement": 6,
+      "notes": "<p>Cavalo de guerra majestoso para torneios e carga pesada. Cascos 3D, Dano 6 (Poderoso). Preço: 1.000 gp.</p>"
     }
   },
   {
-    "name": "Cavalo de Montaria",
+    "name": "Corcel",
+    "type": "mount",
+    "system": {
+      "abilities": {
+        "agility": 4,
+        "athletics": 4,
+        "awareness": 3,
+        "endurance": 4,
+        "fighting": 3,
+        "will": 3
+      },
+      "health": {
+        "value": 12,
+        "max": 12
+      },
+      "defense": 9,
+      "armorRating": 0,
+      "movement": 8,
+      "notes": "<p>Cavalo de guerra ágil e resistente. Cascos 3D, Dano 6 (Poderoso). Preço: 600 gp.</p>"
+    }
+  },
+  {
+    "name": "Cavalo de Batalha",
+    "type": "mount",
+    "system": {
+      "abilities": {
+        "agility": 3,
+        "athletics": 4,
+        "awareness": 3,
+        "endurance": 5,
+        "fighting": 2,
+        "will": 3
+      },
+      "health": {
+        "value": 15,
+        "max": 15
+      },
+      "defense": 8,
+      "armorRating": 0,
+      "movement": 8,
+      "notes": "<p>Montaria marcial confiável de preço acessível. Cascos 2D, Dano 6 (Poderoso). Preço: 50 gp.</p>"
+    }
+  },
+  {
+    "name": "Corcel de Areia",
+    "type": "mount",
+    "system": {
+      "abilities": {
+        "agility": 4,
+        "athletics": 4,
+        "awareness": 3,
+        "endurance": 4,
+        "fighting": 2,
+        "will": 4
+      },
+      "health": {
+        "value": 12,
+        "max": 12
+      },
+      "defense": 9,
+      "armorRating": 0,
+      "movement": 10,
+      "notes": "<p>Cavalo dornês veloz de grande resistência; não usa barda no calor. Cascos 2D, Dano 4. Preço: 1.200 gp.</p>"
+    }
+  },
+  {
+    "name": "Cavalo de Tração",
+    "type": "mount",
+    "system": {
+      "abilities": {
+        "agility": 2,
+        "athletics": 3,
+        "awareness": 3,
+        "endurance": 4,
+        "fighting": 1,
+        "will": 2
+      },
+      "health": {
+        "value": 12,
+        "max": 12
+      },
+      "defense": 6,
+      "armorRating": 0,
+      "movement": 6,
+      "notes": "<p>Animal forte de trabalho e carroças. Mordida 1D, Dano 3. Preço: 50 gp.</p>"
+    }
+  },
+  {
+    "name": "Garrano",
+    "type": "mount",
+    "system": {
+      "abilities": {
+        "agility": 4,
+        "athletics": 3,
+        "awareness": 3,
+        "endurance": 4,
+        "fighting": 1,
+        "will": 3
+      },
+      "health": {
+        "value": 12,
+        "max": 12
+      },
+      "defense": 8,
+      "armorRating": 0,
+      "movement": 6,
+      "notes": "<p>Montaria rústica de passo firme para terrenos montanhosos e gelados. Mordida 1D, Dano 3. Preço: 40 gp.</p>"
+    }
+  },
+  {
+    "name": "Mula",
     "type": "mount",
     "system": {
       "abilities": {
@@ -25,12 +140,303 @@
         "athletics": 4,
         "awareness": 3,
         "endurance": 4,
-        "fighting": 2,
+        "fighting": 1,
+        "will": 3
+      },
+      "health": {
+        "value": 12,
+        "max": 12
+      },
+      "defense": 8,
+      "armorRating": 0,
+      "movement": 6,
+      "notes": "<p>Animal de carga resistente e estável. Mordida 1D, Dano 4. Preço: 12 gp.</p>"
+    }
+  },
+  {
+    "name": "Palafrém",
+    "type": "mount",
+    "system": {
+      "abilities": {
+        "agility": 4,
+        "athletics": 3,
+        "awareness": 3,
+        "endurance": 4,
+        "fighting": 1,
+        "will": 3
+      },
+      "health": {
+        "value": 12,
+        "max": 12
+      },
+      "defense": 8,
+      "armorRating": 0,
+      "movement": 8,
+      "notes": "<p>Cavalo de passeio de marcha suave apreciado por nobres. Mordida 1D, Dano 3. Preço: 150 gp.</p>"
+    }
+  },
+  {
+    "name": "Pônei",
+    "type": "mount",
+    "system": {
+      "abilities": {
+        "agility": 3,
+        "athletics": 3,
+        "awareness": 3,
+        "endurance": 3,
+        "fighting": 1,
+        "will": 3
+      },
+      "health": {
+        "value": 9,
+        "max": 9
+      },
+      "defense": 7,
+      "armorRating": 0,
+      "movement": 6,
+      "notes": "<p>Montaria de pequeno porte para jovens ou carga em minas. Mordida 1D, Dano 3. Preço: 50 gp.</p>"
+    }
+  },
+  {
+    "name": "Águia",
+    "type": "mount",
+    "system": {
+      "abilities": {
+        "agility": 4,
+        "athletics": 2,
+        "awareness": 4,
+        "endurance": 2,
+        "fighting": 3,
         "will": 2
+      },
+      "health": {
+        "value": 6,
+        "max": 6
+      },
+      "defense": 12,
+      "armorRating": 0,
+      "movement": 8,
+      "notes": "<p>Ave de rapina das montanhas. Garras 3D, Dano 2 (pode cegar com 2+ graus).</p>"
+    }
+  },
+  {
+    "name": "Cão",
+    "type": "mount",
+    "system": {
+      "abilities": {
+        "agility": 3,
+        "athletics": 3,
+        "awareness": 3,
+        "endurance": 3,
+        "fighting": 3,
+        "will": 2
+      },
+      "health": {
+        "value": 9,
+        "max": 9
+      },
+      "defense": 11,
+      "armorRating": 0,
+      "movement": 8,
+      "notes": "<p>Cão de caça, guarda ou companhia. Mordida 3D, Dano 3.</p>"
+    }
+  },
+  {
+    "name": "Corvo",
+    "type": "mount",
+    "system": {
+      "abilities": {
+        "agility": 4,
+        "athletics": 1,
+        "awareness": 3,
+        "endurance": 1,
+        "fighting": 1,
+        "will": 2
+      },
+      "health": {
+        "value": 3,
+        "max": 3
       },
       "defense": 10,
       "armorRating": 0,
-      "movement": 10
+      "movement": 6,
+      "notes": "<p>Ave mensageira treinada pelos meistres. Bico 1D, Dano 1.</p>"
+    }
+  },
+  {
+    "name": "Corvo Branco",
+    "type": "mount",
+    "system": {
+      "abilities": {
+        "agility": 4,
+        "athletics": 2,
+        "awareness": 3,
+        "endurance": 2,
+        "fighting": 1,
+        "will": 2
+      },
+      "health": {
+        "value": 6,
+        "max": 6
+      },
+      "defense": 10,
+      "armorRating": 0,
+      "movement": 8,
+      "notes": "<p>Corvo maior e mais inteligente da Cidadela para anúncios sazonais. Bico 1D, Dano 1.</p>"
+    }
+  },
+  {
+    "name": "Gato Sombrio",
+    "type": "mount",
+    "system": {
+      "abilities": {
+        "agility": 4,
+        "athletics": 4,
+        "awareness": 5,
+        "endurance": 3,
+        "fighting": 4,
+        "will": 2
+      },
+      "health": {
+        "value": 9,
+        "max": 9
+      },
+      "defense": 13,
+      "armorRating": 0,
+      "movement": 8,
+      "notes": "<p>Grande felino predador das montanhas. Garras 4D, Dano 5 (Poderosa); Carga em Salto e Furtivo à noite.</p>"
+    }
+  },
+  {
+    "name": "Javali",
+    "type": "mount",
+    "system": {
+      "abilities": {
+        "agility": 3,
+        "athletics": 3,
+        "awareness": 4,
+        "endurance": 3,
+        "fighting": 3,
+        "will": 3
+      },
+      "health": {
+        "value": 9,
+        "max": 9
+      },
+      "defense": 9,
+      "armorRating": 1,
+      "movement": 6,
+      "notes": "<p>Fera agressiva de caça. Presas 3D+1B, Dano 4 (Cruel, Poderosa); Feroz.</p>"
+    }
+  },
+  {
+    "name": "Lagarto-Leão",
+    "type": "mount",
+    "system": {
+      "abilities": {
+        "agility": 3,
+        "athletics": 4,
+        "awareness": 3,
+        "endurance": 4,
+        "fighting": 3,
+        "will": 2
+      },
+      "health": {
+        "value": 12,
+        "max": 12
+      },
+      "defense": 10,
+      "armorRating": 3,
+      "movement": 6,
+      "notes": "<p>Réptil pantaneiro do Gargalo. Mordida 3D, Dano 6 (Agarrar); Feroz.</p>"
+    }
+  },
+  {
+    "name": "Lobo",
+    "type": "mount",
+    "system": {
+      "abilities": {
+        "agility": 3,
+        "athletics": 3,
+        "awareness": 3,
+        "endurance": 3,
+        "fighting": 3,
+        "will": 2
+      },
+      "health": {
+        "value": 9,
+        "max": 9
+      },
+      "defense": 11,
+      "armorRating": 0,
+      "movement": 6,
+      "notes": "<p>Predador de alcateia. Mordida 3D, Dano 3 (pode derrubar com 2+ graus).</p>"
+    }
+  },
+  {
+    "name": "Lobo Atroz",
+    "type": "mount",
+    "system": {
+      "abilities": {
+        "agility": 3,
+        "athletics": 4,
+        "awareness": 4,
+        "endurance": 4,
+        "fighting": 4,
+        "will": 3
+      },
+      "health": {
+        "value": 12,
+        "max": 12
+      },
+      "defense": 11,
+      "armorRating": 1,
+      "movement": 8,
+      "notes": "<p>Predador lendário do Norte. Mordida 4D, Dano 5 (Cruel, Poderosa); Carga em Salto e Derrubar.</p>"
+    }
+  },
+  {
+    "name": "Mamute",
+    "type": "mount",
+    "system": {
+      "abilities": {
+        "agility": 2,
+        "athletics": 4,
+        "awareness": 3,
+        "endurance": 6,
+        "fighting": 3,
+        "will": 3
+      },
+      "health": {
+        "value": 18,
+        "max": 18
+      },
+      "defense": 7,
+      "armorRating": 10,
+      "movement": 4,
+      "notes": "<p>Besta colossal do extremo norte. Presas 3D, Dano 10 (Atordoante); Feroz.</p>"
+    }
+  },
+  {
+    "name": "Urso",
+    "type": "mount",
+    "system": {
+      "abilities": {
+        "agility": 2,
+        "athletics": 4,
+        "awareness": 3,
+        "endurance": 5,
+        "fighting": 4,
+        "will": 3
+      },
+      "health": {
+        "value": 15,
+        "max": 15
+      },
+      "defense": 8,
+      "armorRating": 2,
+      "movement": 6,
+      "notes": "<p>Grande predador de florestas e montanhas. Garras 4D, Dano 6 (Poderosa); Feroz.</p>"
     }
   }
 ]

@@ -377,7 +377,10 @@
       "staggering": "Staggering",
       "twoHanded": "Two-Handed",
       "unwieldy": "Unwieldy",
-      "vicious": "Vicious"
+      "vicious": "Vicious",
+      "entangle": "Entangle",
+      "setForCharge": "Set for Charge",
+      "shortRange": "Short Range"
     },
     "ArmorQualities": {
       "bulk": "Bulk",
@@ -431,7 +434,11 @@
       "raiders": "Raiders",
       "scouts": "Scouts",
       "support": "Support",
-      "warships": "Warships"
+      "warships": "Warships",
+      "bodyguard": "Personal Guard",
+      "levies": "Peasant Levies",
+      "sailors": "Sailors",
+      "special": "Special"
     },
     "WarfareOrders": {
       "attack": "Attack",

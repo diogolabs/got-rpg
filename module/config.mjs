@@ -125,6 +125,7 @@ export const GOT_CONFIG = Object.freeze({
     adaptable: { label: "GOT.WeaponQualities.adaptable" },
     bulk: { label: "GOT.WeaponQualities.bulk" },
     defensive: { label: "GOT.WeaponQualities.defensive" },
+    entangle: { label: "GOT.WeaponQualities.entangle" },
     fast: { label: "GOT.WeaponQualities.fast" },
     fragile: { label: "GOT.WeaponQualities.fragile" },
     grab: { label: "GOT.WeaponQualities.grab" },
@@ -136,7 +137,9 @@ export const GOT_CONFIG = Object.freeze({
     powerful: { label: "GOT.WeaponQualities.powerful" },
     reach: { label: "GOT.WeaponQualities.reach" },
     reload: { label: "GOT.WeaponQualities.reload" },
+    setForCharge: { label: "GOT.WeaponQualities.setForCharge" },
     shattering: { label: "GOT.WeaponQualities.shattering" },
+    shortRange: { label: "GOT.WeaponQualities.shortRange" },
     slow: { label: "GOT.WeaponQualities.slow" },
     staggering: { label: "GOT.WeaponQualities.staggering" },
     twoHanded: { label: "GOT.WeaponQualities.twoHanded" },
@@ -194,6 +197,7 @@ export const GOT_CONFIG = Object.freeze({
 
   UNIT_TYPES: {
     archers: { label: "GOT.UnitTypes.archers" },
+    bodyguard: { label: "GOT.UnitTypes.bodyguard" },
     cavalry: { label: "GOT.UnitTypes.cavalry" },
     criminals: { label: "GOT.UnitTypes.criminals" },
     crusaders: { label: "GOT.UnitTypes.crusaders" },
@@ -201,9 +205,12 @@ export const GOT_CONFIG = Object.freeze({
     garrison: { label: "GOT.UnitTypes.garrison" },
     guerrillas: { label: "GOT.UnitTypes.guerrillas" },
     infantry: { label: "GOT.UnitTypes.infantry" },
+    levies: { label: "GOT.UnitTypes.levies" },
     mercenaries: { label: "GOT.UnitTypes.mercenaries" },
     raiders: { label: "GOT.UnitTypes.raiders" },
+    sailors: { label: "GOT.UnitTypes.sailors" },
     scouts: { label: "GOT.UnitTypes.scouts" },
+    special: { label: "GOT.UnitTypes.special" },
     support: { label: "GOT.UnitTypes.support" },
     warships: { label: "GOT.UnitTypes.warships" }
   },

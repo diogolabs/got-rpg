@@ -1,17 +1,432 @@
 [
   {
-    "name": "Mochila de Viagem",
+    "name": "Bolsa (Cinto)",
     "type": "equipment",
-    "system": { "quantity": 1, "cost": "10 vp", "weight": 2 }
+    "system": {
+      "description": "<p>Pequena bolsa de couro para moedas e miudezas.</p>",
+      "quantity": 1,
+      "cost": "8 vc",
+      "weight": 0.2
+    }
   },
   {
-    "name": "Corda de Cânhamo (15m)",
+    "name": "Corda",
     "type": "equipment",
-    "system": { "quantity": 1, "cost": "5 vp", "weight": 3 }
+    "system": {
+      "description": "<p>Rolo resistente de corda de cânhamo para escalada e amarração.</p>",
+      "quantity": 1,
+      "cost": "10 vc",
+      "weight": 2
+    }
   },
   {
-    "name": "Kit de Curandeiro",
+    "name": "Estacas de Ferro",
     "type": "equipment",
-    "system": { "quantity": 1, "cost": "50 vp", "weight": 2 }
+    "system": {
+      "description": "<p>Conjunto de estacas metálicas para tendas ou escalada.</p>",
+      "quantity": 1,
+      "cost": "4 vc",
+      "weight": 1
+    }
+  },
+  {
+    "name": "Ferramentas Profissionais (Comum)",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Kit básico de ferramentas para um ofício específico.</p>",
+      "quantity": 1,
+      "cost": "10 a 200 gp",
+      "weight": 3
+    }
+  },
+  {
+    "name": "Ferramentas Profissionais (Especialista)",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Ferramentas de alta precisão confeccionadas por mestre artesão.</p>",
+      "quantity": 1,
+      "cost": "100 a 1.000 gp",
+      "weight": 3
+    }
+  },
+  {
+    "name": "Frasco",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Recipiente de vidro ou metal para líquidos e poções.</p>",
+      "quantity": 1,
+      "cost": "2 gp",
+      "weight": 0.3
+    }
+  },
+  {
+    "name": "Alaúde",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Instrumento de cordas tradicional de menestréis.</p>",
+      "quantity": 1,
+      "cost": "10 gp",
+      "weight": 1.5
+    }
+  },
+  {
+    "name": "Gaita de Foles",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Instrumento de sopro rústico de som penetrante.</p>",
+      "quantity": 1,
+      "cost": "3 gp",
+      "weight": 2
+    }
+  },
+  {
+    "name": "Harpa",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Instrumento musical refinado apreciado em cortes nobres.</p>",
+      "quantity": 1,
+      "cost": "18 gp",
+      "weight": 2.5
+    }
+  },
+  {
+    "name": "Tambor",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Instrumento de percussão para música ou sinais militares.</p>",
+      "quantity": 1,
+      "cost": "20 vc",
+      "weight": 2
+    }
+  },
+  {
+    "name": "Trombeta",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Instrumento metálico usado em torneios e marchas.</p>",
+      "quantity": 1,
+      "cost": "3 gp",
+      "weight": 1
+    }
+  },
+  {
+    "name": "Violino",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Instrumento de cordas friccionadas popular em tavernas e salões.</p>",
+      "quantity": 1,
+      "cost": "10 gp",
+      "weight": 1
+    }
+  },
+  {
+    "name": "Kit de Meistre",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Conjunto de unguentos, ervas, lâminas e instrumentos médicos.</p>",
+      "quantity": 1,
+      "cost": "50 a 500 gp",
+      "weight": 3
+    }
+  },
+  {
+    "name": "Lamparina",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Ilumina raio de 5 m por 6 horas com 500 ml de óleo.</p>",
+      "quantity": 1,
+      "cost": "10 vc",
+      "weight": 0.5
+    }
+  },
+  {
+    "name": "Lampião",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Lanterna fechada com vidro; ilumina raio de 10 m por 6 horas.</p>",
+      "quantity": 1,
+      "cost": "2 gp",
+      "weight": 1
+    }
+  },
+  {
+    "name": "Lente Myresa",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Lente de aumento fabricada em Myr para inspeção detalhada.</p>",
+      "quantity": 1,
+      "cost": "20 gp",
+      "weight": 0.2
+    }
+  },
+  {
+    "name": "Mochila",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Saco de viagem com alças de couro para carga pessoal.</p>",
+      "quantity": 1,
+      "cost": "1 gp",
+      "weight": 1
+    }
+  },
+  {
+    "name": "Munição (12 Flechas ou Virotes)",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Aljava com doze projéteis para arcos ou bestas.</p>",
+      "quantity": 1,
+      "cost": "10 gp",
+      "weight": 0.5
+    }
+  },
+  {
+    "name": "Odre",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Recipiente de couro impermeabilizado para água ou vinho.</p>",
+      "quantity": 1,
+      "cost": "8 vc",
+      "weight": 0.5
+    }
+  },
+  {
+    "name": "Óleo (500 ml)",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Combustível suficiente para 6 horas em lamparina ou lampião.</p>",
+      "quantity": 1,
+      "cost": "8 vc",
+      "weight": 0.5
+    }
+  },
+  {
+    "name": "Olhos Longínquos (Luneta Myresa)",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Tubo com par de lentes de Myr para observação a longa distância.</p>",
+      "quantity": 1,
+      "cost": "300 gp",
+      "weight": 0.5
+    }
+  },
+  {
+    "name": "Pavilhão",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Grande tenda nobre com cores da casa para torneios e campanhas.</p>",
+      "quantity": 1,
+      "cost": "30 gp",
+      "weight": 25
+    }
+  },
+  {
+    "name": "Pederneira",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Pedra e aço para produzir faíscas e acender fogueiras.</p>",
+      "quantity": 1,
+      "cost": "2 vc",
+      "weight": 0.1
+    }
+  },
+  {
+    "name": "Pedra de Amolar",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Pedra abrasiva para manutenção do fio de lâminas.</p>",
+      "quantity": 1,
+      "cost": "3 vc",
+      "weight": 0.3
+    }
+  },
+  {
+    "name": "Perfume",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Água de rosas ou essência aromática para corte e higiene.</p>",
+      "quantity": 1,
+      "cost": "1 gp",
+      "weight": 0.2
+    }
+  },
+  {
+    "name": "Sachê",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Pequeno pacote aromático de ervas secas.</p>",
+      "quantity": 1,
+      "cost": "1 gp",
+      "weight": 0.1
+    }
+  },
+  {
+    "name": "Tenda de Soldado",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Abrigo portátil de lona para campanhas e viagens.</p>",
+      "quantity": 1,
+      "cost": "5 gp",
+      "weight": 6
+    }
+  },
+  {
+    "name": "Tinta Preta (Frasco)",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Frasco pequeno de tinta para escrita e registros.</p>",
+      "quantity": 1,
+      "cost": "20 vc",
+      "weight": 0.2
+    }
+  },
+  {
+    "name": "Tocha",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Fonte simples de luz e fogo portátil.</p>",
+      "quantity": 1,
+      "cost": "1 vc",
+      "weight": 0.5
+    }
+  },
+  {
+    "name": "Vela (Par)",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Par de velas de sebo ou cera para iluminação interna.</p>",
+      "quantity": 1,
+      "cost": "2 vc",
+      "weight": 0.2
+    }
+  },
+  {
+    "name": "Traje de Aldeão",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Roupas simples de lã crua e linho usadas por plebeus.</p>",
+      "quantity": 1,
+      "cost": "1 gp",
+      "weight": 1.5
+    }
+  },
+  {
+    "name": "Traje de Artesão",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Vestimenta utilitária com avental resistente e bolsos.</p>",
+      "quantity": 1,
+      "cost": "1 a 5 gp",
+      "weight": 2
+    }
+  },
+  {
+    "name": "Traje de Artista",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Roupas coloridas e chamativas para apresentações.</p>",
+      "quantity": 1,
+      "cost": "4 gp",
+      "weight": 1.5
+    }
+  },
+  {
+    "name": "Traje de Cortesão",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Vestes refinadas sob medida para a vida na corte.</p>",
+      "quantity": 1,
+      "cost": "10 a 100 gp",
+      "weight": 2
+    }
+  },
+  {
+    "name": "Traje de Meistre",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Túnica cinza tradicional da Cidadela com bolsos internos.</p>",
+      "quantity": 1,
+      "cost": "4 gp",
+      "weight": 2
+    }
+  },
+  {
+    "name": "Traje de Nobre",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Sedas, veludos e bordados finos de alta nobreza.</p>",
+      "quantity": 1,
+      "cost": "100 a 1.000 gp",
+      "weight": 2.5
+    }
+  },
+  {
+    "name": "Traje do Norte",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Roupas grossas de lã e peles adequadas ao frio rigoroso.</p>",
+      "quantity": 1,
+      "cost": "4 gp",
+      "weight": 3
+    }
+  },
+  {
+    "name": "Traje de Viajante",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Capa pesada, botas resistentes e roupas práticas de estrada.</p>",
+      "quantity": 1,
+      "cost": "3 gp",
+      "weight": 2.5
+    }
+  },
+  {
+    "name": "Vestimentas de Sacerdote",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Mantos e símbolos religiosos de septons, septas ou sacerdotes.</p>",
+      "quantity": 1,
+      "cost": "2 gp",
+      "weight": 1.5
+    }
+  },
+  {
+    "name": "Alforjes (Par)",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Bolsas acopláveis à sela para transporte em montaria.</p>",
+      "quantity": 1,
+      "cost": "1 gp",
+      "weight": 2
+    }
+  },
+  {
+    "name": "Carroça",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Veículo de carga simples puxado por animais de tração.</p>",
+      "quantity": 1,
+      "cost": "8 gp",
+      "weight": 150
+    }
+  },
+  {
+    "name": "Carruagem",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Veículo fechado para transporte confortável de nobres.</p>",
+      "quantity": 1,
+      "cost": "20 gp",
+      "weight": 350
+    }
+  },
+  {
+    "name": "Trenó",
+    "type": "equipment",
+    "system": {
+      "description": "<p>Veículo deslizante para transporte sobre neve e gelo.</p>",
+      "quantity": 1,
+      "cost": "5 gp",
+      "weight": 40
+    }
   }
 ]

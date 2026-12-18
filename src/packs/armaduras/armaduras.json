@@ -1,38 +1,303 @@
 [
   {
-    "name": "Corselete de Couro Batido",
+    "name": "Roupas Comuns",
     "type": "armor",
     "system": {
+      "description": "<p>Vestimenta comum sem proteção marcial.</p>",
+      "rating": 0,
+      "penalty": 0,
+      "bulk": 0,
+      "qualities": [
+        "flexible"
+      ],
+      "equipped": false,
+      "cost": "1 gp",
+      "weight": 1
+    }
+  },
+  {
+    "name": "Robes ou Hábito",
+    "type": "armor",
+    "system": {
+      "description": "<p>Mantos pesados de tecido rústico com proteção mínima.</p>",
+      "rating": 1,
+      "penalty": 0,
+      "bulk": 1,
+      "qualities": [
+        "flexible",
+        "bulk"
+      ],
+      "equipped": false,
+      "cost": "3 gp",
+      "weight": 10
+    }
+  },
+  {
+    "name": "Acolchoada",
+    "type": "armor",
+    "system": {
+      "description": "<p>Camadas de tecido acolchoado cobrindo peito e ombros.</p>",
+      "rating": 1,
+      "penalty": 0,
+      "bulk": 0,
+      "qualities": [
+        "flexible"
+      ],
+      "equipped": false,
+      "cost": "200 gp",
+      "weight": 5
+    }
+  },
+  {
+    "name": "Couro Macio",
+    "type": "armor",
+    "system": {
+      "description": "<p>Couro curtido flexível para proteção leve.</p>",
       "rating": 2,
       "penalty": 1,
       "bulk": 0,
-      "qualities": ["flexible"],
-      "cost": "100 vp",
-      "weight": 5
+      "qualities": [
+        "flexible"
+      ],
+      "equipped": false,
+      "cost": "300 gp",
+      "weight": 7.5
+    }
+  },
+  {
+    "name": "Couro Rígido",
+    "type": "armor",
+    "system": {
+      "description": "<p>Couro fervido e moldado em placas protetoras.</p>",
+      "rating": 3,
+      "penalty": 2,
+      "bulk": 0,
+      "qualities": [
+        "rigid"
+      ],
+      "equipped": false,
+      "cost": "400 gp",
+      "weight": 9
+    }
+  },
+  {
+    "name": "Ossos ou Madeira",
+    "type": "armor",
+    "system": {
+      "description": "<p>Armadura primitiva amarrada sobre tronco e braços.</p>",
+      "rating": 4,
+      "penalty": 3,
+      "bulk": 1,
+      "qualities": [
+        "rigid",
+        "bulk"
+      ],
+      "equipped": false,
+      "cost": "300 gp",
+      "weight": 12.5
+    }
+  },
+  {
+    "name": "Cota de Anéis",
+    "type": "armor",
+    "system": {
+      "description": "<p>Anéis metálicos costurados sobre couro rígido.</p>",
+      "rating": 4,
+      "penalty": 2,
+      "bulk": 1,
+      "qualities": [
+        "flexible",
+        "bulk"
+      ],
+      "equipped": false,
+      "cost": "600 gp",
+      "weight": 10
+    }
+  },
+  {
+    "name": "Peles",
+    "type": "armor",
+    "system": {
+      "description": "<p>Camadas pesadas de peles grossas e couro curtido.</p>",
+      "rating": 5,
+      "penalty": 3,
+      "bulk": 3,
+      "qualities": [
+        "flexible",
+        "bulk"
+      ],
+      "equipped": false,
+      "cost": "400 gp",
+      "weight": 12.5
     }
   },
   {
     "name": "Cota de Malha",
     "type": "armor",
     "system": {
+      "description": "<p>Trama de anéis metálicos entrelaçados sobre acolchoado.</p>",
       "rating": 5,
       "penalty": 3,
       "bulk": 2,
-      "qualities": ["bulk"],
-      "cost": "800 vp",
+      "qualities": [
+        "flexible",
+        "bulk"
+      ],
+      "equipped": false,
+      "cost": "800 gp",
+      "weight": 20
+    }
+  },
+  {
+    "name": "Placa de Peito (Couraça)",
+    "type": "armor",
+    "system": {
+      "description": "<p>Placa metálica protegendo peito e costas com mobilidade.</p>",
+      "rating": 5,
+      "penalty": 2,
+      "bulk": 3,
+      "qualities": [
+        "rigid",
+        "bulk"
+      ],
+      "equipped": false,
+      "cost": "800 gp",
+      "weight": 25
+    }
+  },
+  {
+    "name": "Cota de Escamas / Moedas",
+    "type": "armor",
+    "system": {
+      "description": "<p>Escamas ou discos metálicos sobrepostos em casaco de couro.</p>",
+      "rating": 6,
+      "penalty": 3,
+      "bulk": 2,
+      "qualities": [
+        "flexible",
+        "bulk"
+      ],
+      "equipped": false,
+      "cost": "600 gp",
       "weight": 15
     }
   },
   {
-    "name": "Armadura de Placas Completa",
+    "name": "Talas",
     "type": "armor",
     "system": {
+      "description": "<p>Tiras verticais metálicas sobre tronco e membros.</p>",
+      "rating": 7,
+      "penalty": 3,
+      "bulk": 3,
+      "qualities": [
+        "rigid",
+        "bulk"
+      ],
+      "equipped": false,
+      "cost": "1.000 gp",
+      "weight": 25
+    }
+  },
+  {
+    "name": "Brigantina",
+    "type": "armor",
+    "system": {
+      "description": "<p>Placas metálicas sobrepostas em couro sobre cota de malha.</p>",
+      "rating": 8,
+      "penalty": 4,
+      "bulk": 3,
+      "qualities": [
+        "rigid",
+        "bulk"
+      ],
+      "equipped": false,
+      "cost": "1.200 gp",
+      "weight": 25
+    }
+  },
+  {
+    "name": "Meia Armadura",
+    "type": "armor",
+    "system": {
+      "description": "<p>Armadura de placas parcial combinada a cota de malha.</p>",
+      "rating": 9,
+      "penalty": 5,
+      "bulk": 3,
+      "qualities": [
+        "rigid",
+        "bulk"
+      ],
+      "equipped": false,
+      "cost": "2.000 gp",
+      "weight": 20
+    }
+  },
+  {
+    "name": "Placas Completas",
+    "type": "armor",
+    "system": {
+      "description": "<p>Armadura completa de placas de aço sob medida para cavaleiros.</p>",
       "rating": 10,
       "penalty": 6,
       "bulk": 3,
-      "qualities": ["bulk", "rigid"],
-      "cost": "3000 vp",
+      "qualities": [
+        "rigid",
+        "bulk"
+      ],
+      "equipped": false,
+      "cost": "3.000 gp",
       "weight": 25
+    }
+  },
+  {
+    "name": "Barda de Couro",
+    "type": "armor",
+    "system": {
+      "description": "<p>Armadura equestre de couro reforçado para montarias de guerra.</p>",
+      "rating": 3,
+      "penalty": 2,
+      "bulk": 1,
+      "qualities": [
+        "rigid"
+      ],
+      "equipped": false,
+      "cost": "1.200 gp",
+      "weight": 30
+    }
+  },
+  {
+    "name": "Barda de Cota de Malha",
+    "type": "armor",
+    "system": {
+      "description": "<p>Armadura equestre em malha metálica para montarias.</p>",
+      "rating": 5,
+      "penalty": 3,
+      "bulk": 2,
+      "qualities": [
+        "flexible",
+        "bulk"
+      ],
+      "equipped": false,
+      "cost": "3.200 gp",
+      "weight": 40
+    }
+  },
+  {
+    "name": "Barda de Placas",
+    "type": "armor",
+    "system": {
+      "description": "<p>Armadura equestre completa em placas de aço para batalha.</p>",
+      "rating": 10,
+      "penalty": 6,
+      "bulk": 3,
+      "qualities": [
+        "rigid",
+        "bulk"
+      ],
+      "equipped": false,
+      "cost": "12.000 gp",
+      "weight": 50
     }
   }
 ]

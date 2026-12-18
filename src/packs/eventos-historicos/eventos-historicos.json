@@ -1,18 +1,258 @@
 [
   {
-    "name": "Vitória em Batalha",
+    "name": "Derrocada (3)",
     "type": "event",
     "system": {
-      "modifiers": { "power": 5, "influence": 3, "defense": 0, "lands": 0, "law": 0, "population": 0, "wealth": 2 },
-      "description": "<p>A Casa obteve uma vitória decisiva em campo de batalha.</p>"
+      "description": "<p>Série catastrófica de tragédias. Tabela 6-4: –2d6 em todos os 7 recursos.</p>",
+      "modifiers": {
+        "defense": 0,
+        "influence": 0,
+        "lands": 0,
+        "law": 0,
+        "population": 0,
+        "power": 0,
+        "wealth": 0
+      }
     }
   },
   {
-    "name": "Inverno Rigoroso",
+    "name": "Derrota (4)",
     "type": "event",
     "system": {
-      "modifiers": { "population": -4, "wealth": -3, "defense": 0, "influence": 0, "lands": 0, "law": 0, "power": 0 },
-      "description": "<p>Colheitas perdidas e escassez reduziram a população e as reservas.</p>"
+      "description": "<p>Derrota em conflito ou guerra. Tabela 6-4: –1d6 em Defesa, Influência, Poder, População, Riqueza e Terras.</p>",
+      "modifiers": {
+        "defense": 0,
+        "influence": 0,
+        "lands": 0,
+        "law": 0,
+        "population": 0,
+        "power": 0,
+        "wealth": 0
+      }
+    }
+  },
+  {
+    "name": "Catástrofe (5)",
+    "type": "event",
+    "system": {
+      "description": "<p>Desastre natural (praga, seca ou fome). Tabela 6-4: –1d6 em Lei, Poder, População e Riqueza.</p>",
+      "modifiers": {
+        "defense": 0,
+        "influence": 0,
+        "lands": 0,
+        "law": 0,
+        "population": 0,
+        "power": 0,
+        "wealth": 0
+      }
+    }
+  },
+  {
+    "name": "Loucura (6)",
+    "type": "event",
+    "system": {
+      "description": "<p>Insanidade na liderança com efeitos imprevisíveis. Tabela 6-4: +6 – 2d6 em todos os 7 recursos.</p>",
+      "modifiers": {
+        "defense": 0,
+        "influence": 0,
+        "lands": 0,
+        "law": 0,
+        "population": 0,
+        "power": 0,
+        "wealth": 0
+      }
+    }
+  },
+  {
+    "name": "Invasão / Revolta (7)",
+    "type": "event",
+    "system": {
+      "description": "<p>Ataque externo ou revolta plebeia. Tabela 6-4: –2d6 em Lei; –1d6 em Poder, População e Riqueza.</p>",
+      "modifiers": {
+        "defense": 0,
+        "influence": 0,
+        "lands": 0,
+        "law": 0,
+        "population": 0,
+        "power": 0,
+        "wealth": 0
+      }
+    }
+  },
+  {
+    "name": "Escândalo (8)",
+    "type": "event",
+    "system": {
+      "description": "<p>Segredo ou crime que mancha a linhagem. Tabela 6-4: –1d6 em Influência, Poder, Riqueza e Terras.</p>",
+      "modifiers": {
+        "defense": 0,
+        "influence": 0,
+        "lands": 0,
+        "law": 0,
+        "population": 0,
+        "power": 0,
+        "wealth": 0
+      }
+    }
+  },
+  {
+    "name": "Traição (9)",
+    "type": "event",
+    "system": {
+      "description": "<p>Ato traiçoeiro sofrido ou praticado. Tabela 6-4: –1d6 em Influência e Lei; +1d6 em Poder.</p>",
+      "modifiers": {
+        "defense": 0,
+        "influence": 0,
+        "lands": 0,
+        "law": 0,
+        "population": 0,
+        "power": 0,
+        "wealth": 0
+      }
+    }
+  },
+  {
+    "name": "Declínio (10)",
+    "type": "event",
+    "system": {
+      "description": "<p>Período de desgaste político ou econômico. Tabela 6-4: –1d6 em Influência, Poder, Riqueza e Terras.</p>",
+      "modifiers": {
+        "defense": 0,
+        "influence": 0,
+        "lands": 0,
+        "law": 0,
+        "population": 0,
+        "power": 0,
+        "wealth": 0
+      }
+    }
+  },
+  {
+    "name": "Infraestrutura (11)",
+    "type": "event",
+    "system": {
+      "description": "<p>Período de paz e expansão. Tabela 6-4: escolha 2 recursos diferentes e aumente cada um em +1d6.</p>",
+      "modifiers": {
+        "defense": 0,
+        "influence": 0,
+        "lands": 0,
+        "law": 0,
+        "population": 0,
+        "power": 0,
+        "wealth": 0
+      }
+    }
+  },
+  {
+    "name": "Ascensão (12)",
+    "type": "event",
+    "system": {
+      "description": "<p>Casamento vantajoso ou feito decisivo. Tabela 6-4: +1d6 em Influência, Poder, Riqueza e Terras.</p>",
+      "modifiers": {
+        "defense": 0,
+        "influence": 0,
+        "lands": 0,
+        "law": 0,
+        "population": 0,
+        "power": 0,
+        "wealth": 0
+      }
+    }
+  },
+  {
+    "name": "Favorecimento (13)",
+    "type": "event",
+    "system": {
+      "description": "<p>Boas graças da coroa, suserano ou Fé. Tabela 6-4: +1d6 em Influência, Lei, Poder e Terras.</p>",
+      "modifiers": {
+        "defense": 0,
+        "influence": 0,
+        "lands": 0,
+        "law": 0,
+        "population": 0,
+        "power": 0,
+        "wealth": 0
+      }
+    }
+  },
+  {
+    "name": "Vitória (14)",
+    "type": "event",
+    "system": {
+      "description": "<p>Triunfo marcante sobre inimigos. Tabela 6-4: +1d6 em Defesa, Influência e Poder.</p>",
+      "modifiers": {
+        "defense": 0,
+        "influence": 0,
+        "lands": 0,
+        "law": 0,
+        "population": 0,
+        "power": 0,
+        "wealth": 0
+      }
+    }
+  },
+  {
+    "name": "Vilão (15)",
+    "type": "event",
+    "system": {
+      "description": "<p>Figura temida por sua crueldade. Tabela 6-4: +1d6 em Influência e Poder; –1d6 em Lei e População.</p>",
+      "modifiers": {
+        "defense": 0,
+        "influence": 0,
+        "lands": 0,
+        "law": 0,
+        "population": 0,
+        "power": 0,
+        "wealth": 0
+      }
+    }
+  },
+  {
+    "name": "Glória (16)",
+    "type": "event",
+    "system": {
+      "description": "<p>Feito heroico de um ancestral. Tabela 6-4: +1d6 em Defesa, Influência, Lei e Poder.</p>",
+      "modifiers": {
+        "defense": 0,
+        "influence": 0,
+        "lands": 0,
+        "law": 0,
+        "population": 0,
+        "power": 0,
+        "wealth": 0
+      }
+    }
+  },
+  {
+    "name": "Conquista (17)",
+    "type": "event",
+    "system": {
+      "description": "<p>Anexação de terras inimigas. Tabela 6-4: –1d6 em Defesa e Lei; +1d6 em Influência, População, Riqueza e Terras.</p>",
+      "modifiers": {
+        "defense": 0,
+        "influence": 0,
+        "lands": 0,
+        "law": 0,
+        "population": 0,
+        "power": 0,
+        "wealth": 0
+      }
+    }
+  },
+  {
+    "name": "Bênção (18)",
+    "type": "event",
+    "system": {
+      "description": "<p>Dádiva extraordinária na história da casa. Tabela 6-4: +1d6 em Defesa, Lei, População e Terras; +2d6 em Influência, Poder e Riqueza.</p>",
+      "modifiers": {
+        "defense": 0,
+        "influence": 0,
+        "lands": 0,
+        "law": 0,
+        "population": 0,
+        "power": 0,
+        "wealth": 0
+      }
     }
   }
 ]

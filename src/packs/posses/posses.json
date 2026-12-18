@@ -1,26 +1,509 @@
 [
   {
-    "name": "Castelo",
+    "name": "Torre",
     "type": "holding",
     "system": {
+      "description": "<p>Estrutura isolada de pedra ou madeira. Unidades defensoras recebem +3 em Defesa.</p>",
       "resource": "defense",
-      "investment": 40,
-      "buildTime": "5+ anos",
+      "investment": 10,
+      "buildTime": "36 + 10d6 meses",
       "resourceBonus": 0,
-      "fortuneModifier": 0,
-      "description": "<p>Uma fortaleza imponente capaz de resistir a cercos prolongados.</p>"
+      "fortuneDice": "",
+      "fortuneModifier": 0
     }
   },
   {
-    "name": "Mercado Próspero",
+    "name": "Salão",
     "type": "holding",
     "system": {
-      "resource": "wealth",
+      "description": "<p>Prédio fortificado modesto. Unidades defensoras recebem +4 em Defesa.</p>",
+      "resource": "defense",
       "investment": 20,
-      "buildTime": "1 ano",
+      "buildTime": "60 + 10d6 meses",
       "resourceBonus": 0,
-      "fortuneModifier": 2,
-      "description": "<p>Aumenta o fluxo comercial das terras da Casa (+2 em Fortuna).</p>"
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Castelo Pequeno",
+    "type": "holding",
+    "system": {
+      "description": "<p>Forte central com muralhas e torres menores. Unidades defensoras recebem +6 em Defesa.</p>",
+      "resource": "defense",
+      "investment": 30,
+      "buildTime": "72 + 10d6 meses",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Castelo",
+    "type": "holding",
+    "system": {
+      "description": "<p>Fortaleza imponente com torres, muralhas e fosso. Unidades defensoras recebem +8 em Defesa.</p>",
+      "resource": "defense",
+      "investment": 40,
+      "buildTime": "96 + 10d6 meses",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Castelo Superior",
+    "type": "holding",
+    "system": {
+      "description": "<p>Grande fortaleza ancestral com múltiplas estruturas. Unidades defensoras recebem +12 em Defesa.</p>",
+      "resource": "defense",
+      "investment": 50,
+      "buildTime": "144 + 10d6 meses",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Herdeiro Primogênito (Status Máx. –1)",
+    "type": "holding",
+    "system": {
+      "description": "<p>Filho primogênito (ou filha mais velha em Dorne) com Status máximo da casa –1 (mín. 3).</p>",
+      "resource": "influence",
+      "investment": 20,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Segundo Filho / Filha Mais Velha (Status Máx. –2)",
+    "type": "holding",
+    "system": {
+      "description": "<p>Herdeiro secundário com Status máximo da casa –2 (mín. 3).</p>",
+      "resource": "influence",
+      "investment": 10,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Outro Herdeiro (Status Máx. –3)",
+    "type": "holding",
+    "system": {
+      "description": "<p>Outros filhos legítimos com Status máximo da casa –3 (mín. 3).</p>",
+      "resource": "influence",
+      "investment": 5,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Terreno: Terra Alagada",
+    "type": "holding",
+    "system": {
+      "description": "<p>Domínio (~1 légua) composto por pântanos, brejos ou áreas alagadas.</p>",
+      "resource": "lands",
+      "investment": 3,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Terreno: Planícies",
+    "type": "holding",
+    "system": {
+      "description": "<p>Domínio (~1 légua) de campos abertos e terras planas.</p>",
+      "resource": "lands",
+      "investment": 5,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Terreno: Colinas",
+    "type": "holding",
+    "system": {
+      "description": "<p>Domínio (~1 légua) de terreno acidentado com colinas.</p>",
+      "resource": "lands",
+      "investment": 7,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Terreno: Montanhas",
+    "type": "holding",
+    "system": {
+      "description": "<p>Domínio (~1 légua) em região montanhosa de difícil acesso.</p>",
+      "resource": "lands",
+      "investment": 9,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Característica: Córrego",
+    "type": "holding",
+    "system": {
+      "description": "<p>Curso d'água menor que atravessa o domínio.</p>",
+      "resource": "lands",
+      "investment": 1,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Característica: Rio",
+    "type": "holding",
+    "system": {
+      "description": "<p>Rio navegável ou barreira natural no domínio.</p>",
+      "resource": "lands",
+      "investment": 3,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Característica: Lago Pequeno",
+    "type": "holding",
+    "system": {
+      "description": "<p>Lago de pequeno porte dentro do domínio.</p>",
+      "resource": "lands",
+      "investment": 5,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Característica: Lago Grande",
+    "type": "holding",
+    "system": {
+      "description": "<p>Grande corpo d'água doce no domínio.</p>",
+      "resource": "lands",
+      "investment": 7,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Característica: Povoado",
+    "type": "holding",
+    "system": {
+      "description": "<p>Pequeno agrupamento rural de habitações.</p>",
+      "resource": "lands",
+      "investment": 10,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Característica: Vila Pequena",
+    "type": "holding",
+    "system": {
+      "description": "<p>Comunidade organizada apta a abrigar Mercado, Guildas ou Septo.</p>",
+      "resource": "lands",
+      "investment": 20,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Característica: Vila Grande",
+    "type": "holding",
+    "system": {
+      "description": "<p>Vila próspera com comércio e população significativa.</p>",
+      "resource": "lands",
+      "investment": 30,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Característica: Cidade Pequena",
+    "type": "holding",
+    "system": {
+      "description": "<p>Centro urbano murado de relevância regional.</p>",
+      "resource": "lands",
+      "investment": 40,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Característica: Cidade Grande",
+    "type": "holding",
+    "system": {
+      "description": "<p>Metrópole de grande porte nos Sete Reinos.</p>",
+      "resource": "lands",
+      "investment": 50,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Característica: Costa",
+    "type": "holding",
+    "system": {
+      "description": "<p>Litoral no domínio; pré-requisito para Porto e Navios de Guerra.</p>",
+      "resource": "lands",
+      "investment": 3,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Característica: Estrada",
+    "type": "holding",
+    "system": {
+      "description": "<p>Via mantida que facilita transporte, comércio e tropas.</p>",
+      "resource": "lands",
+      "investment": 5,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Característica: Floresta Esparsa",
+    "type": "holding",
+    "system": {
+      "description": "<p>Mata aberta fornecendo madeira e caça.</p>",
+      "resource": "lands",
+      "investment": 3,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Característica: Floresta Densa",
+    "type": "holding",
+    "system": {
+      "description": "<p>Mata fechada que dificulta invasões e oferece cobertura.</p>",
+      "resource": "lands",
+      "investment": 5,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Característica: Ilha",
+    "type": "holding",
+    "system": {
+      "description": "<p>Domínio insular naturalmente isolado por água.</p>",
+      "resource": "lands",
+      "investment": 10,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Característica: Pasto",
+    "type": "holding",
+    "system": {
+      "description": "<p>Terras férteis para criação de gado e cavalos.</p>",
+      "resource": "lands",
+      "investment": 1,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Característica: Ruína",
+    "type": "holding",
+    "system": {
+      "description": "<p>Restos antigos de fortaleza ou monumento de eras passadas.</p>",
+      "resource": "lands",
+      "investment": 3,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Brasão Vassalo (1ª Casa)",
+    "type": "holding",
+    "system": {
+      "description": "<p>Primeira casa menor jurada; concede +1D em Sorte da Casa e auxílio militar.</p>",
+      "resource": "power",
+      "investment": 20,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Brasão Vassalo (2ª Casa)",
+    "type": "holding",
+    "system": {
+      "description": "<p>Segunda casa menor jurada; concede +1D em Sorte da Casa e auxílio militar.</p>",
+      "resource": "power",
+      "investment": 10,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Brasão Vassalo (Casa Adicional)",
+    "type": "holding",
+    "system": {
+      "description": "<p>Casa menor adicional jurada; concede +1D em Sorte da Casa.</p>",
+      "resource": "power",
+      "investment": 5,
+      "buildTime": "",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Artesão",
+    "type": "holding",
+    "system": {
+      "description": "<p>Exige Salão+. Concede armas forjadas em castelo, +1 Defesa em fortificações ou +1 em Sorte da Casa.</p>",
+      "resource": "wealth",
+      "investment": 10,
+      "buildTime": "2d6 meses",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 1
+    }
+  },
+  {
+    "name": "Bosque Divino",
+    "type": "holding",
+    "system": {
+      "description": "<p>Exige Reino (O Norte). Local sagrado dos Velhos Deuses; adiciona 2d6 – 6 à Sorte da Casa.</p>",
+      "resource": "wealth",
+      "investment": 5,
+      "buildTime": "24 + 2d6 meses",
+      "resourceBonus": 0,
+      "fortuneDice": "2d6 - 6",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Guildas",
+    "type": "holding",
+    "system": {
+      "description": "<p>Exige Vila Pequena+. Membros da casa ganham 10% de desconto em compras nas próprias terras.</p>",
+      "resource": "wealth",
+      "investment": 15,
+      "buildTime": "2d6 meses",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Meistre",
+    "type": "holding",
+    "system": {
+      "description": "<p>Exige Influência 20+. Concede +3 em Sorte da Casa e os serviços de um meistre.</p>",
+      "resource": "wealth",
+      "investment": 10,
+      "buildTime": "1d6 meses",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 3
+    }
+  },
+  {
+    "name": "Mercado",
+    "type": "holding",
+    "system": {
+      "description": "<p>Exige Vila Pequena+. Aumenta em +1 adicional qualquer ganho de Riqueza por Sorte da Casa.</p>",
+      "resource": "wealth",
+      "investment": 10,
+      "buildTime": "1d6 meses",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 0
+    }
+  },
+  {
+    "name": "Mina",
+    "type": "holding",
+    "system": {
+      "description": "<p>Exige Montanhas ou Colinas. Extração mineral que concede +5 em Sorte da Casa.</p>",
+      "resource": "wealth",
+      "investment": 10,
+      "buildTime": "24 + 2d6 meses",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 5
+    }
+  },
+  {
+    "name": "Porto",
+    "type": "holding",
+    "system": {
+      "description": "<p>Exige Costa. Concede +5 em Sorte da Casa; combinado a Mercado, eleva ganhos de Riqueza para +1d6.</p>",
+      "resource": "wealth",
+      "investment": 10,
+      "buildTime": "3d6 meses",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 5
+    }
+  },
+  {
+    "name": "Septo",
+    "type": "holding",
+    "system": {
+      "description": "<p>Exige Salão+ ou Vila Pequena+. Concede +3 em Sorte da Casa e os serviços de um septon/septa.</p>",
+      "resource": "wealth",
+      "investment": 15,
+      "buildTime": "12 + 2d6 meses",
+      "resourceBonus": 0,
+      "fortuneDice": "",
+      "fortuneModifier": 3
     }
   }
 ]

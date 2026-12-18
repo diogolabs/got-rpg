@@ -1,21 +1,352 @@
 [
   {
-    "name": "Dívida de Honra",
-    "type": "drawback",
-    "system": {
-      "requirements": "",
-      "isFlaw": false,
-      "description": "<p>Você deve um favor ou juramento solene a um suserano ou aliado.</p>"
-    }
-  },
-  {
     "name": "Aleijado",
     "type": "drawback",
     "system": {
-      "requirements": "",
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Perda de um membro, limitando ações físicas.</p>"
+    }
+  },
+  {
+    "name": "Amaldiçoado",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Risco de um Ponto de Destino gasto não surtir efeito.</p>"
+    }
+  },
+  {
+    "name": "Ameaçador",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Sua presença deixa outras pessoas desconfortáveis ou tensas.</p>"
+    }
+  },
+  {
+    "name": "Anão",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>–1 metro de Movimento e –1D em Persuasão para Charme ou Seduzir.</p>"
+    }
+  },
+  {
+    "name": "Arrogância Suprema",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Excesso de orgulho pela posição social gera vulnerabilidade em intrigas.</p>"
+    }
+  },
+  {
+    "name": "Assombrado",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Atormentado por memórias traumáticas do passado.</p>"
+    }
+  },
+  {
+    "name": "Bastardo",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Sem sobrenome nobre; –1D em Persuasão contra alvos de Status maior.</p>"
+    }
+  },
+  {
+    "name": "Colérico",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Primeiro teste de Persuasão em intriga deve ser Intimidar; –2D em Seduzir.</p>"
+    }
+  },
+  {
+    "name": "Covarde",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>–1D em todos os testes durante combates e intrigas.</p>"
+    }
+  },
+  {
+    "name": "Defeito",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
       "isFlaw": true,
-      "flawAbilityKey": "agility",
-      "description": "<p>Uma lesão permanente reduz sua mobilidade.</p>"
+      "flawAbilityKey": "",
+      "description": "<p>Sofre –1D permanente em todos os testes de uma habilidade específica.</p>"
+    }
+  },
+  {
+    "name": "Desastrado",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Rerrola resultados 6 em testes de Agilidade.</p>"
+    }
+  },
+  {
+    "name": "Distraído",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Rerrola resultados 6 em testes de Astúcia.</p>"
+    }
+  },
+  {
+    "name": "Dívida",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Paga o dobro por qualquer item ou serviço adquirido.</p>"
+    }
+  },
+  {
+    "name": "Doença na Infância",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Reduz a Saúde máxima em –2 pontos.</p>"
+    }
+  },
+  {
+    "name": "Doente",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>–2D em testes de Vigor para resistir a perigos e enfermidades.</p>"
+    }
+  },
+  {
+    "name": "Empolado",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Rigor excessivo com protocolo prejudica empatia e trato social.</p>"
+    }
+  },
+  {
+    "name": "Eunuco",
+    "type": "drawback",
+    "system": {
+      "requirements": "Homem",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Sofreu castração; afeta linhagem e percepção social.</p>"
+    }
+  },
+  {
+    "name": "Frágil",
+    "type": "drawback",
+    "system": {
+      "requirements": "Idade Velho ou maior",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Idade avançada reduz resistência física.</p>"
+    }
+  },
+  {
+    "name": "Hábito Perturbador",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Compulsão ou mania excêntrica que incomoda os demais.</p>"
+    }
+  },
+  {
+    "name": "Honrado",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Compromisso rígido com a verdade dificulta mentiras e tramas.</p>"
+    }
+  },
+  {
+    "name": "Ignóbil",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>–1D em testes de Persuasão e Status.</p>"
+    }
+  },
+  {
+    "name": "Ingênuo",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Facilmente enganado por manipulações e blefes.</p>"
+    }
+  },
+  {
+    "name": "Inimigo",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Possui um adversário recorrente que busca prejudicá-lo.</p>"
+    }
+  },
+  {
+    "name": "Insanidade Cruel",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Incapaz de medir consequências morais ou práticas de seus atos.</p>"
+    }
+  },
+  {
+    "name": "Lascivo",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Primeiro teste de Persuasão em intriga deve ser Seduzir; –1D em Charme.</p>"
+    }
+  },
+  {
+    "name": "Manco",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Reduz o Movimento em –2 metros.</p>"
+    }
+  },
+  {
+    "name": "Marcado",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Cicatriz ou marca notável; rerrola resultados 6 em Persuasão.</p>"
+    }
+  },
+  {
+    "name": "Medo",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Temor intenso por algo específico que impõe penalidades quando confrontado.</p>"
+    }
+  },
+  {
+    "name": "Mudo",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Incapaz de falar, restringindo comunicação verbal e intrigas.</p>"
+    }
+  },
+  {
+    "name": "Odiado",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Desprezado por um grupo ou facção relevante.</p>"
+    }
+  },
+  {
+    "name": "Preso à Garrafa",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Dependência severa de álcool.</p>"
+    }
+  },
+  {
+    "name": "Proscrito",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Reduz a graduação efetiva de Status em –2.</p>"
+    }
+  },
+  {
+    "name": "Protegido",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>–1D em Persuasão contra membros da casa de origem e da casa tutora.</p>"
+    }
+  },
+  {
+    "name": "Saúde Frágil",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Reduz em –3 os resultados de testes de Vigor.</p>"
+    }
+  },
+  {
+    "name": "Sentido Deficiente",
+    "type": "drawback",
+    "system": {
+      "requirements": "—",
+      "isFlaw": false,
+      "flawAbilityKey": "",
+      "description": "<p>Falha em testes de Percepção ligados ao sentido ausente e –1 metro de Movimento.</p>"
     }
   }
 ]

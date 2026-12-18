@@ -1,20 +1,1064 @@
 [
   {
-    "name": "Nobreza de Sangue",
+    "name": "Abastado",
     "type": "benefit",
     "system": {
-      "category": "Herança",
-      "requirements": "Status 3+",
-      "description": "<p>Você pertence a uma família nobre reconhecida nos Sete Reinos.</p>"
+      "category": "Fortuna",
+      "requirements": "—",
+      "description": "<p>Permite teste mensal de Astúcia ou Status para reabastecer cofres pessoais.</p>"
     }
   },
   {
-    "name": "Mestre em Armas",
+    "name": "Companheiro",
+    "type": "benefit",
+    "system": {
+      "category": "Fortuna",
+      "requirements": "Status 3",
+      "description": "<p>Concede os serviços de um aliado devotado.</p>"
+    }
+  },
+  {
+    "name": "Companheiro Animal",
+    "type": "benefit",
+    "system": {
+      "category": "Fortuna",
+      "requirements": "Lidar com Animais 3 (Treinar 1B)",
+      "description": "<p>Concede um animal fiel vinculado ao personagem.</p>"
+    }
+  },
+  {
+    "name": "Esquadrão de Elite",
+    "type": "benefit",
+    "system": {
+      "category": "Fortuna",
+      "requirements": "Persuasão 5",
+      "description": "<p>Concede o comando de um esquadrão veterano leal.</p>"
+    }
+  },
+  {
+    "name": "Famoso",
+    "type": "benefit",
+    "system": {
+      "category": "Fortuna",
+      "requirements": "—",
+      "description": "<p>Renome pessoal que concede vantagens em intrigas.</p>"
+    }
+  },
+  {
+    "name": "Herança",
+    "type": "benefit",
+    "system": {
+      "category": "Fortuna",
+      "requirements": "Líder de Casa ou Herdeiro",
+      "description": "<p>Concede uma arma ancestral de aço valyriano.</p>"
+    }
+  },
+  {
+    "name": "Herdeiro",
+    "type": "benefit",
+    "system": {
+      "category": "Fortuna",
+      "requirements": "—",
+      "description": "<p>Designa o personagem como sucessor das terras e títulos da família.</p>"
+    }
+  },
+  {
+    "name": "Irmão da Patrulha da Noite",
+    "type": "benefit",
+    "system": {
+      "category": "Fortuna",
+      "requirements": "—",
+      "description": "<p>Membro juramentado da Patrulha da Noite na Muralha.</p>"
+    }
+  },
+  {
+    "name": "Líder de Casa",
+    "type": "benefit",
+    "system": {
+      "category": "Fortuna",
+      "requirements": "—",
+      "description": "<p>Chefe de mais alto escalão da casa nobre.</p>"
+    }
+  },
+  {
+    "name": "Meistre",
+    "type": "benefit",
+    "system": {
+      "category": "Fortuna",
+      "requirements": "Astúcia 3, Foco em Conhecimento (x2)",
+      "description": "<p>Erudito forjado na Cidadela com corrente e privilégios da ordem.</p>"
+    }
+  },
+  {
+    "name": "Membro da Guarda Real",
+    "type": "benefit",
+    "system": {
+      "category": "Fortuna",
+      "requirements": "Patrono",
+      "description": "<p>Cavaleiro de manto branco encarregado de proteger a família real.</p>"
+    }
+  },
+  {
+    "name": "Mestre dos Corvos",
+    "type": "benefit",
+    "system": {
+      "category": "Fortuna",
+      "requirements": "Lidar com Animais 3",
+      "description": "<p>Habilidade e acesso para enviar mensagens por corvos.</p>"
+    }
+  },
+  {
+    "name": "Olhos Noturnos",
+    "type": "benefit",
+    "system": {
+      "category": "Fortuna",
+      "requirements": "—",
+      "description": "<p>Permite enxergar com clareza na escuridão.</p>"
+    }
+  },
+  {
+    "name": "Patrono",
+    "type": "benefit",
+    "system": {
+      "category": "Fortuna",
+      "requirements": "—",
+      "description": "<p>Concede apoio e proteção de um aliado poderoso.</p>"
+    }
+  },
+  {
+    "name": "Pio",
+    "type": "benefit",
+    "system": {
+      "category": "Fortuna",
+      "requirements": "Vontade 3 (Dedicação 1B)",
+      "description": "<p>Concede +1D em um teste uma vez por dia pela força da fé.</p>"
+    }
+  },
+  {
+    "name": "Sonhos de Warg",
+    "type": "benefit",
+    "system": {
+      "category": "Fortuna",
+      "requirements": "Vontade 4 (Dedicação 1B), Companheiro Animal",
+      "description": "<p>Permite sonhar ocasionalmente através dos olhos do companheiro animal.</p>"
+    }
+  },
+  {
+    "name": "Sortudo",
+    "type": "benefit",
+    "system": {
+      "category": "Fortuna",
+      "requirements": "—",
+      "description": "<p>Permite rerrolar um teste por dia e ficar com o melhor resultado.</p>"
+    }
+  },
+  {
+    "name": "Terras",
+    "type": "benefit",
+    "system": {
+      "category": "Fortuna",
+      "requirements": "Patrono",
+      "description": "<p>Concede domínio e propriedades próprias.</p>"
+    }
+  },
+  {
+    "name": "Trocador de Peles",
+    "type": "benefit",
+    "system": {
+      "category": "Fortuna",
+      "requirements": "Dedicação 3B, Warg",
+      "description": "<p>Permite entrar na mente de outros animais além do companheiro animal.</p>"
+    }
+  },
+  {
+    "name": "Visão Verde",
+    "type": "benefit",
+    "system": {
+      "category": "Fortuna",
+      "requirements": "Vontade 5",
+      "description": "<p>Concede sonhos proféticos verdadeiros.</p>"
+    }
+  },
+  {
+    "name": "Warg",
+    "type": "benefit",
+    "system": {
+      "category": "Fortuna",
+      "requirements": "Vontade 5 (Dedicação 2B), Sonhos de Warg",
+      "description": "<p>Permite assumir conscientemente o corpo do companheiro animal.</p>"
+    }
+  },
+  {
+    "name": "Enorme",
+    "type": "benefit",
+    "system": {
+      "category": "Herança",
+      "requirements": "Vigor 5",
+      "description": "<p>Estatura descomunal que aumenta força física e presença.</p>"
+    }
+  },
+  {
+    "name": "Sangue dos Andals",
+    "type": "benefit",
+    "system": {
+      "category": "Herança",
+      "requirements": "—",
+      "description": "<p>Herança andal que confere sorte incomum.</p>"
+    }
+  },
+  {
+    "name": "Sangue de Heróis",
+    "type": "benefit",
+    "system": {
+      "category": "Herança",
+      "requirements": "—",
+      "description": "<p>Permite exceder o limite de graduação 7 em uma habilidade específica.</p>"
+    }
+  },
+  {
+    "name": "Sangue dos Homens de Ferro",
+    "type": "benefit",
+    "system": {
+      "category": "Herança",
+      "requirements": "—",
+      "description": "<p>Afinidade marítima e resistência dos nascidos no ferro.</p>"
+    }
+  },
+  {
+    "name": "Sangue dos Primeiros Homens",
+    "type": "benefit",
+    "system": {
+      "category": "Herança",
+      "requirements": "—",
+      "description": "<p>Constituição resistente herdada dos Primeiros Homens.</p>"
+    }
+  },
+  {
+    "name": "Sangue dos Roinar",
+    "type": "benefit",
+    "system": {
+      "category": "Herança",
+      "requirements": "—",
+      "description": "<p>Agilidade e desenvoltura herdadas do povo roinar.</p>"
+    }
+  },
+  {
+    "name": "Sangue dos Selvagens",
+    "type": "benefit",
+    "system": {
+      "category": "Herança",
+      "requirements": "—",
+      "description": "<p>Vigor e independência do povo livre além da Muralha.</p>"
+    }
+  },
+  {
+    "name": "Sangue de Valyria",
+    "type": "benefit",
+    "system": {
+      "category": "Herança",
+      "requirements": "—",
+      "description": "<p>Traços valirianos marcantes que ampliam o carisma pessoal.</p>"
+    }
+  },
+  {
+    "name": "Ágil",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "—",
+      "description": "<p>Rerrola resultados 1 em testes de Agilidade.</p>"
+    }
+  },
+  {
+    "name": "Amigo das Feras",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "—",
+      "description": "<p>+1D em Lidar com Animais para Encantar ou Treinar.</p>"
+    }
+  },
+  {
+    "name": "Artista",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "—",
+      "description": "<p>Permite criar obras de arte valorizadas e gerar renda.</p>"
+    }
+  },
+  {
+    "name": "Atleta Nato",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "Atletismo 4",
+      "description": "<p>Converte metade dos dados de bônus de uma especialidade de Atletismo em dados de teste.</p>"
+    }
+  },
+  {
+    "name": "Avaliação",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "Conhecimento 3",
+      "description": "<p>Teste de Astúcia para avaliar preço e origem de objetos.</p>"
+    }
+  },
+  {
+    "name": "Contatos",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "Manha 1B",
+      "description": "<p>+1D em testes de Conhecimento em uma localidade escolhida.</p>"
+    }
+  },
+  {
+    "name": "Especialista",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "—",
+      "description": "<p>Concede +1D em uma especialidade escolhida.</p>"
+    }
+  },
+  {
+    "name": "Especialista em Terreno",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "Sobrevivência 4",
+      "description": "<p>Adiciona Educação aos testes de Sobrevivência em um terreno escolhido.</p>"
+    }
+  },
+  {
+    "name": "Foco em Conhecimento",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "Conhecimento 4",
+      "description": "<p>Concede maestria em um campo específico de conhecimento.</p>"
+    }
+  },
+  {
+    "name": "Furtivo",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "Furtividade 4 (Esgueirar-se 1B)",
+      "description": "<p>Rerrola 1s e soma Agilidade aos testes de Esgueirar-se.</p>"
+    }
+  },
+  {
+    "name": "Grande Caçador",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "Sobrevivência 4",
+      "description": "<p>Bônus ao enfrentar, caçar e rastrear animais.</p>"
+    }
+  },
+  {
+    "name": "Memória Eidética",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "Astúcia 2 (Memória 1B)",
+      "description": "<p>Dados de bônus de Memória contam como dados de teste.</p>"
+    }
+  },
+  {
+    "name": "Mente Matemática",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "Status 3 (Administração 1B)",
+      "description": "<p>Soma Astúcia a testes de Status para administração e rerrola 1s ao gerar moedas.</p>"
+    }
+  },
+  {
+    "name": "Milagreiro",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "Cura 4",
+      "description": "<p>Diagnosticar pacientes concede bônus significativos no tratamento.</p>"
+    }
+  },
+  {
+    "name": "Ofício",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "—",
+      "description": "<p>Domínio prático de um ofício artesanal específico.</p>"
+    }
+  },
+  {
+    "name": "Pantomima",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "Persuasão 3",
+      "description": "<p>Permite entreter audiências com música, teatro ou acrobacia.</p>"
+    }
+  },
+  {
+    "name": "Poliglota",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "Astúcia 4 (Decifrar 1B)",
+      "description": "<p>Facilidade excepcional para aprender novos idiomas.</p>"
+    }
+  },
+  {
+    "name": "Professor Nato",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "Conhecimento 4, Persuasão 3",
+      "description": "<p>Permite conceder dados de bônus ao instruir alunos.</p>"
+    }
+  },
+  {
+    "name": "Rato das Ruas",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "—",
+      "description": "<p>Rerrola resultados 1 em testes de Ladinagem.</p>"
+    }
+  },
+  {
+    "name": "Resistente",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "Vigor 3 (Vitalidade 1B)",
+      "description": "<p>Ignora penalidade de –1 ou –1D em testes de Vigor para recuperar ferimentos.</p>"
+    }
+  },
+  {
+    "name": "Rosto na Multidão",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "Furtividade 3 (Mesclar-se 1B)",
+      "description": "<p>Usa Mesclar-se como ação livre e soma Astúcia ao resultado.</p>"
+    }
+  },
+  {
+    "name": "Sentidos Aguçados",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "Percepção 4",
+      "description": "<p>Rerrola 1s em Percepção e soma Astúcia à Percepção passiva.</p>"
+    }
+  },
+  {
+    "name": "Sinistro",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "—",
+      "description": "<p>Presença intimidadora que facilita amedrontar oponentes.</p>"
+    }
+  },
+  {
+    "name": "Talentoso",
+    "type": "benefit",
+    "system": {
+      "category": "Habilidade",
+      "requirements": "—",
+      "description": "<p>Adiciona +1 fixo ao resultado de um tipo de teste escolhido.</p>"
+    }
+  },
+  {
+    "name": "Cavaleiro de Torneio",
     "type": "benefit",
     "system": {
       "category": "Marcial",
-      "requirements": "Luta 4+",
-      "description": "<p>Você domina o uso de armas com precisão letal em combate.</p>"
+      "requirements": "Luta 3 (Lanças 1B), Status 3 (Torneios 1B)",
+      "description": "<p>Soma dados de bônus de Torneios em testes de Luta e Lidar com Animais na justa.</p>"
+    }
+  },
+  {
+    "name": "Chuva de Aço",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Pontaria 4 (Armas Arremessadas 2B)",
+      "description": "<p>Armas arremessadas ganham a qualidade Rápida.</p>"
+    }
+  },
+  {
+    "name": "Dançarino da Água I",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 3 (Esgrima 1B)",
+      "description": "<p>Soma graduações de Luta aos resultados de Percepção.</p>"
+    }
+  },
+  {
+    "name": "Dançarino da Água II",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Dançarino da Água I",
+      "description": "<p>Soma graduações de Luta aos resultados de Agilidade.</p>"
+    }
+  },
+  {
+    "name": "Dançarino da Água III",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Dançarino da Água II",
+      "description": "<p>Soma dados de bônus de Esgrima à Defesa em Combate.</p>"
+    }
+  },
+  {
+    "name": "Defesa Acrobática",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Agilidade 4 (Acrobacia 1B)",
+      "description": "<p>Ação menor para adicionar 2× Acrobacia à Defesa em Combate.</p>"
+    }
+  },
+  {
+    "name": "Durão",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Resistência 1B",
+      "description": "<p>Adiciona dados de bônus de Resistência à Saúde máxima.</p>"
+    }
+  },
+  {
+    "name": "Fúria",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Atletismo 4 (Força 2B)",
+      "description": "<p>Troca –2D no ataque por +4 de dano.</p>"
+    }
+  },
+  {
+    "name": "Furioso",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "—",
+      "description": "<p>Ganha ataque extra ao sofrer ferimento/lesão e continua lutando sob dano extremo.</p>"
+    }
+  },
+  {
+    "name": "Inspirador",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Guerra 4",
+      "description": "<p>Concede ordem extra em batalha e permite sacrificar ordens para repetir testes.</p>"
+    }
+  },
+  {
+    "name": "Líder de Homens",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Guerra 4 (Comandar 1B)",
+      "description": "<p>Reorganiza ou reanima uma unidade militar automaticamente.</p>"
+    }
+  },
+  {
+    "name": "Lutador Braavosi I",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 4 (Esgrima 1B)",
+      "description": "<p>Aumenta o Bônus Defensivo com armas de esgrima em +1.</p>"
+    }
+  },
+  {
+    "name": "Lutador Braavosi II",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 5 (Esgrima 2B)",
+      "description": "<p>Aumenta a Defesa em Combate usando armas de esgrima.</p>"
+    }
+  },
+  {
+    "name": "Lutador Braavosi III",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 6 (Esgrima 3B)",
+      "description": "<p>Concede contra-ataque gratuito quando um oponente erra.</p>"
+    }
+  },
+  {
+    "name": "Lutador com Armas de Contusão I",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 4 (Armas de Contusão 2B)",
+      "description": "<p>Arma de contusão ganha ou aumenta Estilhaçadora em +1.</p>"
+    }
+  },
+  {
+    "name": "Lutador com Armas de Contusão II",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 5 (Armas de Contusão 3B)",
+      "description": "<p>Acerto faz o alvo perder uma ação menor e sofrer –1 em testes.</p>"
+    }
+  },
+  {
+    "name": "Lutador com Armas de Contusão III",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 6 (Armas de Contusão 4B)",
+      "description": "<p>Acerto impõe ferimento, derruba o alvo e retira sua ação.</p>"
+    }
+  },
+  {
+    "name": "Lutador com Armas de Haste I",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 4 (Armas de Haste 2B)",
+      "description": "<p>Permite derrubar inimigos com armas de haste.</p>"
+    }
+  },
+  {
+    "name": "Lutador com Armas de Haste II",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Atletismo 4",
+      "description": "<p>Dados de bônus viram dados de teste para desmontar cavaleiros.</p>"
+    }
+  },
+  {
+    "name": "Lutador com Armas de Haste III",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 5",
+      "description": "<p>Permite imobilizar/prender um oponente com a arma de haste.</p>"
+    }
+  },
+  {
+    "name": "Lutador com Lâminas Curtas I",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 4 (Lâminas Curtas 1B)",
+      "description": "<p>Lâminas curtas ganham Perfurante 1.</p>"
+    }
+  },
+  {
+    "name": "Lutador com Lâminas Curtas II",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 5",
+      "description": "<p>Saque como ação livre e bônus nos testes de ataque.</p>"
+    }
+  },
+  {
+    "name": "Lutador com Lâminas Curtas III",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 6",
+      "description": "<p>Adiciona dados de bônus como dano extra com lâminas curtas.</p>"
+    }
+  },
+  {
+    "name": "Lutador com Lâminas Longas I",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 4 (Lâminas Longas 2B)",
+      "description": "<p>Sacrifica dados de bônus para obter grau de sucesso adicional.</p>"
+    }
+  },
+  {
+    "name": "Lutador com Lâminas Longas II",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 5",
+      "description": "<p>Sacrifica dados de bônus para deslocar o alvo ao acertar.</p>"
+    }
+  },
+  {
+    "name": "Lutador com Lâminas Longas III",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 6",
+      "description": "<p>Sacrifica dados de bônus para aleijar o adversário.</p>"
+    }
+  },
+  {
+    "name": "Lutador com Lanças I",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 3 (Lanças 1B)",
+      "description": "<p>Permite novo ataque com lança em caso de erro.</p>"
+    }
+  },
+  {
+    "name": "Lutador com Lanças II",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Lutador com Lanças I",
+      "description": "<p>+1D para Derrubar e +1 metro de alcance com lanças.</p>"
+    }
+  },
+  {
+    "name": "Lutador com Lanças III",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Atletismo 5",
+      "description": "<p>Lanças ganham Perfurante 2.</p>"
+    }
+  },
+  {
+    "name": "Lutador com Machados I",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 4 (Machados 2B)",
+      "description": "<p>Sacrifica dados de bônus para causar dano extra.</p>"
+    }
+  },
+  {
+    "name": "Lutador com Machados II",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 5 (Machados 3B)",
+      "description": "<p>Sacrifica dados de bônus para infligir lesão.</p>"
+    }
+  },
+  {
+    "name": "Lutador com Machados III",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 6 (Machados 4B)",
+      "description": "<p>Sacrifica dados de bônus para infligir lesão e desvantagem Aleijado.</p>"
+    }
+  },
+  {
+    "name": "Maestria em Arma",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "—",
+      "description": "<p>Aumenta o dano de um tipo de arma escolhido em +1.</p>"
+    }
+  },
+  {
+    "name": "Maestria em Arma Aprimorada",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Maestria em Arma",
+      "description": "<p>Aumenta o dano da arma escolhida em +1 adicional (total +2).</p>"
+    }
+  },
+  {
+    "name": "Maestria em Armadura",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "—",
+      "description": "<p>+1 no Valor de Armadura e –1 no Volume da armadura vestida.</p>"
+    }
+  },
+  {
+    "name": "Maestria em Armadura Aprimorada",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Maestria em Armadura",
+      "description": "<p>+1 adicional no Valor de Armadura (total +2).</p>"
+    }
+  },
+  {
+    "name": "Maestria em Escudo",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 3 (Escudos 1B)",
+      "description": "<p>Aumenta o Bônus Defensivo de escudos em +1.</p>"
+    }
+  },
+  {
+    "name": "Mãos Ágeis",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Agilidade 4",
+      "description": "<p>Reduz o tempo de recarga de armas de disparo.</p>"
+    }
+  },
+  {
+    "name": "Preciso",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Pontaria 4",
+      "description": "<p>+1D em ataques à distância contra alvos em cobertura.</p>"
+    }
+  },
+  {
+    "name": "Pugilista I",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 4 (Briga 1B)",
+      "description": "<p>Punhos ganham qualidade Rápida e dano adicional.</p>"
+    }
+  },
+  {
+    "name": "Pugilista II",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 5 (Briga 3B)",
+      "description": "<p>Punhos ganham Poderosa e somam Atletismo ao teste de Luta.</p>"
+    }
+  },
+  {
+    "name": "Pugilista III",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Luta 6 (Briga 4B)",
+      "description": "<p>Permite atordoar oponentes com golpes desarmados.</p>"
+    }
+  },
+  {
+    "name": "Rápido",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "—",
+      "description": "<p>+1 metro de Movimento; Corrida passa a 5× Movimento.</p>"
+    }
+  },
+  {
+    "name": "Sábio das Armas",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Agilidade 4, Astúcia 4, Luta 5",
+      "description": "<p>Ignora exigências de treinamento e penalidades de armas.</p>"
+    }
+  },
+  {
+    "name": "Sagrado",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Patrono",
+      "description": "<p>+2 em testes de Status e +5 em Defesas uma vez por dia.</p>"
+    }
+  },
+  {
+    "name": "Sentido de Perigo",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Percepção 4",
+      "description": "<p>Rerrola 1s em iniciativa e reduz vantagem de emboscadas.</p>"
+    }
+  },
+  {
+    "name": "Tiro Duplo",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Pontaria 5 (Arcos 3B)",
+      "description": "<p>Permite disparar duas flechas simultaneamente.</p>"
+    }
+  },
+  {
+    "name": "Tiro Mortal",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Pontaria 5",
+      "description": "<p>Arcos e bestas ganham Perfurante 1 e Cruel.</p>"
+    }
+  },
+  {
+    "name": "Tiro Triplo",
+    "type": "benefit",
+    "system": {
+      "category": "Marcial",
+      "requirements": "Pontaria 7 (Arcos 5B), Tiro Duplo",
+      "description": "<p>Permite disparar três flechas simultaneamente.</p>"
+    }
+  },
+  {
+    "name": "Atraente",
+    "type": "benefit",
+    "system": {
+      "category": "Social",
+      "requirements": "—",
+      "description": "<p>Rerrola resultados 1 em testes de Persuasão.</p>"
+    }
+  },
+  {
+    "name": "Autoridade",
+    "type": "benefit",
+    "system": {
+      "category": "Social",
+      "requirements": "—",
+      "description": "<p>Reduz em 2 pontos penalidades de postura em Persuasão.</p>"
+    }
+  },
+  {
+    "name": "Carismático",
+    "type": "benefit",
+    "system": {
+      "category": "Social",
+      "requirements": "Persuasão 3",
+      "description": "<p>Adiciona +2 ao resultado de testes em uma especialidade de Persuasão.</p>"
+    }
+  },
+  {
+    "name": "Cortês",
+    "type": "benefit",
+    "system": {
+      "category": "Social",
+      "requirements": "Persuasão 3",
+      "description": "<p>Etiqueta impecável que favorece interações nobres e intrigas.</p>"
+    }
+  },
+  {
+    "name": "Cosmopolita",
+    "type": "benefit",
+    "system": {
+      "category": "Social",
+      "requirements": "—",
+      "description": "<p>+2B em Persuasão contra estrangeiros de fora de Westeros.</p>"
+    }
+  },
+  {
+    "name": "Diplomata Cauteloso",
+    "type": "benefit",
+    "system": {
+      "category": "Social",
+      "requirements": "Percepção 4 (Empatia 2B)",
+      "description": "<p>Mantém dados de bônus ao reconsiderar ações durante intrigas.</p>"
+    }
+  },
+  {
+    "name": "Eloquente",
+    "type": "benefit",
+    "system": {
+      "category": "Social",
+      "requirements": "Idioma 4, Persuasão 4",
+      "description": "<p>Age automaticamente primeiro em cenas de intriga.</p>"
+    }
+  },
+  {
+    "name": "Fascinante",
+    "type": "benefit",
+    "system": {
+      "category": "Social",
+      "requirements": "Carismático",
+      "description": "<p>Aumenta em +1 a influência causada com uma especialidade social.</p>"
+    }
+  },
+  {
+    "name": "Favorito da Nobreza",
+    "type": "benefit",
+    "system": {
+      "category": "Social",
+      "requirements": "—",
+      "description": "<p>+1B em Persuasão contra alvos com Status 4 ou maior.</p>"
+    }
+  },
+  {
+    "name": "Favorito da Plebe",
+    "type": "benefit",
+    "system": {
+      "category": "Social",
+      "requirements": "—",
+      "description": "<p>+1B em Persuasão contra alvos com Status 3 ou menor.</p>"
+    }
+  },
+  {
+    "name": "Fiel",
+    "type": "benefit",
+    "system": {
+      "category": "Social",
+      "requirements": "Vontade 4",
+      "description": "<p>Lealdade inabalável que reforça resistência em intrigas.</p>"
+    }
+  },
+  {
+    "name": "Magnético",
+    "type": "benefit",
+    "system": {
+      "category": "Social",
+      "requirements": "Carismático",
+      "description": "<p>Melhora resultados obtidos usando a técnica Charme.</p>"
+    }
+  },
+  {
+    "name": "Negociante Nato",
+    "type": "benefit",
+    "system": {
+      "category": "Social",
+      "requirements": "Enganação 3",
+      "description": "<p>Ignora penalidades da própria postura em negociações.</p>"
+    }
+  },
+  {
+    "name": "Respeitado",
+    "type": "benefit",
+    "system": {
+      "category": "Social",
+      "requirements": "Reputação 2B",
+      "description": "<p>Reputação pessoal inspira respeito e favorece postura inicial.</p>"
+    }
+  },
+  {
+    "name": "Teimoso",
+    "type": "benefit",
+    "system": {
+      "category": "Social",
+      "requirements": "Vontade 3 (Dedicação 1B)",
+      "description": "<p>Soma dados de bônus de Dedicação à Compostura máxima.</p>"
+    }
+  },
+  {
+    "name": "Traiçoeiro",
+    "type": "benefit",
+    "system": {
+      "category": "Social",
+      "requirements": "—",
+      "description": "<p>Soma graduações de Astúcia ao resultado de testes de Enganação.</p>"
     }
   }
 ]

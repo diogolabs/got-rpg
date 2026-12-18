@@ -1,32 +1,258 @@
 [
   {
-    "name": "Lágrimas de Lys",
+    "name": "Álcool",
     "type": "poison",
     "system": {
-      "delivery": "Ingestão",
-      "virulence": 4,
-      "toxicity": 4,
-      "diagnosis": 15,
-      "frequency": "1/dia",
-      "effects": "Causa dano contínuo ao Vigor até a morte, simulando doença estomacal.",
-      "recovery": "2 sucessos em Vigor",
+      "description": "<p>Bebida fermentada ou destilada; toxicidade varia de 1 (cerveja) a 4 (destilados).</p>",
+      "delivery": "Ingerido",
+      "virulence": 1,
+      "frequency": "1/hora",
+      "toxicity": 3,
+      "diagnosis": 3,
+      "effects": "Penalidades progressivas em Agilidade e Astúcia em excesso.",
+      "recovery": "Dissipa após cessar o consumo.",
       "doses": 1,
-      "cost": "500 do"
+      "cost": "Variável"
     }
   },
   {
-    "name": "O Estrangulador",
+    "name": "Acônito",
     "type": "poison",
     "system": {
-      "delivery": "Ingestão",
+      "description": "<p>Toxina potente extraída de planta venenosa, eficaz por contato ou ingestão.</p>",
+      "delivery": "Contato ou Ingerido",
+      "virulence": 5,
+      "frequency": "1/rodada ou 1/hora",
+      "toxicity": 4,
+      "diagnosis": 12,
+      "effects": "Impõe –2D em Vigor por ataque (+1D por grau); letal se igualar Vigor.",
+      "recovery": "–1D por dia (contato) ou por semana (ingerido).",
+      "doses": 1,
+      "cost": "100 gp"
+    }
+  },
+  {
+    "name": "Chapéu Cinzento",
+    "type": "poison",
+    "system": {
+      "description": "<p>Pó de cogumelo tóxico de ação lenta e falência orgânica.</p>",
+      "delivery": "Ingerido ou Inalado",
+      "virulence": 5,
+      "frequency": "1/6h e 1/dia",
+      "toxicity": 2,
+      "diagnosis": 9,
+      "effects": "–1D em Atletismo a cada 6h; –2D em Astúcia e –1D em Vigor por dia.",
+      "recovery": "Astúcia 1D/dia; Atletismo e Vigor requerem Ponto de Destino.",
+      "doses": 1,
+      "cost": "25 gp"
+    }
+  },
+  {
+    "name": "Estrangulador",
+    "type": "poison",
+    "system": {
+      "description": "<p>Cristais raríssimos do Mar de Jade que fecham a garganta da vítima.</p>",
+      "delivery": "Ingerido",
+      "virulence": 7,
+      "frequency": "1/rodada",
+      "toxicity": 4,
+      "diagnosis": 15,
+      "effects": "Sufocamento rápido e fatal em poucas rodadas.",
+      "recovery": "Exige diagnóstico imediato ou queima de Ponto de Destino.",
+      "doses": 1,
+      "cost": "150 gd"
+    }
+  },
+  {
+    "name": "Fogo Myrês",
+    "type": "poison",
+    "system": {
+      "description": "<p>Unguento antisséptico ardente usado por curandeiros.</p>",
+      "delivery": "Contato",
+      "virulence": 4,
+      "frequency": "1/rodada",
+      "toxicity": 2,
+      "diagnosis": 6,
+      "effects": "Causa dor intensa ao limpar ferimentos, prevenindo infecções.",
+      "recovery": "Efeito cessa rapidamente; auxilia testes de Vigor contra infecção.",
+      "doses": 1,
+      "cost": "100 gp"
+    }
+  },
+  {
+    "name": "Lágrimas de Lys",
+    "type": "poison",
+    "system": {
+      "description": "<p>Veneno incolor, inodoro e insípido altamente cobiçado em intrigas.</p>",
+      "delivery": "Ingerido",
       "virulence": 6,
+      "frequency": "1/hora e 1/dia",
       "toxicity": 6,
       "diagnosis": 18,
-      "frequency": "1/rodada",
-      "effects": "Fecha a garganta da vítima rapidamente, causando asfixia fatal.",
-      "recovery": "3 sucessos em Vigor",
+      "effects": "Simula doença natural enquanto consome o Vigor da vítima até a morte.",
+      "recovery": "Recuperação lenta em 3d6 dias após diagnóstico e tratamento.",
       "doses": 1,
-      "cost": "1000 do"
+      "cost": "100 gd"
+    }
+  },
+  {
+    "name": "Leite de Fogo",
+    "type": "poison",
+    "system": {
+      "description": "<p>Unguento medicinal padrão nos estoques de meistres.</p>",
+      "delivery": "Contato",
+      "virulence": 3,
+      "frequency": "1/rodada",
+      "toxicity": 2,
+      "diagnosis": 3,
+      "effects": "Queima ferimentos para esterilizá-los, causando fraqueza breve.",
+      "recovery": "Auxilia testes de Vigor na remoção de ferimentos/lesões.",
+      "doses": 1,
+      "cost": "25 gp"
+    }
+  },
+  {
+    "name": "Leite de Papoula",
+    "type": "poison",
+    "system": {
+      "description": "<p>Analgésico e sedativo extraído da seiva da papoula.</p>",
+      "delivery": "Ingerido",
+      "virulence": 4,
+      "frequency": "1/minuto",
+      "toxicity": 1,
+      "diagnosis": 3,
+      "effects": "Alivia dores intensas e induz sonolência profunda (dose grande: Virulência 6).",
+      "recovery": "Dissipa após algumas horas conforme a dose.",
+      "doses": 1,
+      "cost": "200 gp"
+    }
+  },
+  {
+    "name": "Meimendro",
+    "type": "poison",
+    "system": {
+      "description": "<p>Frutos negros tóxicos que provocam delírios e náusea.</p>",
+      "delivery": "Ingerido",
+      "virulence": 4,
+      "frequency": "1/minuto e 1/hora",
+      "toxicity": 2,
+      "diagnosis": 6,
+      "effects": "Alucinações, tontura e penalidades em Astúcia e Vigor.",
+      "recovery": "Recuperação após 1 dia.",
+      "doses": 1,
+      "cost": "100 gp"
+    }
+  },
+  {
+    "name": "Poção Definhante",
+    "type": "poison",
+    "system": {
+      "description": "<p>Preparado alquímico que debilita a constituição ao longo dos dias.</p>",
+      "delivery": "Ingerido",
+      "virulence": 4,
+      "frequency": "1/dia",
+      "toxicity": 2,
+      "diagnosis": 9,
+      "effects": "Enfraquece progressivamente o vigor físico da vítima.",
+      "recovery": "Cessa após tratamento adequado e repouso.",
+      "doses": 1,
+      "cost": "50 gp"
+    }
+  },
+  {
+    "name": "Poejo",
+    "type": "poison",
+    "system": {
+      "description": "<p>Infusão herbal amarga usada em misturas abortivas ou debilitantes.</p>",
+      "delivery": "Ingerido",
+      "virulence": 3,
+      "frequency": "1/hora e 1/2h",
+      "toxicity": 2,
+      "diagnosis": 6,
+      "effects": "Causa cólicas e náusea (versão forte: Virulência 5).",
+      "recovery": "Recuperação em algumas horas.",
+      "doses": 1,
+      "cost": "5 gp"
+    }
+  },
+  {
+    "name": "Sangue de Basilisco",
+    "type": "poison",
+    "system": {
+      "description": "<p>Pasta espessa de Yi Ti que leva vítimas à loucura sanguinária.</p>",
+      "delivery": "Ingerido",
+      "virulence": 6,
+      "frequency": "1/5 minutos",
+      "toxicity": 3,
+      "diagnosis": 12,
+      "effects": "Induz fúria violenta e descontrole irracional no alvo.",
+      "recovery": "Recuperação após 1d6 dias.",
+      "doses": 1,
+      "cost": "5 a 10 do"
+    }
+  },
+  {
+    "name": "Sangue de Viúva",
+    "type": "poison",
+    "system": {
+      "description": "<p>Veneno cruel que paralisa os órgãos internos lentamente.</p>",
+      "delivery": "Ingerido",
+      "virulence": 5,
+      "frequency": "1/hora",
+      "toxicity": 1,
+      "diagnosis": 9,
+      "effects": "Impõe –1D cumulativo em Vigor por dia até a morte.",
+      "recovery": "Curandeiro pode tratar após diagnóstico; 1D recuperado por dia.",
+      "doses": 1,
+      "cost": "1.000 gp"
+    }
+  },
+  {
+    "name": "Sono Doce",
+    "type": "poison",
+    "system": {
+      "description": "<p>Pó adocicado cujo excesso nunca se elimina totalmente do organismo.</p>",
+      "delivery": "Ingerido",
+      "virulence": 5,
+      "frequency": "1/5 minutos",
+      "toxicity": 2,
+      "diagnosis": 12,
+      "effects": "Acalma tremores em grãos; induz sono profundo ou fatal em doses altas.",
+      "recovery": "Dissipa após o período de inconsciência.",
+      "doses": 1,
+      "cost": "120 gp"
+    }
+  },
+  {
+    "name": "Tanásia",
+    "type": "poison",
+    "system": {
+      "description": "<p>Erva aromática usada em chás medicinais ou abortivos.</p>",
+      "delivery": "Ingerido",
+      "virulence": 3,
+      "frequency": "1/30 minutos",
+      "toxicity": 1,
+      "diagnosis": 3,
+      "effects": "Provoca náusea e mal-estar (versão forte: Virulência 5).",
+      "recovery": "Recuperação em cerca de 1 hora.",
+      "doses": 1,
+      "cost": "5 gp"
+    }
+  },
+  {
+    "name": "Veneno de Basilisco",
+    "type": "poison",
+    "system": {
+      "description": "<p>Peçonha mortal extraída das presas do basilisco.</p>",
+      "delivery": "Contato",
+      "virulence": 5,
+      "frequency": "1/rodada",
+      "toxicity": 2,
+      "diagnosis": 9,
+      "effects": "Ação rápida e altamente letal em contato com ferimentos.",
+      "recovery": "Exige tratamento imediato de curandeiro.",
+      "doses": 1,
+      "cost": "5 a 10 do"
     }
   }
 ]

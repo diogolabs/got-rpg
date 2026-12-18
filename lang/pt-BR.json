@@ -377,7 +377,10 @@
       "staggering": "Atordoante",
       "twoHanded": "Duas Mãos",
       "unwieldy": "Desajeitada",
-      "vicious": "Cruel"
+      "vicious": "Cruel",
+      "entangle": "Enredar",
+      "setForCharge": "Contra Carga",
+      "shortRange": "Curto Alcance"
     },
     "ArmorQualities": {
       "bulk": "Volume",
@@ -431,7 +434,11 @@
       "raiders": "Saqueadores",
       "scouts": "Batedores",
       "support": "Apoio",
-      "warships": "Navios de Guerra"
+      "warships": "Navios de Guerra",
+      "bodyguard": "Guarda Pessoal",
+      "levies": "Plebeus Recrutados",
+      "sailors": "Marinheiros",
+      "special": "Especial"
     },
     "WarfareOrders": {
       "attack": "Atacar",

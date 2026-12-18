@@ -1,14 +1,463 @@
 [
   {
-    "name": "Espada Longa",
+    "name": "Bola com Corrente",
     "type": "weapon",
     "system": {
+      "description": "<p>Arma de uma mão com bola metálica presa a corrente.</p>",
       "abilityKey": "fighting",
-      "specialtyKey": "longBlades",
+      "specialtyKey": "bludgeons",
+      "training": 1,
+      "damageFormula": "athletics",
+      "qualities": [
+        "shattering",
+        "powerful"
+      ],
+      "cost": "40 gp",
+      "weight": 4
+    }
+  },
+  {
+    "name": "Cajado",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Bastão longo de madeira, simples e versátil.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "bludgeons",
+      "training": 0,
+      "damageFormula": "athletics",
+      "qualities": [
+        "twoHanded",
+        "fast"
+      ],
+      "cost": "—",
+      "weight": 2
+    }
+  },
+  {
+    "name": "Maça",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Arma de contusão com cabeça pesada de metal.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "bludgeons",
+      "training": 0,
+      "damageFormula": "athletics",
+      "qualities": [],
+      "cost": "50 gp",
+      "weight": 5
+    }
+  },
+  {
+    "name": "Mangual",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Mangual pesado de duas mãos capaz de destruir escudos.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "bludgeons",
+      "training": 2,
+      "damageFormula": "athletics + 3",
+      "qualities": [
+        "twoHanded",
+        "shattering",
+        "powerful"
+      ],
+      "cost": "100 gp",
+      "weight": 6
+    }
+  },
+  {
+    "name": "Mangual com Cravos",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Maça com cravos metálicos para golpes cruéis.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "bludgeons",
+      "training": 0,
+      "damageFormula": "athletics",
+      "qualities": [
+        "vicious",
+        "shattering"
+      ],
+      "cost": "80 gp",
+      "weight": 4
+    }
+  },
+  {
+    "name": "Marreta",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Grande martelo pesado de impacto esmagador.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "bludgeons",
       "training": 0,
       "damageFormula": "athletics + 1",
-      "qualities": [],
-      "cost": "500 vp",
+      "qualities": [
+        "staggering",
+        "twoHanded",
+        "shattering",
+        "slow",
+        "bulk"
+      ],
+      "cost": "80 gp",
+      "weight": 6.5
+    }
+  },
+  {
+    "name": "Martelo de Guerra",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Martelo marcial com bico perfurante para amassar placas.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "bludgeons",
+      "training": 0,
+      "damageFormula": "athletics",
+      "qualities": [
+        "twoHanded",
+        "shattering",
+        "slow",
+        "powerful",
+        "bulk"
+      ],
+      "cost": "100 gp",
+      "weight": 4
+    }
+  },
+  {
+    "name": "Porrete / Bordão",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Clava simples de madeira para combate próximo.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "bludgeons",
+      "training": 0,
+      "damageFormula": "athletics - 1",
+      "qualities": [
+        "offHand"
+      ],
+      "cost": "20 gp",
+      "weight": 1.5
+    }
+  },
+  {
+    "name": "Alabarda",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Haste longa com lâmina de machado e ponta de lança.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "polearms",
+      "training": 1,
+      "damageFormula": "athletics + 3",
+      "qualities": [
+        "twoHanded",
+        "powerful",
+        "bulk"
+      ],
+      "cost": "100 gp",
+      "weight": 5.5
+    }
+  },
+  {
+    "name": "Ferramenta de Aldeão",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Foice, forcado ou enxada improvisados em combate.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "polearms",
+      "training": 0,
+      "damageFormula": "athletics + 2",
+      "qualities": [
+        "twoHanded",
+        "unwieldy",
+        "fragile"
+      ],
+      "cost": "10 gp",
+      "weight": 4.5
+    }
+  },
+  {
+    "name": "Machado de Haste",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Arma de haste longa com lâmina pesada de corte.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "polearms",
+      "training": 1,
+      "damageFormula": "athletics + 3",
+      "qualities": [
+        "reach",
+        "unwieldy",
+        "twoHanded",
+        "powerful",
+        "bulk"
+      ],
+      "cost": "80 gp",
+      "weight": 4.5
+    }
+  },
+  {
+    "name": "Chicote",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Tira flexível de couro capaz de enredar o alvo à distância.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "brawling",
+      "training": 2,
+      "damageFormula": "agility - 1",
+      "qualities": [
+        "reach",
+        "entangle"
+      ],
+      "cost": "5 gp",
+      "weight": 1
+    }
+  },
+  {
+    "name": "Faca",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Lâmina utilitária leve para combate muito próximo.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "brawling",
+      "training": 0,
+      "damageFormula": "athletics - 2",
+      "qualities": [
+        "offHand",
+        "fast"
+      ],
+      "cost": "5 gp",
+      "weight": 0.5
+    }
+  },
+  {
+    "name": "Arma Improvisada",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Objeto comum usado de improviso em briga.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "brawling",
+      "training": 0,
+      "damageFormula": "athletics - 1",
+      "qualities": [
+        "slow"
+      ],
+      "cost": "—",
+      "weight": 1
+    }
+  },
+  {
+    "name": "Manopla",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Luva metálica reforçada que potencializa socos.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "brawling",
+      "training": 0,
+      "damageFormula": "athletics - 2",
+      "qualities": [
+        "grab",
+        "offHand"
+      ],
+      "cost": "—",
+      "weight": 0.5
+    }
+  },
+  {
+    "name": "Punho",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Ataque desarmado corpo a corpo.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "brawling",
+      "training": 0,
+      "damageFormula": "athletics - 3",
+      "qualities": [
+        "grab",
+        "offHand"
+      ],
+      "cost": "—",
+      "weight": 0
+    }
+  },
+  {
+    "name": "Broquel",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Pequeno escudo metálico preso ao antebraço (Defensiva +1).</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "shields",
+      "training": 0,
+      "damageFormula": "athletics - 2",
+      "qualities": [
+        "defensive",
+        "offHand"
+      ],
+      "cost": "25 gp",
+      "weight": 1.5
+    }
+  },
+  {
+    "name": "Escudo",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Escudo padrão de madeira ou aço (Defensiva +2).</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "shields",
+      "training": 0,
+      "damageFormula": "athletics - 2",
+      "qualities": [
+        "defensive"
+      ],
+      "cost": "30 gp",
+      "weight": 2.5
+    }
+  },
+  {
+    "name": "Escudo Grande",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Escudo amplo de infantaria ou cavalaria (Defensiva +4, Volume 1).</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "shields",
+      "training": 1,
+      "damageFormula": "athletics - 2",
+      "qualities": [
+        "defensive",
+        "bulk"
+      ],
+      "cost": "40 gp",
+      "weight": 3
+    }
+  },
+  {
+    "name": "Escudo de Corpo",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Escudo torre de cobertura máxima (Defensiva +6, Volume 2).</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "shields",
+      "training": 2,
+      "damageFormula": "athletics - 2",
+      "qualities": [
+        "defensive",
+        "bulk"
+      ],
+      "cost": "60 gp",
+      "weight": 5
+    }
+  },
+  {
+    "name": "Adaga de Mão Esquerda",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Adaga com guarda reforçada para aparar estocadas (Defensiva +2).</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "fencing",
+      "training": 1,
+      "damageFormula": "agility - 1",
+      "qualities": [
+        "defensive",
+        "offHand"
+      ],
+      "cost": "20 gp",
+      "weight": 0.5
+    }
+  },
+  {
+    "name": "Espada Pequena",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Espada leve e ágil de estocada para duelos.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "fencing",
+      "training": 0,
+      "damageFormula": "agility - 1",
+      "qualities": [
+        "fast"
+      ],
+      "cost": "300 gp",
+      "weight": 1.5
+    }
+  },
+  {
+    "name": "Lâmina Braavosi",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Espada fina e veloz típica dos espadachins de Braavos (Defensiva +1).</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "fencing",
+      "training": 1,
+      "damageFormula": "agility",
+      "qualities": [
+        "defensive",
+        "fast"
+      ],
+      "cost": "800 gp",
+      "weight": 1.5
+    }
+  },
+  {
+    "name": "Adaga",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Lâmina curta versátil usada como arma secundária (Defensiva +1).</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "shortBlades",
+      "training": 0,
+      "damageFormula": "agility - 2",
+      "qualities": [
+        "defensive",
+        "offHand"
+      ],
+      "cost": "20 gp",
+      "weight": 0.5
+    }
+  },
+  {
+    "name": "Estilete",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Lâmina estreita projetada para penetrar frestas de armadura (Perfurante 2).</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "shortBlades",
+      "training": 1,
+      "damageFormula": "agility",
+      "qualities": [
+        "piercing"
+      ],
+      "cost": "30 gp",
+      "weight": 0.25
+    }
+  },
+  {
+    "name": "Punhal",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Lâmina curta equilibrada para mão inábil (+2).</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "shortBlades",
+      "training": 0,
+      "damageFormula": "agility - 2",
+      "qualities": [
+        "offHand"
+      ],
+      "cost": "20 gp",
+      "weight": 0.5
+    }
+  },
+  {
+    "name": "Arakh",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Lâmina curva exótica dos cavaleiros dothraki.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "longBlades",
+      "training": 1,
+      "damageFormula": "athletics",
+      "qualities": [
+        "adaptable",
+        "fast"
+      ],
+      "cost": "450 gp",
       "weight": 2
     }
   },
@@ -16,52 +465,482 @@
     "name": "Espada Bastarda",
     "type": "weapon",
     "system": {
+      "description": "<p>Espada de uma mão e meia adaptável a dois punhos.</p>",
       "abilityKey": "fighting",
       "specialtyKey": "longBlades",
       "training": 1,
       "damageFormula": "athletics + 1",
-      "qualities": ["adaptable"],
-      "cost": "650 vp",
+      "qualities": [
+        "adaptable"
+      ],
+      "cost": "700 gp",
+      "weight": 5
+    }
+  },
+  {
+    "name": "Espada Longa",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Espada reta clássica, arma padrão de cavaleiros em Westeros.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "longBlades",
+      "training": 0,
+      "damageFormula": "athletics + 1",
+      "qualities": [],
+      "cost": "500 gp",
+      "weight": 2
+    }
+  },
+  {
+    "name": "Montante",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Espada enorme de duas mãos com poder devastador.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "longBlades",
+      "training": 0,
+      "damageFormula": "athletics + 3",
+      "qualities": [
+        "vicious",
+        "unwieldy",
+        "twoHanded",
+        "slow",
+        "powerful"
+      ],
+      "cost": "800 gp",
+      "weight": 7.5
+    }
+  },
+  {
+    "name": "Lança",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Lança comum de infantaria, rápida e confiável.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "spears",
+      "training": 0,
+      "damageFormula": "athletics",
+      "qualities": [
+        "fast"
+      ],
+      "cost": "50 gp",
+      "weight": 3
+    }
+  },
+  {
+    "name": "Lança de Guerra",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Lança pesada de carga montada com ponta de aço (Volume 2).</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "spears",
+      "training": 1,
+      "damageFormula": "animalHandling + 4",
+      "qualities": [
+        "vicious",
+        "impale",
+        "slow",
+        "mount",
+        "powerful",
+        "bulk"
+      ],
+      "cost": "60 gp",
+      "weight": 5
+    }
+  },
+  {
+    "name": "Lança de Javali",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Lança longa com guarda transversal para conter investidas.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "spears",
+      "training": 1,
+      "damageFormula": "athletics + 1",
+      "qualities": [
+        "twoHanded",
+        "impale",
+        "slow",
+        "powerful"
+      ],
+      "cost": "40 gp",
+      "weight": 4.5
+    }
+  },
+  {
+    "name": "Lança de Sapo",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Tridente leve dos cranogmanos do Gargalo.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "spears",
+      "training": 1,
+      "damageFormula": "agility + 1",
+      "qualities": [
+        "adaptable"
+      ],
+      "cost": "25 gp",
+      "weight": 1.5
+    }
+  },
+  {
+    "name": "Lança de Torneio",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Lança longa de madeira oca para justas (Volume 1).</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "spears",
+      "training": 1,
+      "damageFormula": "animalHandling + 3",
+      "qualities": [
+        "reach",
+        "fragile",
+        "slow",
+        "mount",
+        "powerful",
+        "bulk"
+      ],
+      "cost": "40 gp",
+      "weight": 4
+    }
+  },
+  {
+    "name": "Pique",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Lança muito comprida usada em formação contra cavalaria.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "spears",
+      "training": 0,
+      "damageFormula": "athletics + 2",
+      "qualities": [
+        "setForCharge",
+        "unwieldy",
+        "twoHanded",
+        "impale",
+        "slow"
+      ],
+      "cost": "80 gp",
+      "weight": 4.5
+    }
+  },
+  {
+    "name": "Tridente",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Haste de três pontas usada em pesca e combate.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "spears",
+      "training": 0,
+      "damageFormula": "athletics",
+      "qualities": [
+        "adaptable",
+        "slow"
+      ],
+      "cost": "30 gp",
       "weight": 2.5
     }
   },
   {
-    "name": "Adaga",
+    "name": "Bico de Corvo",
     "type": "weapon",
     "system": {
+      "description": "<p>Picareta militar leve com bico perfurante (Estilhaçadora 1).</p>",
       "abilityKey": "fighting",
-      "specialtyKey": "shortBlades",
+      "specialtyKey": "axes",
       "training": 0,
-      "damageFormula": "athletics - 2",
-      "qualities": ["defensive", "offHand"],
-      "cost": "20 vp",
-      "weight": 0.5
+      "damageFormula": "athletics - 1",
+      "qualities": [
+        "shattering"
+      ],
+      "cost": "60 gp",
+      "weight": 3
     }
   },
   {
-    "name": "Lança de Cavalaria",
+    "name": "Machadinha",
     "type": "weapon",
     "system": {
+      "description": "<p>Machado curto de uma mão, útil em combate fechado (Defensiva +1).</p>",
       "abilityKey": "fighting",
-      "specialtyKey": "spears",
+      "specialtyKey": "axes",
+      "training": 0,
+      "damageFormula": "athletics - 1",
+      "qualities": [
+        "defensive",
+        "offHand"
+      ],
+      "cost": "30 gp",
+      "weight": 2
+    }
+  },
+  {
+    "name": "Machado de Batalha",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Machado de guerra balanceado para uma ou duas mãos.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "axes",
+      "training": 0,
+      "damageFormula": "athletics",
+      "qualities": [
+        "adaptable"
+      ],
+      "cost": "50 gp",
+      "weight": 3.5
+    }
+  },
+  {
+    "name": "Machado de Lenhador",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Ferramenta robusta de corte empregada em combate.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "axes",
+      "training": 0,
+      "damageFormula": "athletics + 1",
+      "qualities": [
+        "twoHanded"
+      ],
+      "cost": "40 gp",
+      "weight": 3
+    }
+  },
+  {
+    "name": "Machado Longo",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Machado colossal de duas mãos de impacto brutal.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "axes",
       "training": 1,
       "damageFormula": "athletics + 3",
-      "qualities": ["mount", "powerful", "reach"],
-      "cost": "60 vp",
-      "weight": 4
+      "qualities": [
+        "reach",
+        "vicious",
+        "twoHanded",
+        "powerful",
+        "bulk"
+      ],
+      "cost": "500 gp",
+      "weight": 10
+    }
+  },
+  {
+    "name": "Picareta",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Ferramenta pesada capaz de perfurar armaduras.</p>",
+      "abilityKey": "fighting",
+      "specialtyKey": "axes",
+      "training": 0,
+      "damageFormula": "athletics + 1",
+      "qualities": [
+        "twoHanded",
+        "slow",
+        "powerful"
+      ],
+      "cost": "50 gp",
+      "weight": 5
+    }
+  },
+  {
+    "name": "Arco de Caça",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Arco simples de madeira comum para caça e escaramuças.</p>",
+      "abilityKey": "marksmanship",
+      "specialtyKey": "bows",
+      "training": 0,
+      "damageFormula": "agility",
+      "qualities": [
+        "twoHanded",
+        "longRange"
+      ],
+      "cost": "100 gp",
+      "weight": 1.5
+    }
+  },
+  {
+    "name": "Arco de Curvatura Dupla",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Arco composto recurvado de alta potência e alcance.</p>",
+      "abilityKey": "marksmanship",
+      "specialtyKey": "bows",
+      "training": 1,
+      "damageFormula": "agility + 1",
+      "qualities": [
+        "twoHanded",
+        "longRange",
+        "powerful"
+      ],
+      "cost": "500 gp",
+      "weight": 1
     }
   },
   {
     "name": "Arco Longo",
     "type": "weapon",
     "system": {
+      "description": "<p>Arco militar alto capaz de perfurar armaduras a longa distância (Perfurante 1).</p>",
       "abilityKey": "marksmanship",
       "specialtyKey": "bows",
       "training": 1,
-      "damageFormula": "athletics + 1",
-      "qualities": ["longRange", "twoHanded"],
-      "cost": "300 vp",
+      "damageFormula": "agility + 2",
+      "qualities": [
+        "unwieldy",
+        "twoHanded",
+        "longRange",
+        "piercing"
+      ],
+      "cost": "900 gp",
       "weight": 1.5
+    }
+  },
+  {
+    "name": "Azagaia",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Lança leve equilibrada para arremesso.</p>",
+      "abilityKey": "marksmanship",
+      "specialtyKey": "thrown",
+      "training": 0,
+      "damageFormula": "athletics",
+      "qualities": [
+        "shortRange"
+      ],
+      "cost": "20 gp",
+      "weight": 1.5
+    }
+  },
+  {
+    "name": "Faca de Arremesso",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Lâmina leve para arremesso rápido a curta distância.</p>",
+      "abilityKey": "marksmanship",
+      "specialtyKey": "thrown",
+      "training": 0,
+      "damageFormula": "agility - 1",
+      "qualities": [
+        "shortRange",
+        "fast"
+      ],
+      "cost": "5 gp",
+      "weight": 0.5
+    }
+  },
+  {
+    "name": "Funda",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Tira de couro para lançar pedras a longa distância.</p>",
+      "abilityKey": "marksmanship",
+      "specialtyKey": "thrown",
+      "training": 0,
+      "damageFormula": "athletics - 1",
+      "qualities": [
+        "longRange"
+      ],
+      "cost": "—",
+      "weight": 0.1
+    }
+  },
+  {
+    "name": "Rede",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Rede pesada para imobilizar e enredar adversários.</p>",
+      "abilityKey": "marksmanship",
+      "specialtyKey": "thrown",
+      "training": 1,
+      "damageFormula": "0",
+      "qualities": [
+        "shortRange",
+        "entangle"
+      ],
+      "cost": "20 gp",
+      "weight": 2
+    }
+  },
+  {
+    "name": "Besta Leve",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Besta compacta de recarga menor.</p>",
+      "abilityKey": "marksmanship",
+      "specialtyKey": "crossbows",
+      "training": 0,
+      "damageFormula": "agility + 1",
+      "qualities": [
+        "slow",
+        "longRange",
+        "reload"
+      ],
+      "cost": "150 gp",
+      "weight": 3
+    }
+  },
+  {
+    "name": "Besta Média",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Besta padrão militar com boa penetração (Perfurante 1, Recarga Menor).</p>",
+      "abilityKey": "marksmanship",
+      "specialtyKey": "crossbows",
+      "training": 0,
+      "damageFormula": "agility + 1",
+      "qualities": [
+        "twoHanded",
+        "slow",
+        "longRange",
+        "piercing",
+        "reload"
+      ],
+      "cost": "400 gp",
+      "weight": 4
+    }
+  },
+  {
+    "name": "Besta Myresa",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Besta exótica de repetição de Myr (Perfurante 1, Rápida, Recarga Menor).</p>",
+      "abilityKey": "marksmanship",
+      "specialtyKey": "crossbows",
+      "training": 1,
+      "damageFormula": "agility + 1",
+      "qualities": [
+        "twoHanded",
+        "longRange",
+        "piercing",
+        "fast",
+        "reload"
+      ],
+      "cost": "2.000 gp",
+      "weight": 4.5
+    }
+  },
+  {
+    "name": "Besta Pesada",
+    "type": "weapon",
+    "system": {
+      "description": "<p>Besta de cerco de altíssimo impacto (Perfurante 2, Recarga Maior).</p>",
+      "abilityKey": "marksmanship",
+      "specialtyKey": "crossbows",
+      "training": 0,
+      "damageFormula": "agility + 2",
+      "qualities": [
+        "vicious",
+        "twoHanded",
+        "slow",
+        "longRange",
+        "piercing",
+        "reload"
+      ],
+      "cost": "950 gp",
+      "weight": 4.5
     }
   }
 ]

@@ -1,10 +1,14 @@
 {
   "name": "got-rpg",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Guerra dos Tronos RPG (Foundry VTT v14)",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "build:packs": "node scripts/build-packs.mjs"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "^3.0.5"
+  }
 }

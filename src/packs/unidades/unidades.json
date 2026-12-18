@@ -1,48 +1,478 @@
 [
   {
-    "name": "Infantaria Pesada (Veteranos)",
+    "name": "Unidade de Apoio",
     "type": "unit",
     "system": {
-      "unitType": "infantry",
-      "discipline": 6,
-      "training": "Veteranos",
+      "unitType": "support",
+      "discipline": 9,
+      "training": "Treinada",
       "abilities": {
         "agility": 2,
-        "athletics": 3,
+        "athletics": 2,
         "awareness": 2,
-        "endurance": 4,
-        "fighting": 4,
-        "marksmanship": 1,
+        "endurance": 3,
+        "fighting": 2,
+        "marksmanship": 2,
         "warfare": 2,
-        "will": 3
+        "will": 2
       },
-      "defense": 9,
-      "armorRating": 5,
+      "health": {
+        "value": 9,
+        "max": 9
+      },
+      "defense": 6,
+      "armorRating": 0,
       "movement": 4,
-      "damage": 4
+      "damage": 1,
+      "notes": "<p>Trabalhadores de campo, suprimentos e cuidados médicos (Custo Poder +2, Disc. +3).</p>"
     }
   },
   {
-    "name": "Arqueiros de Arco Longo",
+    "name": "Arqueiros",
     "type": "unit",
     "system": {
       "unitType": "archers",
       "discipline": 9,
-      "training": "Treinados",
+      "training": "Treinada",
       "abilities": {
         "agility": 3,
         "athletics": 2,
         "awareness": 3,
         "endurance": 2,
         "fighting": 2,
-        "marksmanship": 4,
+        "marksmanship": 3,
         "warfare": 2,
         "will": 2
+      },
+      "health": {
+        "value": 6,
+        "max": 6
       },
       "defense": 8,
       "armorRating": 2,
       "movement": 4,
-      "damage": 4
+      "damage": 5,
+      "notes": "<p>Tropa de longo alcance com arcos (Custo Poder +3, Disc. +3; Dano Pontaria: Agilidade +2).</p>"
+    }
+  },
+  {
+    "name": "Batedores",
+    "type": "unit",
+    "system": {
+      "unitType": "scouts",
+      "discipline": 9,
+      "training": "Treinada",
+      "abilities": {
+        "agility": 2,
+        "athletics": 2,
+        "awareness": 3,
+        "endurance": 3,
+        "fighting": 2,
+        "marksmanship": 2,
+        "warfare": 2,
+        "will": 2
+      },
+      "health": {
+        "value": 9,
+        "max": 9
+      },
+      "defense": 8,
+      "armorRating": 2,
+      "movement": 5,
+      "damage": 3,
+      "notes": "<p>Olheiros avançados de reconhecimento (Custo Poder +2, Disc. +3).</p>"
+    }
+  },
+  {
+    "name": "Cavalaria",
+    "type": "unit",
+    "system": {
+      "unitType": "cavalry",
+      "discipline": 3,
+      "training": "Treinada",
+      "abilities": {
+        "agility": 3,
+        "athletics": 4,
+        "awareness": 2,
+        "endurance": 4,
+        "fighting": 3,
+        "marksmanship": 2,
+        "warfare": 2,
+        "will": 2
+      },
+      "health": {
+        "value": 12,
+        "max": 12
+      },
+      "defense": 8,
+      "armorRating": 5,
+      "movement": 8,
+      "damage": 6,
+      "notes": "<p>20 cavaleiros montados; usa Atletismo/Vigor das montarias (Custo Poder +5, Disc. –3).</p>"
+    }
+  },
+  {
+    "name": "Criminosos",
+    "type": "unit",
+    "system": {
+      "unitType": "criminals",
+      "discipline": 12,
+      "training": "Treinada",
+      "abilities": {
+        "agility": 2,
+        "athletics": 2,
+        "awareness": 2,
+        "endurance": 3,
+        "fighting": 3,
+        "marksmanship": 2,
+        "warfare": 2,
+        "will": 2
+      },
+      "health": {
+        "value": 9,
+        "max": 9
+      },
+      "defense": 7,
+      "armorRating": 1,
+      "movement": 4,
+      "damage": 3,
+      "notes": "<p>Recrutas de calabouços, baratos e indisciplinados (Custo Poder +1, Disc. +6).</p>"
+    }
+  },
+  {
+    "name": "Cruzados",
+    "type": "unit",
+    "system": {
+      "unitType": "crusaders",
+      "discipline": 6,
+      "training": "Treinada",
+      "abilities": {
+        "agility": 2,
+        "athletics": 3,
+        "awareness": 2,
+        "endurance": 3,
+        "fighting": 3,
+        "marksmanship": 2,
+        "warfare": 2,
+        "will": 2
+      },
+      "health": {
+        "value": 9,
+        "max": 9
+      },
+      "defense": 7,
+      "armorRating": 3,
+      "movement": 4,
+      "damage": 4,
+      "notes": "<p>Tropas fanáticas unidas por causa política ou religiosa (Custo Poder +4, Disc. +0).</p>"
+    }
+  },
+  {
+    "name": "Engenheiros",
+    "type": "unit",
+    "system": {
+      "unitType": "engineers",
+      "discipline": 9,
+      "training": "Treinada",
+      "abilities": {
+        "agility": 2,
+        "athletics": 2,
+        "awareness": 2,
+        "endurance": 3,
+        "fighting": 3,
+        "marksmanship": 2,
+        "warfare": 3,
+        "will": 2
+      },
+      "health": {
+        "value": 9,
+        "max": 9
+      },
+      "defense": 6,
+      "armorRating": 2,
+      "movement": 4,
+      "damage": 1,
+      "notes": "<p>Especialistas em cerco, escadas e túneis (Custo Poder +2, Disc. +3).</p>"
+    }
+  },
+  {
+    "name": "Unidade Especial",
+    "type": "unit",
+    "system": {
+      "unitType": "special",
+      "discipline": 6,
+      "training": "Treinada",
+      "abilities": {
+        "agility": 2,
+        "athletics": 2,
+        "awareness": 3,
+        "endurance": 3,
+        "fighting": 3,
+        "marksmanship": 2,
+        "warfare": 2,
+        "will": 2
+      },
+      "health": {
+        "value": 9,
+        "max": 9
+      },
+      "defense": 7,
+      "armorRating": 2,
+      "movement": 4,
+      "damage": 3,
+      "notes": "<p>Tropa singular treinada para função específica (Custo Poder +5, Disc. +0).</p>"
+    }
+  },
+  {
+    "name": "Guarda Pessoal",
+    "type": "unit",
+    "system": {
+      "unitType": "bodyguard",
+      "discipline": 0,
+      "training": "Treinada",
+      "abilities": {
+        "agility": 2,
+        "athletics": 3,
+        "awareness": 2,
+        "endurance": 3,
+        "fighting": 3,
+        "marksmanship": 2,
+        "warfare": 2,
+        "will": 2
+      },
+      "health": {
+        "value": 9,
+        "max": 9
+      },
+      "defense": 9,
+      "armorRating": 6,
+      "movement": 4,
+      "damage": 4,
+      "notes": "<p>Guerreiros dedicados a proteger o comandante, que pode dar ordens dentro dela (Custo Poder +6, Disc. –6).</p>"
+    }
+  },
+  {
+    "name": "Guarnição",
+    "type": "unit",
+    "system": {
+      "unitType": "garrison",
+      "discipline": 3,
+      "training": "Treinada",
+      "abilities": {
+        "agility": 2,
+        "athletics": 2,
+        "awareness": 3,
+        "endurance": 3,
+        "fighting": 3,
+        "marksmanship": 2,
+        "warfare": 2,
+        "will": 2
+      },
+      "health": {
+        "value": 9,
+        "max": 9
+      },
+      "defense": 8,
+      "armorRating": 3,
+      "movement": 4,
+      "damage": 4,
+      "notes": "<p>Defensores de castelos/cidades; Disc. –3 em casa ou +3 fora (Custo Poder +2).</p>"
+    }
+  },
+  {
+    "name": "Guerrilheiros",
+    "type": "unit",
+    "system": {
+      "unitType": "guerrillas",
+      "discipline": 9,
+      "training": "Treinada",
+      "abilities": {
+        "agility": 2,
+        "athletics": 3,
+        "awareness": 2,
+        "endurance": 2,
+        "fighting": 2,
+        "marksmanship": 3,
+        "warfare": 2,
+        "will": 2
+      },
+      "health": {
+        "value": 6,
+        "max": 6
+      },
+      "defense": 8,
+      "armorRating": 1,
+      "movement": 5,
+      "damage": 3,
+      "notes": "<p>Especialistas em emboscadas no terreno nativo (Custo Poder +2, Disc. +3).</p>"
+    }
+  },
+  {
+    "name": "Infantaria",
+    "type": "unit",
+    "system": {
+      "unitType": "infantry",
+      "discipline": 6,
+      "training": "Treinada",
+      "abilities": {
+        "agility": 2,
+        "athletics": 3,
+        "awareness": 2,
+        "endurance": 3,
+        "fighting": 3,
+        "marksmanship": 2,
+        "warfare": 2,
+        "will": 2
+      },
+      "health": {
+        "value": 9,
+        "max": 9
+      },
+      "defense": 8,
+      "armorRating": 3,
+      "movement": 4,
+      "damage": 4,
+      "notes": "<p>Espinha dorsal dos exércitos de Westeros (Custo Poder +4, Disc. +0).</p>"
+    }
+  },
+  {
+    "name": "Marinheiros",
+    "type": "unit",
+    "system": {
+      "unitType": "sailors",
+      "discipline": 6,
+      "training": "Treinada",
+      "abilities": {
+        "agility": 3,
+        "athletics": 2,
+        "awareness": 3,
+        "endurance": 2,
+        "fighting": 3,
+        "marksmanship": 2,
+        "warfare": 2,
+        "will": 2
+      },
+      "health": {
+        "value": 6,
+        "max": 6
+      },
+      "defense": 8,
+      "armorRating": 0,
+      "movement": 4,
+      "damage": 3,
+      "notes": "<p>Combatentes treinados para abordagem e lutas navais (Custo Poder +4, Disc. +0).</p>"
+    }
+  },
+  {
+    "name": "Mercenários",
+    "type": "unit",
+    "system": {
+      "unitType": "mercenaries",
+      "discipline": 9,
+      "training": "Treinada",
+      "abilities": {
+        "agility": 2,
+        "athletics": 3,
+        "awareness": 2,
+        "endurance": 3,
+        "fighting": 3,
+        "marksmanship": 2,
+        "warfare": 2,
+        "will": 2
+      },
+      "health": {
+        "value": 9,
+        "max": 9
+      },
+      "defense": 8,
+      "armorRating": 4,
+      "movement": 4,
+      "damage": 4,
+      "notes": "<p>Soldados pagos; custo extra em Riqueza por treinamento (Custo Poder +1, Disc. +3).</p>"
+    }
+  },
+  {
+    "name": "Navios de Guerra",
+    "type": "unit",
+    "system": {
+      "unitType": "warships",
+      "discipline": 6,
+      "training": "Treinada",
+      "abilities": {
+        "agility": 2,
+        "athletics": 2,
+        "awareness": 3,
+        "endurance": 2,
+        "fighting": 3,
+        "marksmanship": 3,
+        "warfare": 2,
+        "will": 2
+      },
+      "health": {
+        "value": 6,
+        "max": 6
+      },
+      "defense": 8,
+      "armorRating": 5,
+      "movement": 6,
+      "damage": 4,
+      "notes": "<p>5 naus de combate; transporta outra unidade e permite ordens do comandante (Custo Poder +7, exige Costa/Rio/Lago).</p>"
+    }
+  },
+  {
+    "name": "Plebeus Recrutados",
+    "type": "unit",
+    "system": {
+      "unitType": "levies",
+      "discipline": 12,
+      "training": "Treinada",
+      "abilities": {
+        "agility": 2,
+        "athletics": 2,
+        "awareness": 3,
+        "endurance": 2,
+        "fighting": 2,
+        "marksmanship": 2,
+        "warfare": 2,
+        "will": 2
+      },
+      "health": {
+        "value": 6,
+        "max": 6
+      },
+      "defense": 6,
+      "armorRating": 0,
+      "movement": 4,
+      "damage": 1,
+      "notes": "<p>Camponeses convocados; cada unidade reduz População em –2 (Custo Poder +0, Disc. +6).</p>"
+    }
+  },
+  {
+    "name": "Saqueadores",
+    "type": "unit",
+    "system": {
+      "unitType": "raiders",
+      "discipline": 9,
+      "training": "Treinada",
+      "abilities": {
+        "agility": 3,
+        "athletics": 2,
+        "awareness": 2,
+        "endurance": 3,
+        "fighting": 3,
+        "marksmanship": 2,
+        "warfare": 2,
+        "will": 2
+      },
+      "health": {
+        "value": 9,
+        "max": 9
+      },
+      "defense": 8,
+      "armorRating": 2,
+      "movement": 5,
+      "damage": 4,
+      "notes": "<p>Forças rápidas de pilhagem como homens de ferro e clãs (Custo Poder +3, Disc. +3).</p>"
     }
   }
 ]
