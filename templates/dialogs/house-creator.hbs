@@ -1,0 +1,336 @@
+<div class="got-hc-root">
+  <!-- Barra de Passos -->
+  <nav class="got-hc-steps" aria-label="{{localize 'GOT.HouseCreator.Title'}}">
+    <button type="button" class="got-hc-step-btn {{#if isStepRealm}}is-active{{/if}}" data-action="switchStep" data-step="realm">
+      <span class="got-hc-step-num">1</span>
+      <span>{{localize "GOT.HouseCreator.Steps.Realm"}}</span>
+    </button>
+    <button type="button" class="got-hc-step-btn {{#if isStepResources}}is-active{{/if}}" data-action="switchStep" data-step="resources">
+      <span class="got-hc-step-num">2</span>
+      <span>{{localize "GOT.HouseCreator.Steps.Resources"}}</span>
+    </button>
+    <button type="button" class="got-hc-step-btn {{#if isStepHistory}}is-active{{/if}}" data-action="switchStep" data-step="history">
+      <span class="got-hc-step-num">3</span>
+      <span>{{localize "GOT.HouseCreator.Steps.History"}}</span>
+    </button>
+    <button type="button" class="got-hc-step-btn {{#if isStepHoldings}}is-active{{/if}}" data-action="switchStep" data-step="holdings">
+      <span class="got-hc-step-num">4</span>
+      <span>{{localize "GOT.HouseCreator.Steps.Holdings"}}</span>
+    </button>
+    <button type="button" class="got-hc-randomize-all" data-action="randomizeAll" title="{{localize 'GOT.HouseCreator.RandomizeAll'}}">
+      <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+      <span>{{localize "GOT.HouseCreator.RandomizeAll"}}</span>
+    </button>
+  </nav>
+
+  {{#if isResetting}}
+    <div class="got-hc-reset-banner">
+      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+      <span>{{localize "GOT.HouseCreator.ResetBanner"}}</span>
+    </div>
+  {{/if}}
+
+  <!-- Conteúdo do Passo Ativo -->
+  <div class="got-hc-body">
+    {{#if isStepRealm}}
+      <section class="got-hc-panel">
+        <h3>{{localize "GOT.HouseCreator.Step1Heading"}}</h3>
+        <div class="got-hc-grid-2">
+          <label class="got-hc-field">
+            <span>{{localize "GOT.HouseCreator.HouseMode"}}</span>
+            <select name="mode">
+              <option value="normal" {{#unless isMinor}}selected{{/unless}}>{{localize "GOT.HouseCreator.ModeNormal"}}</option>
+              <option value="minor" {{#if isMinor}}selected{{/if}}>{{localize "GOT.HouseCreator.ModeMinor"}}</option>
+            </select>
+          </label>
+
+          {{#if isMinor}}
+            <label class="got-hc-field">
+              <span>{{localize "GOT.HouseCreator.LiegeHouseOptional"}}</span>
+              <select name="liegeHouseId">
+                <option value="">— {{localize "GOT.HouseCreator.NoLiegeHouse"}} —</option>
+                {{#each houseActors}}
+                  <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+                {{/each}}
+              </select>
+            </label>
+          {{/if}}
+        </div>
+
+        <div class="got-hc-realm-row">
+          <label class="got-hc-field got-hc-grow">
+            <span>{{localize "GOT.HouseCreator.SelectRealm"}}</span>
+            <select name="realmKey">
+              {{#each realms}}
+                <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}} ({{rollRange}})</option>
+              {{/each}}
+            </select>
+          </label>
+          <button type="button" class="got-hc-btn" data-action="rollRealm">
+            <i class="fa-solid fa-dice-d6" aria-hidden="true"></i>
+            <span>{{localize "GOT.HouseCreator.RollRealm"}}</span>
+          </button>
+        </div>
+
+        {{#if state.realmRoll}}
+          <p class="got-hc-hint">{{localize "GOT.HouseCreator.RealmRollResult"}}: <strong>{{state.realmRoll}}</strong></p>
+        {{/if}}
+
+        <label class="got-hc-field">
+          <span>{{localize "GOT.Sheets.House.Liege"}}</span>
+          <input type="text" name="liege" value="{{state.liege}}" />
+        </label>
+
+        <div class="got-hc-realm-mods">
+          <h4>{{localize "GOT.HouseCreator.RealmModifiersTitle"}}</h4>
+          <div class="got-hc-chips">
+            {{#each resources}}
+              <span class="got-hc-chip">{{label}}: <strong>{{realmModFmt}}</strong></span>
+            {{/each}}
+          </div>
+        </div>
+      </section>
+    {{/if}}
+
+    {{#if isStepResources}}
+      <section class="got-hc-panel">
+        <div class="got-hc-panel-head">
+          <h3>{{localize "GOT.HouseCreator.Step2Heading"}} ({{diceLabel}})</h3>
+          <div class="got-hc-head-actions">
+            <button type="button" class="got-hc-btn" data-action="rollAllResources">
+              <i class="fa-solid fa-dice-d6" aria-hidden="true"></i>
+              <span>{{localize "GOT.HouseCreator.RollAllResources"}} ({{diceLabel}})</span>
+            </button>
+            <button type="button" class="got-hc-btn got-hc-btn-subtle" data-action="clearPlayerRolls">
+              <span>{{localize "GOT.HouseCreator.ClearPlayerRolls"}}</span>
+            </button>
+          </div>
+        </div>
+
+        <table class="got-hc-table">
+          <thead>
+            <tr>
+              <th>{{localize "GOT.Sheets.House.Resource"}}</th>
+              <th>{{diceLabel}}</th>
+              <th>{{localize "GOT.HouseCreator.RealmModCol"}}</th>
+              <th>{{localize "GOT.HouseCreator.PlayerModCol"}}</th>
+              <th>{{localize "GOT.HouseCreator.EventModCol"}}</th>
+              <th>{{localize "GOT.Sheets.House.Total"}}</th>
+              <th>{{localize "GOT.HouseCreator.RatingCol"}}</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each resources}}
+              <tr>
+                <td><strong>{{label}}</strong></td>
+                <td class="got-hc-num">{{raw}}</td>
+                <td class="got-hc-num">{{realmModFmt}}</td>
+                <td class="got-hc-num">
+                  {{playerModFmt}}
+                  <button
+                    type="button"
+                    class="got-hc-mini-btn"
+                    data-action="addPlayerRoll"
+                    data-resource="{{key}}"
+                    {{#unless canAddPlayerRoll}}disabled{{/unless}}
+                    title="{{localize 'GOT.HouseCreator.AddPlayerRollHint'}}"
+                  >+1d6 ({{playerCount}}/2)</button>
+                </td>
+                <td class="got-hc-num">{{eventModFmt}}</td>
+                <td class="got-hc-num"><strong>{{finalTotal}}</strong></td>
+                <td class="got-hc-rating">{{ratingLabel}}</td>
+                <td>
+                  <button
+                    type="button"
+                    class="got-hc-mini-btn"
+                    data-action="rollSingleResource"
+                    data-resource="{{key}}"
+                    title="{{localize 'GOT.UI.Roll'}}"
+                  ><i class="fa-solid fa-dice-d6" aria-hidden="true"></i></button>
+                </td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+        <p class="got-hc-hint">{{localize "GOT.HouseCreator.MaxLordStatusLabel"}}: <strong>{{maxLordStatus}}</strong></p>
+      </section>
+    {{/if}}
+
+    {{#if isStepHistory}}
+      <section class="got-hc-panel">
+        <h3>{{localize "GOT.HouseCreator.Step3Heading"}}</h3>
+        <div class="got-hc-realm-row">
+          <label class="got-hc-field got-hc-grow">
+            <span>{{localize "GOT.HouseCreator.Founding"}}</span>
+            <select name="foundingKey">
+              {{#each foundings}}
+                <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}} — {{era}} ({{eventFormula}})</option>
+              {{/each}}
+            </select>
+          </label>
+          <button type="button" class="got-hc-btn" data-action="rollFounding">
+            <i class="fa-solid fa-dice-d6" aria-hidden="true"></i>
+            <span>{{localize "GOT.HouseCreator.RollFounding"}}</span>
+          </button>
+          <button type="button" class="got-hc-btn" data-action="rollEvents">
+            <i class="fa-solid fa-scroll" aria-hidden="true"></i>
+            <span>{{localize "GOT.HouseCreator.RollEvents"}}</span>
+          </button>
+        </div>
+
+        {{#if events.length}}
+          <ul class="got-hc-events-list">
+            {{#each events}}
+              <li class="got-hc-event-card {{#if isOrigin}}is-origin{{/if}}">
+                <div class="got-hc-event-head">
+                  <strong>{{name}}</strong>
+                  {{#if isOrigin}}
+                    <span class="got-hc-badge">{{localize "GOT.HouseCreator.OriginBadge"}}</span>
+                  {{/if}}
+                  <span class="got-hc-event-roll">3d6: {{roll}}</span>
+                </div>
+                <p class="got-hc-event-mods"><strong>{{modsSummary}}</strong></p>
+                <p class="got-hc-event-desc">{{desc}}</p>
+                {{#if isOrigin}}
+                  <p class="got-hc-event-origin"><em>{{originText}}</em></p>
+                {{/if}}
+              </li>
+            {{/each}}
+          </ul>
+        {{else}}
+          <p class="got-hc-empty">{{localize "GOT.HouseCreator.NoEventsYet"}}</p>
+        {{/if}}
+      </section>
+    {{/if}}
+
+    {{#if isStepHoldings}}
+      <section class="got-hc-panel">
+        <h3>{{localize "GOT.HouseCreator.Step4Heading"}}</h3>
+
+        <!-- Identidade -->
+        <div class="got-hc-identity-box">
+          <div class="got-hc-realm-row">
+            <label class="got-hc-field got-hc-grow">
+              <span>{{localize "GOT.Sheets.House.Name"}}</span>
+              <input type="text" name="houseName" value="{{state.name}}" />
+            </label>
+            <button type="button" class="got-hc-btn got-hc-btn-subtle" data-action="randomName">
+              <i class="fa-solid fa-shuffle" aria-hidden="true"></i>
+              <span>{{localize "GOT.HouseCreator.RandomName"}}</span>
+            </button>
+          </div>
+          <div class="got-hc-realm-row">
+            <label class="got-hc-field got-hc-grow">
+              <span>{{localize "GOT.Sheets.House.Motto"}}</span>
+              <textarea name="motto" rows="2">{{state.motto}}</textarea>
+            </label>
+            <button type="button" class="got-hc-btn got-hc-btn-subtle" data-action="randomMotto">
+              <i class="fa-solid fa-shuffle" aria-hidden="true"></i>
+              <span>{{localize "GOT.HouseCreator.RandomMotto"}}</span>
+            </button>
+          </div>
+          <label class="got-hc-checkbox">
+            <input type="checkbox" name="generateHeraldry" {{#if state.generateHeraldry}}checked{{/if}} />
+            <span>{{localize "GOT.HouseCreator.GenerateHeraldry"}}</span>
+          </label>
+        </div>
+
+        <!-- Orçamento de Pontos -->
+        <div class="got-hc-chips got-hc-budget">
+          {{#each resources}}
+            <span class="got-hc-chip {{#if isOverBudget}}is-over{{/if}}">
+              {{label}}: <strong>{{allocated}}/{{finalTotal}}</strong>
+            </span>
+          {{/each}}
+        </div>
+
+        <!-- Adição rápida de Posses -->
+        <div class="got-hc-holdings-builder">
+          <div class="got-hc-holding-picker">
+            <label>{{localize "GOT.HouseResources.defense"}}</label>
+            <select name="selectedDefense">
+              {{#each defenseOptions}}
+                <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}} ({{investment}})</option>
+              {{/each}}
+            </select>
+            <button type="button" class="got-hc-mini-btn" data-action="addHolding" data-category="defense">+</button>
+          </div>
+
+          <div class="got-hc-holding-picker">
+            <label>{{localize "GOT.HouseResources.influence"}}</label>
+            <select name="selectedInfluence">
+              {{#each influenceOptions}}
+                <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}} ({{investment}})</option>
+              {{/each}}
+            </select>
+            <button type="button" class="got-hc-mini-btn" data-action="addHolding" data-category="influence">+</button>
+          </div>
+
+          <div class="got-hc-holding-picker is-wide">
+            <label>{{localize "GOT.HouseResources.lands"}}</label>
+            <select name="selectedTerrain">
+              {{#each allowedTerrains}}
+                <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}} ({{investment}})</option>
+              {{/each}}
+            </select>
+            <select name="selectedFeature">
+              <option value="">— {{localize "GOT.HouseCreator.NoFeature"}} —</option>
+              {{#each allowedFeatures}}
+                <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}} (+{{investment}})</option>
+              {{/each}}
+            </select>
+            <button type="button" class="got-hc-mini-btn" data-action="addHolding" data-category="lands">+</button>
+          </div>
+
+          <div class="got-hc-holding-picker">
+            <label>{{localize "GOT.HouseResources.power"}}</label>
+            <select name="selectedPower">
+              {{#each powerOptions}}
+                <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}} ({{investment}})</option>
+              {{/each}}
+            </select>
+            <button type="button" class="got-hc-mini-btn" data-action="addHolding" data-category="power">+</button>
+          </div>
+
+          <div class="got-hc-holding-picker">
+            <label>{{localize "GOT.HouseResources.wealth"}}</label>
+            <select name="selectedWealth">
+              {{#each wealthOptions}}
+                <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}} ({{investment}})</option>
+              {{/each}}
+            </select>
+            <button type="button" class="got-hc-mini-btn" data-action="addHolding" data-category="wealth">+</button>
+          </div>
+        </div>
+
+        {{#if holdings.length}}
+          <ul class="got-hc-holdings-list">
+            {{#each holdings}}
+              <li class="got-hc-holding-row">
+                <span class="got-hc-badge">{{resourceLabel}}</span>
+                <strong>{{name}}</strong>
+                <span class="got-hc-holding-cost">({{investment}})</span>
+                <button type="button" class="got-hc-mini-btn" data-action="removeHolding" data-index="{{index}}">×</button>
+              </li>
+            {{/each}}
+          </ul>
+        {{else}}
+          <p class="got-hc-empty">{{localize "GOT.HouseCreator.NoHoldingsYet"}}</p>
+        {{/if}}
+      </section>
+    {{/if}}
+  </div>
+
+  <!-- Rodapé -->
+  <footer class="got-hc-footer">
+    <button type="button" class="got-hc-apply-btn" data-action="applyHouse">
+      <i class="fa-solid fa-check" aria-hidden="true"></i>
+      {{#if hasActor}}
+        <span>{{localize "GOT.HouseCreator.ApplyToHouse"}}</span>
+      {{else}}
+        <span>{{localize "GOT.HouseCreator.CreateHouse"}}</span>
+      {{/if}}
+    </button>
+  </footer>
+</div>

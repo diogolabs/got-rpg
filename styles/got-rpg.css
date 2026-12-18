@@ -557,3 +557,91 @@
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 0.55rem;
 }
+
+
+/* House Fortune Chat Card */
+.got-fortune-card .got-fortune-roller {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  opacity: 0.85;
+  margin-bottom: 4px;
+}
+
+.got-fortune-card .got-fortune-mod-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0;
+}
+
+.got-fortune-card .got-fortune-mod-pill {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.08);
+  font-size: 0.75rem;
+}
+
+.got-fortune-card .got-fortune-extra-rolls {
+  margin: 4px 0;
+  padding: 4px 6px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.06);
+  font-size: 0.78rem;
+}
+
+.got-fortune-card .got-fortune-extra-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.got-fortune-card .got-fortune-outcome {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  border-left: 4px solid #8c6a22;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.got-fortune-card .got-fortune-outcome.negative-severe {
+  border-left-color: #8f1111;
+  background: rgba(143, 17, 17, 0.14);
+}
+
+.got-fortune-card .got-fortune-outcome.negative-major {
+  border-left-color: #b8381c;
+  background: rgba(184, 56, 28, 0.12);
+}
+
+.got-fortune-card .got-fortune-outcome.negative-minor {
+  border-left-color: #c77b1f;
+  background: rgba(199, 123, 31, 0.12);
+}
+
+.got-fortune-card .got-fortune-outcome.positive-minor {
+  border-left-color: #2f7d42;
+  background: rgba(47, 125, 66, 0.12);
+}
+
+.got-fortune-card .got-fortune-outcome.positive-major {
+  border-left-color: #1f6f8b;
+  background: rgba(31, 111, 139, 0.13);
+}
+
+.got-fortune-card .got-fortune-outcome.positive-severe {
+  border-left-color: #c89b3c;
+  background: rgba(200, 155, 60, 0.18);
+}
+
+.got-fortune-card .got-fortune-outcome-name {
+  display: block;
+  font-size: 0.98rem;
+  margin-bottom: 4px;
+}
+
+.got-fortune-card .got-fortune-desc,
+.got-fortune-card .got-fortune-effect {
+  margin: 3px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}

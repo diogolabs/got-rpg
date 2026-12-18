@@ -30,6 +30,10 @@
       "HeraldryDirectory": {
         "Name": "House Coat of Arms Folder",
         "Hint": "Foundry server directory where generated House Coat of Arms PNGs are uploaded. Leave blank to use worlds/<world>/got-heraldry."
+      },
+      "AllowHouseReset": {
+        "Name": "Allow Resetting House Sheets",
+        "Hint": "When enabled by the GM, unlocks the House Creator Wizard and Initial Resource Roller on already-edited House sheets so they can be rebuilt from scratch."
       }
     },
     "UI": {
@@ -189,6 +193,9 @@
         "RetainersAndVassals": "Retainers, Servants & Banner Houses",
         "Heirs": "Heirs",
         "Members": "House Members",
+        "MemberRole": "House Role",
+        "SelectRole": "Select role",
+        "OnlyOneLordWarning": "A Lord / Lady of the House is already assigned. Change or clear the current Lord before assigning another.",
         "NoMembers": "No characters linked yet. Select this House on a character sheet.",
         "Events": "Historical Events",
         "RollFortune": "Roll House Fortune"
@@ -393,11 +400,22 @@
       "wealth": "Wealth"
     },
     "HouseRoles": {
-      "head": "Head of House",
-      "steward": "Steward",
+      "head": "Lord / Lady of the House",
+      "consort": "Consort (Lady / Spouse)",
       "heir": "Heir",
-      "family": "Family",
-      "retainer": "Retainer",
+      "family": "Family Member",
+      "ward": "Ward",
+      "maester": "Maester",
+      "septon": "Septon / Septa",
+      "castellan": "Castellan",
+      "masterAtArms": "Master-at-Arms",
+      "steward": "Steward",
+      "masterOfHorse": "Master of Horse",
+      "masterOfHunt": "Master of the Hunt",
+      "kennelmaster": "Kennelmaster",
+      "swornSword": "Sworn Sword / Household Knight",
+      "courtier": "Courtier / Advisor",
+      "retainer": "Guard / Squire",
       "servant": "Servant"
     },
     "UnitTypes": {
@@ -599,6 +617,412 @@
         "murrey": "Murrey (Mulberry)",
         "sanguine": "Sanguine (Blood Red)",
         "tenné": "Tenné (Tawny/Orange)"
+      }
+    },
+    "HouseRealms": {
+      "kingsLanding": {
+        "Name": "King's Landing",
+        "Liege": "Robert Baratheon, King of the Seven Kingdoms"
+      },
+      "dragonstone": {
+        "Name": "Dragonstone",
+        "Liege": "Stannis Baratheon, Lord of Dragonstone"
+      },
+      "north": {
+        "Name": "The North",
+        "Liege": "Eddard Stark, Lord of Winterfell, Warden of the North"
+      },
+      "ironIslands": {
+        "Name": "The Iron Islands",
+        "Liege": "Balon Greyjoy, Lord Reaper of Pyke"
+      },
+      "riverlands": {
+        "Name": "The Riverlands",
+        "Liege": "Hoster Tully, Lord of Riverrun"
+      },
+      "mountainsOfTheMoon": {
+        "Name": "The Mountains of the Moon",
+        "Liege": "Jon Arryn, Lord of the Eyrie, Warden of the East"
+      },
+      "westerlands": {
+        "Name": "The Westerlands",
+        "Liege": "Tywin Lannister, Lord of Casterly Rock, Warden of the West"
+      },
+      "reach": {
+        "Name": "The Reach",
+        "Liege": "Mace Tyrell, Lord of Highgarden, Warden of the South"
+      },
+      "stormlands": {
+        "Name": "The Stormlands",
+        "Liege": "Renly Baratheon, Lord of Storm's End"
+      },
+      "dorne": {
+        "Name": "Dorne",
+        "Liege": "Doran Nymeros Martell, Lord of Sunspear"
+      }
+    },
+    "HouseFoundings": {
+      "ancient": {
+        "Name": "Ancient",
+        "Era": "Age of Heroes"
+      },
+      "veryOld": {
+        "Name": "Very Old",
+        "Era": "Andal Invasion"
+      },
+      "old": {
+        "Name": "Old",
+        "Era": "Rhoynar Invasion"
+      },
+      "traditional": {
+        "Name": "Traditional",
+        "Era": "Aegon's Conquest"
+      },
+      "recent": {
+        "Name": "Recent",
+        "Era": "Blackfyre Rebellion"
+      },
+      "new": {
+        "Name": "New",
+        "Era": "Robert's Rebellion"
+      }
+    },
+    "HouseEvents": {
+      "doom": {
+        "Name": "Doom",
+        "Description": "A terrible series of misfortunes, disasters, and tragedies nearly destroyed your family.",
+        "Origin": "Your family clawed its way up from the ashes of a destroyed house, perhaps as loyal servants or commoners claiming the old lord's holdings."
+      },
+      "defeat": {
+        "Name": "Defeat",
+        "Description": "Your family fought in a war or smaller conflict and lost, sacrificing status, resources, and influence.",
+        "Origin": "Your family may have been absorbed by another house and forced into marriage with a lesser branch."
+      },
+      "catastrophe": {
+        "Name": "Catastrophe",
+        "Description": "A natural disaster such as plague, blight, or severe drought struck your lands.",
+        "Origin": "Your family gained its position replacing former lords wiped out in the catastrophe, or as a cadet branch inheriting the holdings."
+      },
+      "madness": {
+        "Name": "Madness",
+        "Description": "An individual in leadership suffered from insanity, yielding unpredictable results (+6 – 2d6 to all resources).",
+        "Origin": "Your family was raised to nobility by a mad lord or king."
+      },
+      "invasion": {
+        "Name": "Invasion/Revolt",
+        "Description": "A period of collapse brought by outside raiders (ironborn, clans, wildlings, rivals) or peasant revolt.",
+        "Origin": "Your house was born from this struggle and rose to power because of it."
+      },
+      "scandal": {
+        "Name": "Scandal",
+        "Description": "Your family became entangled in a lasting scandal (bastardy, incest, failed conspiracy).",
+        "Origin": "Your family was created as a means to cover up the crime."
+      },
+      "treachery": {
+        "Name": "Treachery",
+        "Description": "Your house suffered or committed an act of betrayal that stained the family name.",
+        "Origin": "Your house gained its lands through a wicked act, possibly betraying another lord or noble."
+      },
+      "decline": {
+        "Name": "Decline",
+        "Description": "Through poor marriage, bad trade, or tragic losses, your house entered a period of decline.",
+        "Origin": "Originated from a poor marriage or a senior branch rising and leaving the holdings to a cadet branch."
+      },
+      "infrastructure": {
+        "Name": "Infrastructure",
+        "Description": "A period of peace, prosperity, growth, and expansion (+1d6 to two different resources).",
+        "Origin": "Your house was founded during a period of expansion under your liege or king."
+      },
+      "ascension": {
+        "Name": "Ascension",
+        "Description": "An advantageous marriage, great service to a liege, or battlefield heroism improved the house's standing.",
+        "Origin": "Your house rose from common stock through marriage or a great deed."
+      },
+      "favor": {
+        "Name": "Favor",
+        "Description": "Your family gained the good graces of the king, liege lord, the Faith, or another mighty institution.",
+        "Origin": "The king likely raised your family directly to nobility."
+      },
+      "victory": {
+        "Name": "Victory",
+        "Description": "Your family won a major victory over its foes, increasing renown and military might.",
+        "Origin": "The victory was so great that your family was elevated to nobility."
+      },
+      "villain": {
+        "Name": "Villain",
+        "Description": "Your family produced a figure of unspeakable cruelty whose name is still whispered in dread.",
+        "Origin": "The villain seized position through wickedness, perhaps murdering a rival and claiming their lands."
+      },
+      "glory": {
+        "Name": "Glory",
+        "Description": "A military victory, personal feat, or heroic act by a past figure elevated the house.",
+        "Origin": "Your house was formed as a reward for the great deeds of its founder."
+      },
+      "conquest": {
+        "Name": "Conquest",
+        "Description": "Your family defeated a foe and annexed their lands, while dealing with lingering old loyalties.",
+        "Origin": "You acquired your position by defeating another lord or landed knight."
+      },
+      "boon": {
+        "Name": "Boon",
+        "Description": "A remarkable windfall — advantageous marriage, royal gift, or newly discovered resource — propelled the house to fame.",
+        "Origin": "You gained your lands by winning a tourney or accomplishing a great feat."
+      }
+    },
+    "HouseHoldings": {
+      "tower": "Tower",
+      "hall": "Hall",
+      "smallCastle": "Small Castle",
+      "castle": "Castle",
+      "superiorCastle": "Superior Castle",
+      "firstHeir": "Firstborn Heir (Max –1)",
+      "secondHeir": "Second Son / Eldest Daughter (Max –2)",
+      "otherHeir": "Other Heir (Max –3)",
+      "bannerHouseFirst": "Banner House (1st)",
+      "bannerHouseSecond": "Banner House (2nd)",
+      "bannerHouseExtra": "Banner House (Additional)",
+      "greenGarrison": "Green Garrison",
+      "trainedGarrison": "Trained Garrison",
+      "trainedInfantry": "Trained Infantry",
+      "trainedArchers": "Trained Archers",
+      "trainedCavalry": "Trained Cavalry",
+      "greenWarships": "Green Warships",
+      "greenLevies": "Green Peasant Levies",
+      "artisan": "Artisan",
+      "godswood": "Godswood",
+      "guild": "Guilds",
+      "maester": "Maester",
+      "marketplace": "Marketplace",
+      "mine": "Mine",
+      "port": "Port",
+      "sept": "Sept",
+      "terrain": {
+        "wetland": "Wetland",
+        "plains": "Plains",
+        "hills": "Hills",
+        "mountains": "Mountains"
+      },
+      "feature": {
+        "stream": "Stream",
+        "river": "River",
+        "smallLake": "Small Lake",
+        "largeLake": "Large Lake",
+        "hamlet": "Hamlet",
+        "smallTown": "Small Town",
+        "largeTown": "Large Town",
+        "smallCity": "Small City",
+        "largeCity": "Large City",
+        "coast": "Coast",
+        "road": "Road",
+        "lightForest": "Light Woods",
+        "denseForest": "Dense Woods",
+        "island": "Island",
+        "pasture": "Grassland",
+        "ruin": "Ruin"
+      }
+    },
+    "HouseRatings": {
+      "defense": {
+        "t0": "Desolate and unfortified land",
+        "t1": "Sparse cultivation; small hold or 1–2 roads",
+        "t2": "Some cultivation; holdfast or minor structure",
+        "t3": "Defensible; fortified town or castle",
+        "t4": "Good defenses; castle and fortified points",
+        "t5": "Excellent defenses combined with terrain",
+        "t6": "Extraordinary defenses; very costly to assault",
+        "t7": "Among the greatest defenses in the world"
+      },
+      "influence": {
+        "t0": "Name erased from all records",
+        "t1": "Max Status 2 — Minor landed knight",
+        "t2": "Max Status 3 — Major landed knight",
+        "t3": "Max Status 4 — Minor house of little note",
+        "t4": "Max Status 4 — Minor house",
+        "t5": "Max Status 5 — Powerful minor house",
+        "t6": "Max Status 6 — Major house",
+        "t7": "Max Status 7+ — Great House"
+      },
+      "law": {
+        "t0": "Lawless wilds",
+        "t1": "Bandits and raiders operate freely",
+        "t2": "Crime plagues the outskirts",
+        "t3": "Crime is common but under control",
+        "t4": "Firm control; crime is uncommon",
+        "t5": "Crime is rare",
+        "t6": "Almost no crime",
+        "t7": "No crime in your lands"
+      },
+      "power": {
+        "t0": "No military power or troops",
+        "t1": "Personal guard and a few levies at most",
+        "t2": "Small force of mostly common soldiers",
+        "t3": "Modest force with some trained troops",
+        "t4": "Trained force; possibly 1 banner house",
+        "t5": "Large varied force; several banner houses",
+        "t6": "Immense army with many sworn houses",
+        "t7": "Might of most of the Seven Kingdoms"
+      },
+      "population": {
+        "t0": "Empty; no one lives under your rule",
+        "t1": "Sparse population in tiny hamlets",
+        "t2": "Small population (no community above small town)",
+        "t3": "Typical population in farms and villages",
+        "t4": "Modest population (1+ town and villages)",
+        "t5": "Large population",
+        "t6": "Immense population",
+        "t7": "Nearly everyone in Westeros"
+      },
+      "wealth": {
+        "t0": "Destitute — not a single coin",
+        "t1": "Impoverished — struggling to survive",
+        "t2": "Poor — sustains itself without luxury",
+        "t3": "Common — gets by",
+        "t4": "Prosperous — lives according to station",
+        "t5": "Affluent — lives comfortably",
+        "t6": "Rich — lacks for nothing",
+        "t7": "Decadent — seventy-seven-course feasts"
+      },
+      "lands": {
+        "t0": "Landless",
+        "t1": "Tiny holding (at most a single small town)",
+        "t2": "Small stretch of land or small island",
+        "t3": "Modest territory or medium island",
+        "t4": "Area with several landmarks or islands",
+        "t5": "Large area spanning a vast distance",
+        "t6": "Immense portion of Westeros",
+        "t7": "Most or all of the Seven Kingdoms"
+      }
+    },
+    "HouseFortune": {
+      "DialogTitle": "House Fortune",
+      "CardTitle": "House Fortune",
+      "Roller": "Steward / Roller",
+      "HouseMaxStatus": "House Max Status",
+      "StatusPool": "Status Pool (Dice)",
+      "StewardshipBonus": "Stewardship Bonus (+B)",
+      "BannerHouseDice": "Banner House Dice (+D)",
+      "InfluenceSpend": "Spend Influence (5 pts = +1d6)",
+      "ExtraMod": "Extra Modifier",
+      "AutomaticModifiers": "Automatic Modifiers",
+      "HoldingsMod": "Holdings",
+      "ManualMod": "Sheet Manual",
+      "HoldingDice": "Holding Dice",
+      "InfluenceSpentLabel": "Influence Spent ({spent} pts)",
+      "SkipAndGain": "Skip Roll (+1 Resource)",
+      "SkipResourceLabel": "If skipping the roll this month, +1 to:",
+      "SkippedTitle": "House Fortune Skipped",
+      "SkippedDesc": "The house chose not to roll House Fortune this month and gained +1 to",
+      "TableRef": "Table 6-18",
+      "Outcomes": {
+        "disaster": {
+          "Name": "Disaster",
+          "Description": "An event of catastrophic proportions — plague, the wrath of a lord or king, disgrace of an ally, or widespread lawlessness.",
+          "Effect": "Effect (Ch. 11): Reduces 1 house resource by 1–6 points, or 2 resources by 1–3 points each."
+        },
+        "bane": {
+          "Name": "Bane",
+          "Description": "A significant setback — bandits, bad weather, crop blight, desertion, or a crime wave.",
+          "Effect": "Effect (Ch. 11): Reduces 1 resource by 1–3 points, or 2 resources by 1 point each."
+        },
+        "decline": {
+          "Name": "Decline",
+          "Description": "A minor downturn in the house's fortune, such as lost lands, weakened defenses, or the onset of illness.",
+          "Effect": "Effect (Ch. 11): Reduces 1 house resource by 1 point."
+        },
+        "growth": {
+          "Name": "Growth",
+          "Description": "Steady improvement of a resource, such as new lands, population boom, or economic upturn.",
+          "Effect": "Effect (Ch. 11): Increases 1 house resource by 1 point."
+        },
+        "blessing": {
+          "Name": "Blessing",
+          "Description": "A minor positive event — useful alliances, an invitation to a major tourney, or a visit from a powerful lord.",
+          "Effect": "Effect (Ch. 11): Increases 1 resource by 1–3 points, or 2 resources by 1 point each."
+        },
+        "boon": {
+          "Name": "Boon",
+          "Description": "A major windfall — royal or lordly favor, unexpected financial reward, strong alliance, or lucrative marriage.",
+          "Effect": "Effect (Ch. 11): Increases 1 house resource by 1–6 points, or 2 resources by 1–3 points each."
+        }
+      }
+    },
+    "HouseCreator": {
+      "Title": "House Creator Wizard",
+      "OpenWizard": "Create House",
+      "OpenWizardHint": "Open the Automated House Creation Wizard (Ch. 6)",
+      "MinorHouseBtn": "Minor House",
+      "RollResourcesBtn": "Roll",
+      "RollResourcesTitle": "Roll House Resources",
+      "RollResourcesHint": "Choose the Realm (or roll 3d6) and House type to generate the 7 starting resources.",
+      "LockedTooltip": "Sheet already edited. Ask the GM to enable 'Allow Resetting House Sheets' in System Settings.",
+      "LockedWarning": "This House sheet has already been edited. The GM must enable 'Allow Resetting House Sheets' in System Settings to rebuild it.",
+      "ResetBanner": "Reset mode enabled (by GM): applying will replace the current resources, holdings, and events on this House.",
+      "Steps": {
+        "Realm": "Realm",
+        "Resources": "Resources",
+        "History": "History",
+        "Holdings": "Holdings & Motto"
+      },
+      "Step1Heading": "Step 1: Realm and House Type",
+      "Step2Heading": "Step 2: Starting Resources",
+      "Step3Heading": "Step 3: Founding and Historical Events",
+      "Step4Heading": "Step 4: Holdings, Name, Motto, and Arms",
+      "HouseMode": "House Type",
+      "ModeNormal": "Noble House (7d6 per resource)",
+      "ModeMinor": "Minor / Banner House (5d6 per resource)",
+      "LiegeHouseOptional": "Liege House (optional)",
+      "NoLiegeHouse": "None (use Realm's overlord)",
+      "SelectRealm": "Realm of Westeros (Table 6-1)",
+      "AskRealm": "Which of the Seven Kingdoms is the House in?",
+      "RandomRealm3d6": "Random (Roll 3d6 — Table 6-1)",
+      "RollRealm": "Roll Realm (3d6)",
+      "RealmRollResult": "3d6 roll result",
+      "RealmModifiersTitle": "Realm Modifiers (Table 6-2)",
+      "RollAllResources": "Roll All",
+      "ClearPlayerRolls": "Clear +1d6",
+      "RealmModCol": "Realm",
+      "PlayerModCol": "Players",
+      "EventModCol": "Events",
+      "RatingCol": "Tier / Description",
+      "AddPlayerRollHint": "Add +1d6 from a player (maximum 2 extra rolls per resource)",
+      "MaxLordStatusLabel": "Lord's Maximum Status (Table 6-5)",
+      "Founding": "Founding (Table 6-3)",
+      "RollFounding": "Roll Founding (1d6)",
+      "RollEvents": "Roll Events (3d6)",
+      "OriginBadge": "Origin",
+      "OriginLabel": "House Origin",
+      "NoEventsYet": "Click 'Roll Events (3d6)' to generate the House's history.",
+      "NoFeature": "No feature (Barren)",
+      "NoHoldingsYet": "No holdings added yet (optional — you can also add them later on the sheet).",
+      "RandomName": "Random Name",
+      "RandomMotto": "Random Motto",
+      "RandomizeAll": "Generate All",
+      "GenerateHeraldry": "Automatically generate random Coat of Arms (Armoria)",
+      "ApplyToHouse": "Apply to House Sheet",
+      "CreateHouse": "Create House",
+      "RollResourcesFirst": "Roll resources in Step 2 before applying to the House.",
+      "AppliedNotice": "House '{name}' configured successfully!",
+      "ResourcesRolledNotice": "Resources for '{name}' rolled for {realm}!",
+      "HousePrefix": "House",
+      "PlayerCount": "Players adding +1d6 (0 to 14)",
+      "MinorHouseTitle": "Generate Random Minor / Banner House",
+      "MinorHouseHint": "Creates a new Minor House (5d6 per resource) with historical events, motto, and procedural coat of arms.",
+      "GenerateMinorHouse": "Generate Minor House",
+      "OptionalName": "House Name (optional)",
+      "RandomNamePlaceholder": "Leave blank for a random name",
+      "LinkToLiegeLabel": "Link as Banner House of",
+      "MinorHouseCreated": "Minor House '{name}' created in {realm}!",
+      "SampleMottos": {
+        "1": "With courage and honesty",
+        "2": "Neither rash nor hesitant",
+        "3": "For the watchful",
+        "4": "Courage in the face of opposition",
+        "5": "Always prepared",
+        "6": "A cornered stag becomes a lion",
+        "7": "I fought and won",
+        "8": "Neither exultant nor sorrowful",
+        "9": "First and last in battle",
+        "10": "For fidelity and valor"
       }
     }
   }

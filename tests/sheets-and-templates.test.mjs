@@ -3,7 +3,11 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { normalizeCharacterSubmitData } from "../module/sheets/sheet-helpers.mjs";
+import {
+  normalizeCharacterSubmitData,
+  assignHouseMemberRole,
+  findRoleHolderId
+} from "../module/sheets/sheet-helpers.mjs";
 import { buildCoatOfArmsSvg, randomHeraldryConfig } from "../module/sheets/heraldry-svg.mjs";
 import { registerDiceSoNice, ROYAL_MARBLE_D6_LABELS } from "../module/rolls/dice-so-nice.mjs";
 
@@ -34,7 +38,12 @@ test("all expected Handlebars templates exist and are non-empty", () => {
     "templates/actors/mount-sheet.hbs",
     "templates/items/item-sheet.hbs",
     "templates/chat/roll-card.hbs",
-    "templates/dialogs/roll-dialog.hbs"
+    "templates/chat/fortune-card.hbs",
+    "templates/dialogs/roll-dialog.hbs",
+    "templates/dialogs/house-creator.hbs",
+    "templates/dialogs/house-fortune-dialog.hbs",
+    "templates/dialogs/minor-house-dialog.hbs",
+    "templates/dialogs/roll-resources-dialog.hbs"
   ];
   for (const rel of expected) {
     const content = readFileSync(resolve(ROOT, rel), "utf8");
@@ -175,11 +184,14 @@ test("character-sheet.hbs has createItem '+' buttons for all item sections", () 
   }
 });
 
-test("house-sheet.hbs has editCoatOfArms, labeled Base/Mod resources, members list, and createItem buttons", () => {
+test("house-sheet.hbs has editCoatOfArms, labeled Base/Mod resources, members list with role selector, and createItem buttons", () => {
   const content = readFileSync(resolve(ROOT, "templates/actors/house-sheet.hbs"), "utf8");
   assert.match(content, /data-action="editCoatOfArms"/);
   assert.match(content, /data-action="openMember"/);
+  assert.match(content, /class="got-house-members-list"/);
+  assert.match(content, /data-member-role-select/);
   assert.match(content, /GOT\.Sheets\.House\.Members/);
+  assert.match(content, /GOT\.Sheets\.House\.SelectRole/);
   assert.match(content, /GOT\.Sheets\.House\.Base/);
   assert.match(content, /GOT\.Sheets\.House\.Mod/);
   for (const type of ["holding", "event"]) {
@@ -189,6 +201,55 @@ test("house-sheet.hbs has editCoatOfArms, labeled Base/Mod resources, members li
       `Missing createItem button for ${type} in house-sheet.hbs`
     );
   }
+});
+
+test("assignHouseMemberRole enforces only one Lord/Lady (head) per house and allows reassignment after clearing or leaving", () => {
+  const members = ["charA", "charB", "charC"];
+
+  // Assign Lord to charA
+  const r1 = assignHouseMemberRole({}, "charA", "head", members);
+  assert.equal(r1.ok, true);
+  assert.equal(r1.headId, "charA");
+  assert.equal(r1.memberRoles.charA, "head");
+
+  // Assign Maester to charB (non-unique)
+  const r2 = assignHouseMemberRole(r1.memberRoles, "charB", "maester", members);
+  assert.equal(r2.ok, true);
+  assert.equal(r2.headId, "charA");
+  assert.equal(r2.memberRoles.charB, "maester");
+
+  // Attempt to assign a second Lord to charC -> blocked
+  const r3 = assignHouseMemberRole(r2.memberRoles, "charC", "head", members);
+  assert.equal(r3.ok, false);
+  assert.equal(r3.reason, "uniqueRoleTaken");
+  assert.equal(r3.holderId, "charA");
+
+  // Reassigning same member as head is idempotent
+  const r4 = assignHouseMemberRole(r2.memberRoles, "charA", "head", members);
+  assert.equal(r4.ok, true);
+  assert.equal(r4.headId, "charA");
+
+  // Clear charA's role, then charC can become Lord
+  const r5 = assignHouseMemberRole(r2.memberRoles, "charA", "", members);
+  assert.equal(r5.ok, true);
+  assert.equal(r5.headId, null);
+  assert.equal("charA" in r5.memberRoles, false);
+
+  const r6 = assignHouseMemberRole(r5.memberRoles, "charC", "head", members);
+  assert.equal(r6.ok, true);
+  assert.equal(r6.headId, "charC");
+  assert.equal(findRoleHolderId(r6.memberRoles, "head", members), "charC");
+
+  // If charC leaves the house (no longer in validMemberIds), charB can become Lord
+  const r7 = assignHouseMemberRole(r6.memberRoles, "charB", "head", ["charA", "charB"]);
+  assert.equal(r7.ok, true);
+  assert.equal(r7.headId, "charB");
+  assert.equal("charC" in r7.memberRoles, false);
+
+  // Invalid role is rejected
+  const r8 = assignHouseMemberRole(r7.memberRoles, "charA", "unknownRole", ["charA", "charB"]);
+  assert.equal(r8.ok, false);
+  assert.equal(r8.reason, "invalidRole");
 });
 
 test("character-sheet.hbs uses 2-page Stitch folio tabs (front, back), trackers, and inline specialty editor", () => {

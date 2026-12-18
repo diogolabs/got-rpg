@@ -1,4 +1,9 @@
 import { GOT_CONFIG } from "../config.mjs";
+import {
+  getInfluenceMaxStatus,
+  getLawFortuneModifier,
+  getPopulationFortuneModifier
+} from "../house/house-rules.mjs";
 
 const fields = foundry.data.fields;
 
@@ -20,7 +25,10 @@ export class HouseDataModel extends foundry.abstract.TypeDataModel {
     return {
       campaign: new fields.StringField({ blank: true }),
       realm: new fields.StringField({ blank: true }),
+      realmKey: new fields.StringField({ blank: true }),
       liege: new fields.StringField({ blank: true }),
+      founding: new fields.StringField({ blank: true }),
+      houseCreated: new fields.BooleanField({ initial: false }),
       motto: new fields.StringField({ blank: true }),
       heraldry: new fields.StringField({ blank: true }),
       retainersNotes: new fields.StringField({ blank: true }),
@@ -34,6 +42,7 @@ export class HouseDataModel extends foundry.abstract.TypeDataModel {
         retainers: new fields.ArrayField(new fields.DocumentUUIDField()),
         servants: new fields.ArrayField(new fields.DocumentUUIDField())
       }),
+      memberRoles: new fields.ObjectField({ initial: {} }),
       units: new fields.ArrayField(new fields.DocumentUUIDField()),
       fortuneModifier: new fields.NumberField({ integer: true, initial: 0 }),
       notes: new fields.HTMLField({ blank: true })
@@ -54,5 +63,9 @@ export class HouseDataModel extends foundry.abstract.TypeDataModel {
       }
       res.total = Math.max(0, Number(res.base ?? 0) + Number(res.modifier ?? 0) + eventBonus + holdingBonus);
     }
+
+    this.maxLordStatus = getInfluenceMaxStatus(this.resources.influence?.total ?? 0);
+    this.lawFortuneModifier = getLawFortuneModifier(this.resources.law?.total ?? 0);
+    this.populationFortuneModifier = getPopulationFortuneModifier(this.resources.population?.total ?? 0);
   }
 }

@@ -1,0 +1,30 @@
+<form class="got-minor-house-dialog">
+  <p class="got-hc-hint">{{localize "GOT.HouseCreator.MinorHouseHint"}}</p>
+
+  <label class="got-hc-field">
+    <span>{{localize "GOT.HouseCreator.OptionalName"}}</span>
+    <input type="text" name="name" placeholder="{{localize 'GOT.HouseCreator.RandomNamePlaceholder'}}" />
+  </label>
+
+  <label class="got-hc-field">
+    <span>{{localize "GOT.HouseCreator.AskRealm"}}</span>
+    <select name="realmKey">
+      <option value="random">{{localize "GOT.HouseCreator.RandomRealm3d6"}}</option>
+      {{#each realms}}
+        <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+      {{/each}}
+    </select>
+  </label>
+
+  {{#if hasLiege}}
+    <label class="got-hc-checkbox">
+      <input type="checkbox" name="linkToLiege" checked />
+      <span>{{localize "GOT.HouseCreator.LinkToLiegeLabel"}}: <strong>{{liegeName}}</strong></span>
+    </label>
+  {{/if}}
+
+  <label class="got-hc-checkbox">
+    <input type="checkbox" name="generateHeraldry" checked />
+    <span>{{localize "GOT.HouseCreator.GenerateHeraldry"}}</span>
+  </label>
+</form>

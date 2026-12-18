@@ -1,0 +1,81 @@
+<form class="got-fortune-dialog">
+  <div class="got-fortune-section">
+    <div class="got-fortune-row">
+      <label>{{localize "GOT.HouseFortune.Roller"}}</label>
+      <select name="rollerId">
+        <option
+          value=""
+          data-status="{{maxStatus}}"
+          data-stewardship="0"
+          data-name=""
+        >{{localize "GOT.HouseFortune.HouseMaxStatus"}} ({{maxStatus}}D)</option>
+        {{#each members}}
+          <option
+            value="{{id}}"
+            data-status="{{statusRank}}"
+            data-stewardship="{{stewardshipRank}}"
+            data-name="{{name}}"
+            {{#if selected}}selected{{/if}}
+          >{{name}}{{#if roleLabel}} ({{roleLabel}}){{/if}} — {{statusRank}}D + {{stewardshipRank}}B</option>
+        {{/each}}
+      </select>
+    </div>
+
+    <div class="got-fortune-grid-2">
+      <label class="got-fortune-field">
+        <span>{{localize "GOT.HouseFortune.StatusPool"}}</span>
+        <input type="number" name="pool" value="{{pool}}" min="1" />
+      </label>
+      <label class="got-fortune-field">
+        <span>{{localize "GOT.HouseFortune.StewardshipBonus"}}</span>
+        <input type="number" name="bonusDice" value="{{bonusDice}}" min="0" />
+      </label>
+      <label class="got-fortune-field">
+        <span>{{localize "GOT.HouseFortune.BannerHouseDice"}}</span>
+        <input type="number" name="bannerHouseDice" value="{{bannerHouseDice}}" min="0" />
+      </label>
+      <label class="got-fortune-field">
+        <span>{{localize "GOT.UI.PenaltyDice"}}</span>
+        <input type="number" name="dicePenalty" value="0" min="0" />
+      </label>
+      <label class="got-fortune-field">
+        <span>{{localize "GOT.HouseFortune.InfluenceSpend"}}</span>
+        <input type="number" name="influenceSpend" value="0" min="0" max="{{maxInfluenceSpend}}" step="5" />
+      </label>
+      <label class="got-fortune-field">
+        <span>{{localize "GOT.HouseFortune.ExtraMod"}}</span>
+        <input type="number" name="extraModifier" value="0" />
+      </label>
+    </div>
+  </div>
+
+  <div class="got-fortune-breakdown-box">
+    <h4>{{localize "GOT.HouseFortune.AutomaticModifiers"}}</h4>
+    <div class="got-fortune-chips">
+      <span class="got-fortune-chip">{{localize "GOT.HouseResources.law"}}: <strong>{{lawMod}}</strong></span>
+      <span class="got-fortune-chip">{{localize "GOT.HouseResources.population"}}: <strong>{{populationMod}}</strong></span>
+      <span class="got-fortune-chip">{{localize "GOT.HouseFortune.HoldingsMod"}}: <strong>{{holdingsMod}}</strong></span>
+      <span class="got-fortune-chip">{{localize "GOT.HouseFortune.ManualMod"}}: <strong>{{manualMod}}</strong></span>
+      <span class="got-fortune-chip is-total">{{localize "GOT.Rolls.Total"}}: <strong>{{totalNumericMod}}</strong></span>
+    </div>
+    {{#if holdingDiceFormulas.length}}
+      <p class="got-fortune-note">
+        {{localize "GOT.HouseFortune.HoldingDice"}}:
+        {{#each holdingDiceFormulas}}
+          <strong>{{name}}</strong> ({{formula}}){{#unless @last}}, {{/unless}}
+        {{/each}}
+      </p>
+    {{/if}}
+  </div>
+
+  <div class="got-fortune-skip-box">
+    <label class="got-fortune-row">
+      <span>{{localize "GOT.HouseFortune.SkipResourceLabel"}}</span>
+      <select name="skipResource">
+        {{#each resources}}
+          <option value="{{key}}">{{label}}</option>
+        {{/each}}
+      </select>
+    </label>
+  </div>
+</form>

@@ -1,6 +1,7 @@
 export const GOT_SETTINGS = {
   UI_THEME: "uiTheme",
-  HERALDRY_DIRECTORY: "heraldryDirectory"
+  HERALDRY_DIRECTORY: "heraldryDirectory",
+  ALLOW_HOUSE_RESET: "allowHouseReset"
 };
 
 export const GOT_THEMES = {
@@ -47,5 +48,21 @@ export function registerSettings() {
     config: true,
     type: String,
     default: ""
+  });
+
+  game.settings.register("got-rpg", GOT_SETTINGS.ALLOW_HOUSE_RESET, {
+    name: "GOT.Settings.AllowHouseReset.Name",
+    hint: "GOT.Settings.AllowHouseReset.Hint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+    onChange: () => {
+      for (const app of foundry.applications?.instances?.values?.() ?? []) {
+        if (app?.actor?.type === "house" && app.rendered) {
+          app.render();
+        }
+      }
+    }
   });
 }

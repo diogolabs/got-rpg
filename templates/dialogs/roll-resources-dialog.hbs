@@ -1,0 +1,26 @@
+<form class="got-roll-resources-dialog">
+  <p class="got-hc-hint">{{localize "GOT.HouseCreator.RollResourcesHint"}}</p>
+
+  <label class="got-hc-field">
+    <span>{{localize "GOT.HouseCreator.AskRealm"}}</span>
+    <select name="realmKey">
+      <option value="random">{{localize "GOT.HouseCreator.RandomRealm3d6"}}</option>
+      {{#each realms}}
+        <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+      {{/each}}
+    </select>
+  </label>
+
+  <label class="got-hc-field">
+    <span>{{localize "GOT.HouseCreator.HouseMode"}}</span>
+    <select name="mode">
+      <option value="normal">{{localize "GOT.HouseCreator.ModeNormal"}}</option>
+      <option value="minor">{{localize "GOT.HouseCreator.ModeMinor"}}</option>
+    </select>
+  </label>
+
+  <label class="got-hc-field">
+    <span>{{localize "GOT.HouseCreator.PlayerCount"}}</span>
+    <input type="number" name="playerCount" value="0" min="0" max="14" />
+  </label>
+</form>

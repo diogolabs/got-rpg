@@ -27,6 +27,13 @@ import { HouseSheetV2 } from "./sheets/house-sheet.mjs";
 import { UnitSheetV2 } from "./sheets/unit-sheet.mjs";
 import { MountSheetV2 } from "./sheets/mount-sheet.mjs";
 import { GotItemSheetV2 } from "./sheets/item-sheet.mjs";
+import {
+  HouseCreatorV2,
+  promptMinorHouseGenerator,
+  promptRollHouseResources
+} from "./sheets/house-creator.mjs";
+import { HouseFortuneDialogV2, executeHouseFortuneRoll } from "./house/house-fortune.mjs";
+import * as houseRules from "./house/house-rules.mjs";
 
 Hooks.once("init", () => {
   console.log("got-rpg | Initializing Guerra dos Tronos RPG system (Foundry VTT v14)");
@@ -37,6 +44,14 @@ Hooks.once("init", () => {
   game.got = {
     config: GOT_CONFIG,
     GotRoll,
+    house: {
+      HouseCreatorV2,
+      HouseFortuneDialogV2,
+      executeHouseFortuneRoll,
+      promptMinorHouseGenerator,
+      promptRollHouseResources,
+      rules: houseRules
+    },
     encounters: {
       IntrigueTrackerV2,
       TournamentHelperV2,

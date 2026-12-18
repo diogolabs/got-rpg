@@ -1,6 +1,6 @@
 {
   "name": "got-rpg",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Guerra dos Tronos RPG (Foundry VTT v14)",
   "type": "module",
   "scripts": {

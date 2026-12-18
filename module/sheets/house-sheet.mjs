@@ -1,6 +1,14 @@
 import { GOT_CONFIG } from "../config.mjs";
-import { GotRoll } from "../rolls/got-roll.mjs";
+import { HouseFortuneDialogV2 } from "../house/house-fortune.mjs";
+import { getResourceRatingKey } from "../house/house-rules.mjs";
 import { HeraldryCreatorV2 } from "./heraldry-creator.mjs";
+import {
+  HouseCreatorV2,
+  canRunHouseCreator,
+  promptMinorHouseGenerator,
+  promptRollHouseResources
+} from "./house-creator.mjs";
+import { assignHouseMemberRole, findRoleHolderId } from "./sheet-helpers.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -15,6 +23,9 @@ export class HouseSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     form: { submitOnChange: true },
     actions: {
       rollFortune: HouseSheetV2.#onRollFortune,
+      openHouseCreator: HouseSheetV2.#onOpenHouseCreator,
+      rollResources: HouseSheetV2.#onRollResources,
+      generateMinorHouse: HouseSheetV2.#onGenerateMinorHouse,
       editCoatOfArms: HouseSheetV2.#onEditCoatOfArms,
       openMember: HouseSheetV2.#onOpenMember,
       createItem: HouseSheetV2.#onCreateItem,
@@ -46,8 +57,11 @@ export class HouseSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     context.resources = orderedKeys.map((key) => ({
       key,
       label: game.i18n.localize(GOT_CONFIG.HOUSE_RESOURCES[key].label),
+      ratingLabel: game.i18n.localize(getResourceRatingKey(key, system.resources[key]?.total ?? 0)),
       ...system.resources[key]
     }));
+
+    context.canCreateHouse = canRunHouseCreator(this.actor);
 
     const items = this.actor.items.contents;
     const holdings = items.filter((i) => i.type === "holding");
@@ -62,29 +76,103 @@ export class HouseSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
 
     context.events = items.filter((i) => i.type === "event");
 
-    context.houseMembers = (game.actors?.contents ?? [])
-      .filter((a) => a.type === "character" && a.system?.house === this.actor.uuid)
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .map((c) => ({
-        id: c.id,
-        uuid: c.uuid,
-        name: c.name,
-        img: c.img,
-        playerName: c.system?.playerName || ""
-      }));
+    const linkedCharacters = (game.actors?.contents ?? [])
+      .filter((a) => a.type === "character" && a.system?.house === this.actor.uuid);
+    const validMemberIds = linkedCharacters.map((c) => c.id);
+    const memberRoles = system.memberRoles ?? {};
+    const currentHeadId = findRoleHolderId(memberRoles, "head", validMemberIds);
+
+    const roleEntries = Object.entries(GOT_CONFIG.HOUSE_ROLES).map(([key, cfg]) => ({
+      key,
+      label: game.i18n.localize(cfg.label),
+      unique: Boolean(cfg.unique)
+    }));
+
+    context.houseMembers = linkedCharacters
+      .map((c) => {
+        const assignedRole = memberRoles[c.id] && memberRoles[c.id] in GOT_CONFIG.HOUSE_ROLES
+          ? memberRoles[c.id]
+          : "";
+        return {
+          id: c.id,
+          uuid: c.uuid,
+          name: c.name,
+          img: c.img,
+          playerName: c.system?.playerName || "",
+          role: assignedRole,
+          isHead: assignedRole === "head",
+          roleOptions: roleEntries.map((r) => ({
+            key: r.key,
+            label: r.label,
+            selected: assignedRole === r.key,
+            disabled: r.unique && Boolean(currentHeadId) && currentHeadId !== c.id
+          }))
+        };
+      })
+      .sort((a, b) => {
+        if (a.isHead !== b.isHead) return a.isHead ? -1 : 1;
+        return a.name.localeCompare(b.name);
+      });
 
     return context;
   }
 
-  static async #onRollFortune() {
-    const pool = Math.max(1, Number(this.actor.system.resources.status?.total ?? this.actor.system.resources.influence?.total ?? 2));
-    const modifier = Number(this.actor.system.fortuneModifier ?? 0);
-    const roll = new GotRoll(game.i18n.localize("GOT.Sheets.House.RollFortune"), {
-      pool,
-      modifier,
-      difficulty: 9
+  _onRender(context, options) {
+    super._onRender?.(context, options);
+    const roleSelects = this.element?.querySelectorAll?.("[data-member-role-select]") ?? [];
+    for (const select of roleSelects) {
+      select.addEventListener("change", (event) => {
+        event.stopPropagation();
+        this.#onChangeMemberRole(event);
+      });
+    }
+  }
+
+  async #onChangeMemberRole(event) {
+    const select = event.currentTarget;
+    const actorId = select?.dataset?.actorId;
+    if (!actorId) return;
+
+    const chosenRole = select.value ?? "";
+    const linkedCharacters = (game.actors?.contents ?? [])
+      .filter((a) => a.type === "character" && a.system?.house === this.actor.uuid);
+    const validMemberIds = linkedCharacters.map((c) => c.id);
+    const currentRoles = this.actor.system.memberRoles ?? {};
+
+    const result = assignHouseMemberRole(currentRoles, actorId, chosenRole, validMemberIds);
+    if (!result.ok) {
+      select.value = currentRoles[actorId] ?? "";
+      if (result.reason === "uniqueRoleTaken") {
+        ui.notifications?.warn(game.i18n.localize("GOT.Sheets.House.OnlyOneLordWarning"));
+      }
+      return;
+    }
+
+    const headActor = result.headId ? linkedCharacters.find((c) => c.id === result.headId) : null;
+    await this.actor.update({
+      "system.==memberRoles": result.memberRoles,
+      "system.members.head": headActor?.uuid ?? null
     });
-    return roll.execute(this.actor);
+  }
+
+  static async #onRollFortune() {
+    return HouseFortuneDialogV2.prompt(this.actor);
+  }
+
+  static #onOpenHouseCreator() {
+    if (!canRunHouseCreator(this.actor)) {
+      ui.notifications?.warn(game.i18n.localize("GOT.HouseCreator.LockedWarning"));
+      return;
+    }
+    new HouseCreatorV2({ actor: this.actor }).render(true);
+  }
+
+  static async #onRollResources() {
+    return promptRollHouseResources(this.actor);
+  }
+
+  static async #onGenerateMinorHouse() {
+    return promptMinorHouseGenerator({ liegeHouse: this.actor });
   }
 
   static #onEditCoatOfArms() {

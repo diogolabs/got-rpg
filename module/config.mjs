@@ -2,6 +2,13 @@
  * Canonical, language-independent configuration tables for Guerra dos Tronos RPG.
  * All UI labels reference i18n keys under `GOT.*` so automations never depend on display names.
  */
+import {
+  HOUSE_REALMS,
+  HOUSE_FOUNDINGS,
+  HOUSE_HISTORICAL_EVENTS,
+  HOUSE_FORTUNE_OUTCOMES
+} from "./house/house-rules.mjs";
+
 export const GOT_CONFIG = Object.freeze({
   SYSTEM_ID: "got-rpg",
 
@@ -160,11 +167,27 @@ export const GOT_CONFIG = Object.freeze({
     wealth: { label: "GOT.HouseResources.wealth" }
   },
 
+  HOUSE_REALMS,
+  HOUSE_FOUNDINGS,
+  HOUSE_HISTORICAL_EVENTS,
+  HOUSE_FORTUNE_OUTCOMES,
+
   HOUSE_ROLES: {
-    head: { label: "GOT.HouseRoles.head" },
-    steward: { label: "GOT.HouseRoles.steward" },
+    head: { label: "GOT.HouseRoles.head", unique: true },
+    consort: { label: "GOT.HouseRoles.consort" },
     heir: { label: "GOT.HouseRoles.heir" },
     family: { label: "GOT.HouseRoles.family" },
+    ward: { label: "GOT.HouseRoles.ward" },
+    maester: { label: "GOT.HouseRoles.maester" },
+    septon: { label: "GOT.HouseRoles.septon" },
+    castellan: { label: "GOT.HouseRoles.castellan" },
+    masterAtArms: { label: "GOT.HouseRoles.masterAtArms" },
+    steward: { label: "GOT.HouseRoles.steward" },
+    masterOfHorse: { label: "GOT.HouseRoles.masterOfHorse" },
+    masterOfHunt: { label: "GOT.HouseRoles.masterOfHunt" },
+    kennelmaster: { label: "GOT.HouseRoles.kennelmaster" },
+    swornSword: { label: "GOT.HouseRoles.swornSword" },
+    courtier: { label: "GOT.HouseRoles.courtier" },
     retainer: { label: "GOT.HouseRoles.retainer" },
     servant: { label: "GOT.HouseRoles.servant" }
   },

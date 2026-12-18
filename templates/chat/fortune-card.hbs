@@ -1,0 +1,61 @@
+<div class="got-roll-card got-fortune-card">
+  <header class="got-roll-header">
+    <h3>{{title}}</h3>
+    {{#if houseName}}<span class="got-roll-actor">{{houseName}}</span>{{/if}}
+  </header>
+
+  {{#if skipped}}
+    <div class="got-fortune-outcome positive-minor">
+      <strong>{{localize "GOT.HouseFortune.SkippedTitle"}}</strong>
+      <p class="got-fortune-desc">{{localize "GOT.HouseFortune.SkippedDesc"}} <strong>{{skippedResourceLabel}} (+1)</strong>.</p>
+    </div>
+  {{else}}
+    {{#if rollerName}}
+      <div class="got-fortune-roller">
+        <span>{{localize "GOT.HouseFortune.Roller"}}:</span>
+        <strong>{{rollerName}}</strong>
+      </div>
+    {{/if}}
+
+    <div class="got-roll-dice">
+      {{#each results}}
+        <span class="got-die {{#if kept}}kept{{else}}discarded{{/if}} {{#if rerolled}}rerolled{{/if}}" data-value="{{value}}">{{value}}</span>
+      {{/each}}
+    </div>
+
+    {{#if breakdown.length}}
+      <div class="got-fortune-mod-list">
+        {{#each breakdown}}
+          <span class="got-fortune-mod-pill">{{label}} <strong>{{value}}</strong></span>
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#if extraRolls.length}}
+      <div class="got-fortune-extra-rolls">
+        {{#each extraRolls}}
+          <div class="got-fortune-extra-row">
+            <span>{{label}} ({{formula}}):</span>
+            <strong>{{signedTotal}}</strong>
+          </div>
+        {{/each}}
+      </div>
+    {{/if}}
+
+    <div class="got-roll-summary">
+      <div class="got-roll-total">
+        <span>{{localize "GOT.Rolls.Total"}}:</span>
+        <strong>{{total}}</strong>
+      </div>
+      <div class="got-roll-target">
+        <span>{{localize "GOT.HouseFortune.TableRef"}}</span>
+      </div>
+    </div>
+
+    <footer class="got-fortune-outcome {{outcomeTone}}">
+      <strong class="got-fortune-outcome-name">{{outcomeLabel}}</strong>
+      <p class="got-fortune-desc">{{outcomeDescription}}</p>
+      <p class="got-fortune-effect"><em>{{outcomeEffect}}</em></p>
+    </footer>
+  {{/if}}
+</div>

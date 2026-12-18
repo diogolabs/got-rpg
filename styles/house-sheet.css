@@ -565,7 +565,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   House Members (Linked Characters)
+   House Members (Linked Characters List & House Roles)
    -------------------------------------------------------------------------- */
 .got-rpg.sheet.house .got-house-members-count {
   font-size: 11px;
@@ -575,39 +575,75 @@
   background: rgba(255, 255, 255, 0.2);
 }
 
-.got-rpg.sheet.house .got-house-members-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-  gap: 8px;
-  padding: 6px;
+.got-rpg.sheet.house .got-house-members-body {
+  min-height: 0;
+  padding: 4px 8px;
 }
 
-.got-rpg.sheet.house .got-house-member-card {
+.got-rpg.sheet.house .got-house-members-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.got-rpg.sheet.house .got-house-member-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 4px;
+  border-bottom: 1px solid rgba(105, 59, 15, 0.28);
+}
+
+.got-rpg.sheet.house .got-house-member-row:last-child {
+  border-bottom: none;
+}
+
+.got-rpg.sheet.house .got-house-member-row.is-lord {
+  background: rgba(184, 125, 75, 0.14);
+  border-radius: 2px;
+}
+
+.got-rpg.sheet.house .got-house-member-link,
+body .got-rpg.sheet.house .got-house-member-link {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
   gap: 8px;
-  padding: 5px 8px;
-  background: var(--house-well);
-  border: 1px solid var(--house-bronze-dark);
+  padding: 2px 4px;
+  background: transparent;
+  border: none;
   border-radius: 3px;
   text-align: left;
   cursor: pointer;
   color: var(--house-ink);
-  transition: border-color 120ms ease, background-color 120ms ease;
+  box-shadow: none;
+  transition: background-color 120ms ease, color 120ms ease;
 }
 
-.got-rpg.sheet.house .got-house-member-card:hover {
-  border-color: var(--house-crimson);
+.got-rpg.sheet.house .got-house-member-link:hover,
+body .got-rpg.sheet.house .got-house-member-link:hover {
   background: var(--house-ruled);
+  color: var(--house-crimson);
+  border: none;
 }
 
 .got-rpg.sheet.house .got-house-member-img {
-  width: 34px;
-  height: 34px;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px;
+  max-width: 28px;
+  min-height: 28px;
+  max-height: 28px;
+  flex: 0 0 28px;
   border-radius: 3px;
   object-fit: cover;
   border: 1px solid var(--house-bronze-dark);
-  flex-shrink: 0;
+  display: block;
 }
 
 .got-rpg.sheet.house .got-house-member-info {
@@ -617,21 +653,56 @@
   line-height: 1.2;
 }
 
+.got-rpg.sheet.house .got-house-member-name-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.got-rpg.sheet.house .got-house-lord-icon {
+  font-size: 11px;
+  color: var(--house-crimson);
+  flex-shrink: 0;
+}
+
 .got-rpg.sheet.house .got-house-member-name {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
-  color: var(--house-ink);
+  color: inherit;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .got-rpg.sheet.house .got-house-member-player {
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--house-ink-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.got-rpg.sheet.house .got-house-member-role,
+body .got-rpg.sheet.house .got-house-member-role {
+  flex: 0 0 auto;
+  width: 220px;
+  max-width: 48%;
+  padding: 3px 6px;
+  font-family: var(--house-font-body);
+  font-size: 12px;
+  background: var(--house-cream);
+  color: var(--house-ink);
+  border: 1px solid var(--house-bronze-dark);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.got-rpg.sheet.house .got-house-member-role:focus,
+body .got-rpg.sheet.house .got-house-member-role:focus {
+  outline: none;
+  border-color: var(--house-crimson);
+  box-shadow: 0 0 0 1px var(--house-crimson);
 }
 
 .got-rpg.sheet.house .got-house-members-empty {
@@ -694,7 +765,8 @@ body.got-theme-dragon .got-rpg.sheet.house .got-house-page {
 body.got-theme-dragon .got-rpg.sheet.house .got-house-brand,
 body.got-theme-dragon .got-rpg.sheet.house .got-house-shield-val,
 body.got-theme-dragon .got-rpg.sheet.house .got-house-arms-edit,
-body.got-theme-dragon .got-rpg.sheet.house .got-house-motto-textarea {
+body.got-theme-dragon .got-rpg.sheet.house .got-house-motto-textarea,
+body.got-theme-dragon .got-rpg.sheet.house .got-house-lord-icon {
   color: #C89B3C;
 }
 
@@ -830,4 +902,397 @@ body.got-theme-royal-marble .got-rpg.sheet.house .got-house-empty-lines {
     rgba(156, 120, 56, 0.3) 23px,
     rgba(156, 120, 56, 0.3) 24px
   );
+}
+
+
+/* ==========================================================================
+   House Sheet Topbar Actions, Creator Wizard & Fortune Dialog
+   ========================================================================== */
+.got-rpg.sheet.house .got-house-topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.got-rpg.sheet.house .got-house-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 3px;
+  border: 1px solid var(--house-bronze-dark, #8c6a22);
+  background: var(--house-well, #efe6d4);
+  color: var(--house-ink, #2b1e14);
+  cursor: pointer;
+}
+
+.got-rpg.sheet.house .got-house-action-btn:hover:not(:disabled) {
+  background: var(--house-bronze, #c89b3c);
+  color: var(--house-on-bronze, #1e1b1c);
+}
+
+.got-rpg.sheet.house .got-house-action-btn:disabled,
+.got-rpg.sheet.house .got-house-bar-roll:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.got-rpg.sheet.house .got-house-bar-roll {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.22);
+  color: #fff;
+  cursor: pointer;
+}
+
+.got-rpg.sheet.house .got-house-bar-roll:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* House Creator Wizard */
+.got-hc-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 10px;
+  padding: 8px;
+}
+
+.got-hc-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--got-border, rgba(160, 125, 65, 0.4));
+  padding-bottom: 8px;
+}
+
+.got-hc-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--got-border, rgba(160, 125, 65, 0.4));
+  background: transparent;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.got-hc-step-btn.is-active {
+  background: #7a1414;
+  color: #fff;
+  border-color: #5c0d0d;
+}
+
+.got-hc-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 0.75rem;
+}
+
+.got-hc-randomize-all {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid #8c6a22;
+  background: #c89b3c;
+  color: #1e1b1c;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.got-hc-reset-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: rgba(180, 90, 20, 0.16);
+  border: 1px solid rgba(180, 90, 20, 0.55);
+  font-size: 0.85rem;
+}
+
+.got-hc-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.got-hc-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.got-hc-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.got-hc-head-actions,
+.got-hc-realm-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.got-hc-grow {
+  flex: 1 1 220px;
+}
+
+.got-hc-grid-2,
+.got-fortune-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.got-hc-field,
+.got-fortune-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.85rem;
+}
+
+.got-hc-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.got-hc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 4px;
+  border: 1px solid #5c0d0d;
+  background: #7a1414;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.got-hc-btn-subtle {
+  background: transparent;
+  color: inherit;
+  border-color: var(--got-border, rgba(160, 125, 65, 0.5));
+}
+
+.got-hc-mini-btn {
+  padding: 2px 6px;
+  font-size: 0.75rem;
+  border-radius: 3px;
+  border: 1px solid var(--got-border, rgba(160, 125, 65, 0.5));
+  cursor: pointer;
+}
+
+.got-hc-chips,
+.got-fortune-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.got-hc-chip,
+.got-fortune-chip {
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--got-border, rgba(160, 125, 65, 0.45));
+  background: rgba(0, 0, 0, 0.06);
+  font-size: 0.8rem;
+}
+
+.got-hc-chip.is-over {
+  border-color: #b02a2a;
+  background: rgba(176, 42, 42, 0.16);
+}
+
+.got-fortune-chip.is-total {
+  border-color: #8c6a22;
+  background: rgba(200, 155, 60, 0.2);
+}
+
+.got-hc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.got-hc-table th,
+.got-hc-table td {
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--got-border, rgba(160, 125, 65, 0.3));
+  text-align: left;
+}
+
+.got-hc-table .got-hc-num {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.got-hc-rating {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.got-hc-events-list,
+.got-hc-holdings-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.got-hc-event-card {
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--got-border, rgba(160, 125, 65, 0.45));
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.got-hc-event-card.is-origin {
+  border-left: 4px solid #c89b3c;
+}
+
+.got-hc-event-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.got-hc-event-roll {
+  margin-left: auto;
+  font-size: 0.78rem;
+  opacity: 0.75;
+}
+
+.got-hc-badge {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: #7a1414;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.got-hc-event-mods,
+.got-hc-event-desc,
+.got-hc-event-origin,
+.got-hc-hint,
+.got-hc-empty {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+}
+
+.got-hc-holdings-builder {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.got-hc-holding-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
+.got-hc-holding-picker.is-wide {
+  grid-column: 1 / -1;
+}
+
+.got-hc-holding-picker select {
+  flex: 1 1 auto;
+}
+
+.got-hc-holding-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--got-border, rgba(160, 125, 65, 0.35));
+}
+
+.got-hc-holding-cost {
+  margin-left: auto;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.got-hc-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 8px;
+  border-top: 1px solid var(--got-border, rgba(160, 125, 65, 0.4));
+}
+
+.got-hc-apply-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 4px;
+  border: 1px solid #5c0d0d;
+  background: #7a1414;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.got-fortune-dialog,
+.got-minor-house-dialog,
+.got-roll-resources-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.got-fortune-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.86rem;
+}
+
+.got-fortune-breakdown-box,
+.got-fortune-skip-box {
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid var(--got-border, rgba(160, 125, 65, 0.4));
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.got-fortune-breakdown-box h4 {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+  text-transform: uppercase;
 }

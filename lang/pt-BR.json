@@ -30,6 +30,10 @@
       "HeraldryDirectory": {
         "Name": "Pasta de Brasões das Casas",
         "Hint": "Pasta no servidor Foundry para salvar os PNGs gerados pelo Criador de Brasões. Deixe em branco para usar worlds/<mundo>/got-heraldry."
+      },
+      "AllowHouseReset": {
+        "Name": "Permitir Resetar Fichas de Casa",
+        "Hint": "Quando ativado pelo Narrador, libera o Assistente de Criação e a Rolagem Inicial de Recursos em fichas de Casa já editadas, permitindo refazer a Casa do zero."
       }
     },
     "UI": {
@@ -189,6 +193,9 @@
         "RetainersAndVassals": "Servos, Criados e Brasões Vassalos",
         "Heirs": "Herdeiros",
         "Members": "Membros da Casa",
+        "MemberRole": "Papel na Casa",
+        "SelectRole": "Selecionar papel",
+        "OnlyOneLordWarning": "Já existe um Senhor da Casa definido. Remova ou altere o papel do Senhor atual antes de escolher outro.",
         "NoMembers": "Nenhum personagem vinculado. Selecione esta Casa na ficha de um personagem.",
         "Events": "Eventos Históricos",
         "RollFortune": "Rolar Fortuna da Casa"
@@ -393,12 +400,23 @@
       "wealth": "Riqueza"
     },
     "HouseRoles": {
-      "head": "Líder da Casa",
-      "steward": "Intendente",
+      "head": "Senhor da Casa (Lorde / Lady)",
+      "consort": "Consorte (Lady / Esposa)",
       "heir": "Herdeiro",
-      "family": "Família",
-      "retainer": "Vassalo / Guarda",
-      "servant": "Servo"
+      "family": "Membro da Família",
+      "ward": "Protegido",
+      "maester": "Meistre",
+      "septon": "Septon / Septa",
+      "castellan": "Castelão",
+      "masterAtArms": "Mestre de Armas",
+      "steward": "Administrador",
+      "masterOfHorse": "Mestre dos Cavalos",
+      "masterOfHunt": "Mestre de Caça",
+      "kennelmaster": "Tratador de Cães",
+      "swornSword": "Cavaleiro Vassalo / Espada Jurada",
+      "courtier": "Cortesão / Conselheiro",
+      "retainer": "Guarda / Escudeiro",
+      "servant": "Servo / Criado"
     },
     "UnitTypes": {
       "archers": "Arqueiros",
@@ -599,6 +617,412 @@
         "murrey": "Murrey (Vinho)",
         "sanguine": "Sanguíneo",
         "tenné": "Tenné (Laranja/Cobre)"
+      }
+    },
+    "HouseRealms": {
+      "kingsLanding": {
+        "Name": "Porto do Rei",
+        "Liege": "Robert Baratheon, Rei dos Sete Reinos"
+      },
+      "dragonstone": {
+        "Name": "Rocha do Dragão",
+        "Liege": "Stannis Baratheon, Lorde de Rocha do Dragão"
+      },
+      "north": {
+        "Name": "O Norte",
+        "Liege": "Eddard Stark, Lorde de Winterfell, Vigia do Norte"
+      },
+      "ironIslands": {
+        "Name": "As Ilhas de Ferro",
+        "Liege": "Balon Greyjoy, Lorde Saqueador de Pique"
+      },
+      "riverlands": {
+        "Name": "As Terras Fluviais",
+        "Liege": "Hoster Tully, Lorde de Rio Corrente"
+      },
+      "mountainsOfTheMoon": {
+        "Name": "As Montanhas da Lua",
+        "Liege": "Jon Arryn, Lorde de Ninho da Águia, Vigia do Leste"
+      },
+      "westerlands": {
+        "Name": "As Terras Ocidentais",
+        "Liege": "Tywin Lannister, Lorde de Rochedo Casterly, Vigia do Oeste"
+      },
+      "reach": {
+        "Name": "O Extremo",
+        "Liege": "Mace Tyrell, Lorde de Jardim Alto, Vigia do Sul"
+      },
+      "stormlands": {
+        "Name": "As Terras Tempestuosas",
+        "Liege": "Renly Baratheon, Lorde de Ponta da Tempestade"
+      },
+      "dorne": {
+        "Name": "Dorne",
+        "Liege": "Doran Nymeros Martell, Lorde de Lança do Sol"
+      }
+    },
+    "HouseFoundings": {
+      "ancient": {
+        "Name": "Ancestral",
+        "Era": "Era dos Heróis"
+      },
+      "veryOld": {
+        "Name": "Muito Antiga",
+        "Era": "Invasão Andal"
+      },
+      "old": {
+        "Name": "Antiga",
+        "Era": "Invasão Roinar"
+      },
+      "traditional": {
+        "Name": "Tradicional",
+        "Era": "Conquista de Aegon"
+      },
+      "recent": {
+        "Name": "Recente",
+        "Era": "Rebelião do Fogo Negro"
+      },
+      "new": {
+        "Name": "Nova",
+        "Era": "Guerra do Usurpador"
+      }
+    },
+    "HouseEvents": {
+      "doom": {
+        "Name": "Derrocada",
+        "Description": "Uma terrível série de infortúnios, desastres e tragédias quase destruiu sua família.",
+        "Origin": "Sua família ergueu-se das cinzas de uma casa destruída, talvez tendo antes sido servos leais ou plebeus que ocuparam os domínios do antigo lorde."
+      },
+      "defeat": {
+        "Name": "Derrota",
+        "Description": "Sua família lutou em uma guerra ou conflito menor e foi derrotada, perdendo status, recursos e influência.",
+        "Origin": "Sua família pode ter sido absorvida por outra casa e forçada a unir-se por casamento a um ramo menor."
+      },
+      "catastrophe": {
+        "Name": "Catástrofe",
+        "Description": "Um desastre natural, como praga nas pessoas ou colheitas, ou seca severa, atingiu suas terras.",
+        "Origin": "Sua família obteve posição substituindo antigos lordes dizimados na catástrofe, ou como ramo menor que herdou as posses."
+      },
+      "madness": {
+        "Name": "Loucura",
+        "Description": "Um indivíduo da liderança sofreu de insanidade, produzindo resultados imprevisíveis (+6 – 2d6 em todos os recursos).",
+        "Origin": "Sua família foi erguida à nobreza por um lorde ou rei insano."
+      },
+      "invasion": {
+        "Name": "Invasão/Revolta",
+        "Description": "Um período de colapso causado por invasão externa (homens de ferro, clãs, selvagens ou rivais) ou revolta plebeia.",
+        "Origin": "Sua casa nasceu dessa luta e chegou ao poder como resultado dela."
+      },
+      "scandal": {
+        "Name": "Escândalo",
+        "Description": "Sua família esteve envolvida em um escândalo que ainda a atormenta (bastardo, incesto, conspiração fracassada).",
+        "Origin": "Sua família foi criada como meio de ocultar o crime."
+      },
+      "treachery": {
+        "Name": "Traição",
+        "Description": "Vocês sofreram ou praticaram um ato traiçoeiro que manchou o nome da família.",
+        "Origin": "Vocês obtiveram sua casa por meio de um ato maligno, possivelmente traindo outro lorde ou nobre."
+      },
+      "decline": {
+        "Name": "Declínio",
+        "Description": "Por um casamento mal planejado, comércio desfavorável ou perdas trágicas, sua casa entrou em declínio.",
+        "Origin": "Originou-se de um casamento desvantajoso ou da ascensão de um ramo maior deixando os domínios a um ramo menor."
+      },
+      "infrastructure": {
+        "Name": "Infraestrutura",
+        "Description": "Um período de paz, prosperidade, crescimento e expansão (+1d6 em dois recursos diferentes).",
+        "Origin": "Sua casa nasceu durante um período de expansão no governo de seu senhor ou rei."
+      },
+      "ascension": {
+        "Name": "Ascensão",
+        "Description": "Um casamento vantajoso, grande feito para o suserano ou heroísmo em batalha decisiva melhorou a sorte da casa.",
+        "Origin": "Sua casa ascendeu da plebe por casamento ou através de algum grande ato."
+      },
+      "favor": {
+        "Name": "Favorecimento",
+        "Description": "Sua família caiu nas boas graças do rei, de seu senhor, da Fé ou de uma instituição poderosa.",
+        "Origin": "Provavelmente o rei ergueu sua família diretamente à nobreza."
+      },
+      "victory": {
+        "Name": "Vitória",
+        "Description": "Sua família conquistou uma vitória importante sobre seus inimigos, elevando sua notoriedade e poder.",
+        "Origin": "A vitória foi tamanha que sua família foi erguida à nobreza."
+      },
+      "villain": {
+        "Name": "Vilão",
+        "Description": "Sua família produziu uma figura de crueldade e maldade indizíveis cujo nome ainda é sussurrado com pavor.",
+        "Origin": "O vilão conquistou sua posição por maldade, possivelmente assassinando um rival e tomando suas terras."
+      },
+      "glory": {
+        "Name": "Glória",
+        "Description": "Uma vitória militar, realização pessoal ou grande ato de heroísmo de uma figura do passado elevou a família.",
+        "Origin": "Sua casa foi formada como recompensa pelos grandes atos de seu fundador."
+      },
+      "conquest": {
+        "Name": "Conquista",
+        "Description": "Sua família enfrentou e derrotou um inimigo, anexando terras e posses, mas herdando antigas lealdades.",
+        "Origin": "Vocês adquiriram sua posição ao derrotar outro lorde ou cavaleiro com terras."
+      },
+      "boon": {
+        "Name": "Bênção",
+        "Description": "Uma dádiva excepcional — casamento vantajoso, presente real ou descoberta de recursos — catapultou a família à fama.",
+        "Origin": "Vocês obtiveram suas terras através de vitória em torneio ou realização de um grande feito."
+      }
+    },
+    "HouseHoldings": {
+      "tower": "Torre",
+      "hall": "Salão",
+      "smallCastle": "Castelo Pequeno",
+      "castle": "Castelo",
+      "superiorCastle": "Castelo Superior",
+      "firstHeir": "Herdeiro Primogênito (Máx. –1)",
+      "secondHeir": "Segundo Filho / Filha Mais Velha (Máx. –2)",
+      "otherHeir": "Outro Herdeiro (Máx. –3)",
+      "bannerHouseFirst": "Brasão Vassalo (1º)",
+      "bannerHouseSecond": "Brasão Vassalo (2º)",
+      "bannerHouseExtra": "Brasão Vassalo (Adicional)",
+      "greenGarrison": "Guarnição Verde",
+      "trainedGarrison": "Guarnição Treinada",
+      "trainedInfantry": "Infantaria Treinada",
+      "trainedArchers": "Arqueiros Treinados",
+      "trainedCavalry": "Cavalaria Treinada",
+      "greenWarships": "Navios de Guerra Verdes",
+      "greenLevies": "Plebeus Recrutados Verdes",
+      "artisan": "Artesão",
+      "godswood": "Bosque Divino",
+      "guild": "Guildas",
+      "maester": "Meistre",
+      "marketplace": "Mercado",
+      "mine": "Mina",
+      "port": "Porto",
+      "sept": "Septo",
+      "terrain": {
+        "wetland": "Terra Alagada",
+        "plains": "Planícies",
+        "hills": "Colinas",
+        "mountains": "Montanhas"
+      },
+      "feature": {
+        "stream": "Córrego",
+        "river": "Rio",
+        "smallLake": "Lago Pequeno",
+        "largeLake": "Lago Grande",
+        "hamlet": "Povoado",
+        "smallTown": "Vila Pequena",
+        "largeTown": "Vila Grande",
+        "smallCity": "Cidade Pequena",
+        "largeCity": "Cidade Grande",
+        "coast": "Costa",
+        "road": "Estrada",
+        "lightForest": "Floresta Esparsa",
+        "denseForest": "Floresta Densa",
+        "island": "Ilha",
+        "pasture": "Pasto",
+        "ruin": "Ruína"
+      }
+    },
+    "HouseRatings": {
+      "defense": {
+        "t0": "Terra desolada e sem fortificações",
+        "t1": "Cultivo escasso; forte pequeno ou 1–2 estradas",
+        "t2": "Algum cultivo; forte ou estrutura menor",
+        "t3": "Defensável; cidade fortificada ou castelo",
+        "t4": "Boas defesas; castelo e pontos fortificados",
+        "t5": "Defesas excelentes combinadas ao terreno",
+        "t6": "Defesas extraordinárias; ataque muito custoso",
+        "t7": "Uma das maiores defesas do mundo"
+      },
+      "influence": {
+        "t0": "Nome apagado de todos os registros",
+        "t1": "Status Máx. 2 — Cavaleiro com terras menor",
+        "t2": "Status Máx. 3 — Cavaleiro com terras maior",
+        "t3": "Status Máx. 4 — Casa menor de pouca importância",
+        "t4": "Status Máx. 4 — Casa menor",
+        "t5": "Status Máx. 5 — Casa menor poderosa",
+        "t6": "Status Máx. 6 — Casa maior",
+        "t7": "Status Máx. 7+ — Grande Casa"
+      },
+      "law": {
+        "t0": "Terra selvagem e sem lei",
+        "t1": "Bandidos e saqueadores operam livremente",
+        "t2": "Crime é problema nos arrabaldes",
+        "t3": "Crime comum, mas sob controle",
+        "t4": "Bastante controle; crime incomum",
+        "t5": "Crime raro",
+        "t6": "Quase não existe crime",
+        "t7": "Não há crime em suas terras"
+      },
+      "power": {
+        "t0": "Nenhum poder ou tropas",
+        "t1": "Apenas guarda pessoal e poucos plebeus",
+        "t2": "Pequena força de soldados plebeus",
+        "t3": "Força modesta, alguns treinados",
+        "t4": "Força treinada; possível 1 brasão vassalo",
+        "t5": "Grande força variada; vários vassalos",
+        "t6": "Força imensa com várias casas juradas",
+        "t7": "Força da maior parte dos Sete Reinos"
+      },
+      "population": {
+        "t0": "Vazio; ninguém vive sob seu governo",
+        "t1": "População escassa em minúsculas comunidades",
+        "t2": "População pequena (até cidade pequena)",
+        "t3": "População típica em fazendas e aldeias",
+        "t4": "População modesta (1+ cidade e aldeias)",
+        "t5": "População grande",
+        "t6": "População imensa",
+        "t7": "Quase todos em Westeros"
+      },
+      "wealth": {
+        "t0": "Miserável — sem uma única moeda",
+        "t1": "Arrasada — dificuldade em sobreviver",
+        "t2": "Pobre — sustenta-se sem luxo",
+        "t3": "Comum — consegue se virar",
+        "t4": "Próspera — vive conforme sua posição",
+        "t5": "Opulenta — vive confortavelmente",
+        "t6": "Rica — nada falta à família",
+        "t7": "Decadente — banquetes de 77 pratos"
+      },
+      "lands": {
+        "t0": "Sem terras",
+        "t1": "Terras minúsculas (até 1 cidade pequena)",
+        "t2": "Pequena extensão de terras ou ilha pequena",
+        "t3": "Extensão modesta ou ilha média",
+        "t4": "Área com vários acidentes geográficos",
+        "t5": "Grande área por vasta distância",
+        "t6": "Área imensa de Westeros",
+        "t7": "Maior parte ou todos os Sete Reinos"
+      }
+    },
+    "HouseFortune": {
+      "DialogTitle": "Sorte da Casa (Fortuna)",
+      "CardTitle": "Sorte da Casa",
+      "Roller": "Administrador / Rolador",
+      "HouseMaxStatus": "Status Máximo da Casa",
+      "StatusPool": "Parada de Status (Dados)",
+      "StewardshipBonus": "Bônus de Administração (+B)",
+      "BannerHouseDice": "Dados de Brasões Vassalos (+D)",
+      "InfluenceSpend": "Gastar Influência (5 pts = +1d6)",
+      "ExtraMod": "Modificador Extra",
+      "AutomaticModifiers": "Modificadores Automáticos",
+      "HoldingsMod": "Posses",
+      "ManualMod": "Manual da Ficha",
+      "HoldingDice": "Dados de Posses",
+      "InfluenceSpentLabel": "Influência Gasta ({spent} pts)",
+      "SkipAndGain": "Não Rolar (+1 Recurso)",
+      "SkipResourceLabel": "Se optar por não rolar este mês, +1 em:",
+      "SkippedTitle": "Sorte da Casa Dispensada",
+      "SkippedDesc": "A casa optou por não rolar Sorte da Casa este mês e recebeu +1 em",
+      "TableRef": "Tabela 6-18",
+      "Outcomes": {
+        "disaster": {
+          "Name": "Desastre",
+          "Description": "Um evento de proporções catastróficas — peste, ódio de um lorde ou do rei, desgraça de um aliado ou criminalidade generalizada.",
+          "Effect": "Efeito (Cap. 11): Reduz 1 recurso da casa em 1 a 6 pontos, ou 2 recursos em 1 a 3 pontos cada."
+        },
+        "bane": {
+          "Name": "Maldição",
+          "Description": "Um revés significativo — bandoleiros, clima ruim, praga nas plantações, deserção ou onda de crimes.",
+          "Effect": "Efeito (Cap. 11): Reduz 1 recurso em 1 a 3 pontos, ou 2 recursos em 1 ponto cada."
+        },
+        "decline": {
+          "Name": "Declínio",
+          "Description": "Uma mudança negativa na sorte da casa, como perda de terras, enfraquecimento de defesas ou início de uma doença.",
+          "Effect": "Efeito (Cap. 11): Reduz 1 recurso da casa em 1 ponto."
+        },
+        "growth": {
+          "Name": "Crescimento",
+          "Description": "Melhora gradual de um recurso, como novas terras, aumento populacional ou virada positiva na economia.",
+          "Effect": "Efeito (Cap. 11): Aumenta 1 recurso da casa em 1 ponto."
+        },
+        "blessing": {
+          "Name": "Bênção",
+          "Description": "Um benefício menor positivo — alianças úteis, convite para torneio importante ou visita de um lorde poderoso.",
+          "Effect": "Efeito (Cap. 11): Aumenta 1 recurso em 1 a 3 pontos, ou 2 recursos em 1 ponto cada."
+        },
+        "boon": {
+          "Name": "Dádiva",
+          "Description": "Um benefício considerável — boas graças do rei ou lorde, recompensa financeira inesperada, aliança benéfica ou casamento lucrativo.",
+          "Effect": "Efeito (Cap. 11): Aumenta 1 recurso da casa em 1 a 6 pontos, ou 2 recursos em 1 a 3 pontos cada."
+        }
+      }
+    },
+    "HouseCreator": {
+      "Title": "Assistente de Criação de Casa",
+      "OpenWizard": "Criar Casa",
+      "OpenWizardHint": "Abrir o Assistente Automatizado de Criação de Casa (Cap. 6)",
+      "MinorHouseBtn": "Casa Menor",
+      "RollResourcesBtn": "Rolar",
+      "RollResourcesTitle": "Rolar Recursos da Casa",
+      "RollResourcesHint": "Escolha o Reino (ou role 3d6) e o tipo de Casa para gerar os 7 recursos iniciais.",
+      "LockedTooltip": "Ficha já editada. Peça ao Narrador para liberar 'Permitir Resetar Fichas de Casa' nas Configurações do Sistema.",
+      "LockedWarning": "Esta ficha de Casa já foi editada. O Narrador precisa ativar 'Permitir Resetar Fichas de Casa' nas configurações do sistema para recriá-la.",
+      "ResetBanner": "Modo Reset ativo (liberado pelo Narrador): aplicar irá substituir os recursos, posses e eventos atuais desta Casa.",
+      "Steps": {
+        "Realm": "Reino",
+        "Resources": "Recursos",
+        "History": "História",
+        "Holdings": "Posses & Lema"
+      },
+      "Step1Heading": "Passo 1: Reino e Tipo de Casa",
+      "Step2Heading": "Passo 2: Recursos Iniciais",
+      "Step3Heading": "Passo 3: Fundação e Eventos Históricos",
+      "Step4Heading": "Passo 4: Posses, Nome, Lema e Brasão",
+      "HouseMode": "Tipo de Casa",
+      "ModeNormal": "Casa Nobre (7d6 por recurso)",
+      "ModeMinor": "Casa Menor / Brasão Vassalo (5d6 por recurso)",
+      "LiegeHouseOptional": "Casa Suserana (opcional)",
+      "NoLiegeHouse": "Nenhuma (usar suserano do Reino)",
+      "SelectRealm": "Reino de Westeros (Tabela 6-1)",
+      "AskRealm": "Em qual dos Sete Reinos está a Casa?",
+      "RandomRealm3d6": "Aleatório (Rolar 3d6 — Tabela 6-1)",
+      "RollRealm": "Rolar Reino (3d6)",
+      "RealmRollResult": "Resultado da rolagem 3d6",
+      "RealmModifiersTitle": "Modificadores do Reino (Tabela 6-2)",
+      "RollAllResources": "Rolar Todos",
+      "ClearPlayerRolls": "Limpar +1d6",
+      "RealmModCol": "Reino",
+      "PlayerModCol": "Jogadores",
+      "EventModCol": "Eventos",
+      "RatingCol": "Nível / Descrição",
+      "AddPlayerRollHint": "Adicionar +1d6 de um jogador (máximo 2 rolagens extras por recurso)",
+      "MaxLordStatusLabel": "Status Máximo do Lorde (Tabela 6-5)",
+      "Founding": "Fundação (Tabela 6-3)",
+      "RollFounding": "Rolar Fundação (1d6)",
+      "RollEvents": "Rolar Eventos (3d6)",
+      "OriginBadge": "Origem",
+      "OriginLabel": "Origem da Casa",
+      "NoEventsYet": "Clique em 'Rolar Eventos (3d6)' para gerar a história da Casa.",
+      "NoFeature": "Sem característica (Estéril)",
+      "NoHoldingsYet": "Nenhuma posse adicionada (opcional — você também pode adicionar depois na ficha).",
+      "RandomName": "Nome Aleatório",
+      "RandomMotto": "Lema Aleatório",
+      "RandomizeAll": "Gerar Tudo",
+      "GenerateHeraldry": "Gerar Brasão aleatório automaticamente (Armoria)",
+      "ApplyToHouse": "Aplicar na Ficha da Casa",
+      "CreateHouse": "Criar Casa",
+      "RollResourcesFirst": "Role os recursos no Passo 2 antes de aplicar na Casa.",
+      "AppliedNotice": "Casa '{name}' configurada com sucesso!",
+      "ResourcesRolledNotice": "Recursos de '{name}' rolados para {realm}!",
+      "HousePrefix": "Casa",
+      "PlayerCount": "Jogadores adicionando +1d6 (0 a 14)",
+      "MinorHouseTitle": "Gerar Casa Menor / Vassala Aleatória",
+      "MinorHouseHint": "Cria uma nova Casa Menor (5d6 por recurso) com eventos históricos, lema e brasão procedural.",
+      "GenerateMinorHouse": "Gerar Casa Menor",
+      "OptionalName": "Nome da Casa (opcional)",
+      "RandomNamePlaceholder": "Deixe em branco para nome aleatório",
+      "LinkToLiegeLabel": "Vincular como Brasão Vassalo de",
+      "MinorHouseCreated": "Casa Menor '{name}' criada em {realm}!",
+      "SampleMottos": {
+        "1": "Com coragem e honestidade",
+        "2": "Nem impetuoso, nem hesitante",
+        "3": "Pelos vigilantes",
+        "4": "Coragem frente à oposição",
+        "5": "Sempre preparados",
+        "6": "O gamo encurralado torna-se um leão",
+        "7": "Lutei e venci",
+        "8": "Nem exultante, nem pesaroso",
+        "9": "Os primeiros e últimos na batalha",
+        "10": "Por fidelidade e valentia"
       }
     }
   }

@@ -5,10 +5,30 @@
       <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
       <span>{{localize "GOT.Sheets.House.SheetTitle"}}</span>
     </div>
-    <button type="button" class="got-house-fortune-btn" data-action="rollFortune">
-      <i class="fa-solid fa-dice-d6" aria-hidden="true"></i>
-      <span>{{localize "GOT.Sheets.House.RollFortune"}}</span>
-    </button>
+    <div class="got-house-topbar-actions">
+      <button
+        type="button"
+        class="got-house-action-btn"
+        data-action="openHouseCreator"
+        {{#unless canCreateHouse}}disabled title="{{localize 'GOT.HouseCreator.LockedTooltip'}}"{{else}}title="{{localize 'GOT.HouseCreator.OpenWizardHint'}}"{{/unless}}
+      >
+        <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+        <span>{{localize "GOT.HouseCreator.OpenWizard"}}</span>
+      </button>
+      <button
+        type="button"
+        class="got-house-action-btn"
+        data-action="generateMinorHouse"
+        title="{{localize 'GOT.HouseCreator.MinorHouseHint'}}"
+      >
+        <i class="fa-solid fa-chess-rook" aria-hidden="true"></i>
+        <span>{{localize "GOT.HouseCreator.MinorHouseBtn"}}</span>
+      </button>
+      <button type="button" class="got-house-fortune-btn" data-action="rollFortune">
+        <i class="fa-solid fa-dice-d6" aria-hidden="true"></i>
+        <span>{{localize "GOT.Sheets.House.RollFortune"}}</span>
+      </button>
+    </div>
   </div>
 
   <!-- Folha da Casa (Pergaminho Clássico) -->
@@ -41,7 +61,18 @@
           </label>
 
           <!-- Cabeçalho RECURSOS -->
-          <div class="got-house-crimson-bar got-mt-xs">{{localize "GOT.Sheets.House.Resources"}}</div>
+          <div class="got-house-crimson-bar got-house-bar-actions got-mt-xs">
+            <span>{{localize "GOT.Sheets.House.Resources"}}</span>
+            <button
+              type="button"
+              class="got-house-bar-roll"
+              data-action="rollResources"
+              {{#unless canCreateHouse}}disabled title="{{localize 'GOT.HouseCreator.LockedTooltip'}}"{{else}}title="{{localize 'GOT.HouseCreator.RollResourcesTitle'}}"{{/unless}}
+            >
+              <i class="fa-solid fa-dice-d6" aria-hidden="true"></i>
+              <span>{{localize "GOT.HouseCreator.RollResourcesBtn"}}</span>
+            </button>
+          </div>
 
           <!-- Legenda das colunas de Recursos -->
           <div class="got-house-res-head">
@@ -56,7 +87,7 @@
           <div class="got-house-res-list">
             {{#each resources}}
               <div class="got-house-res-row">
-                <div class="got-house-shield-cell" title="{{localize 'GOT.Sheets.House.Total'}}">
+                <div class="got-house-shield-cell" title="{{ratingLabel}}">
                   <span class="got-house-shield-val">{{total}}</span>
                 </div>
                 <div class="got-house-bronze-cell">{{label}}</div>
@@ -123,21 +154,54 @@
           <span>{{localize "GOT.Sheets.House.Members"}}</span>
           <span class="got-house-members-count">{{houseMembers.length}}</span>
         </div>
-        <div class="got-house-box-body">
+        <div class="got-house-box-body got-house-members-body">
           {{#if houseMembers.length}}
-            <div class="got-house-members-grid">
+            <ul class="got-house-members-list">
               {{#each houseMembers}}
-                <button type="button" class="got-house-member-card" data-action="openMember" data-actor-id="{{this.id}}">
-                  <img class="got-house-member-img" src="{{this.img}}" alt="{{this.name}}" />
-                  <span class="got-house-member-info">
-                    <strong class="got-house-member-name">{{this.name}}</strong>
-                    {{#if this.playerName}}
-                      <span class="got-house-member-player">{{this.playerName}}</span>
-                    {{/if}}
-                  </span>
-                </button>
+                <li class="got-house-member-row{{#if this.isHead}} is-lord{{/if}}">
+                  <button
+                    type="button"
+                    class="got-house-member-link"
+                    data-action="openMember"
+                    data-actor-id="{{this.id}}"
+                  >
+                    <img
+                      class="got-house-member-img"
+                      src="{{this.img}}"
+                      alt="{{this.name}}"
+                      width="28"
+                      height="28"
+                    />
+                    <span class="got-house-member-info">
+                      <span class="got-house-member-name-line">
+                        {{#if this.isHead}}
+                          <i class="fa-solid fa-crown got-house-lord-icon" aria-hidden="true"></i>
+                        {{/if}}
+                        <strong class="got-house-member-name">{{this.name}}</strong>
+                      </span>
+                      {{#if this.playerName}}
+                        <span class="got-house-member-player">{{this.playerName}}</span>
+                      {{/if}}
+                    </span>
+                  </button>
+                  <select
+                    class="got-house-member-role"
+                    data-member-role-select
+                    data-actor-id="{{this.id}}"
+                    aria-label="{{localize 'GOT.Sheets.House.MemberRole'}} — {{this.name}}"
+                  >
+                    <option value="">— {{localize "GOT.Sheets.House.SelectRole"}} —</option>
+                    {{#each this.roleOptions}}
+                      <option
+                        value="{{this.key}}"
+                        {{#if this.selected}}selected{{/if}}
+                        {{#if this.disabled}}disabled{{/if}}
+                      >{{this.label}}</option>
+                    {{/each}}
+                  </select>
+                </li>
               {{/each}}
-            </div>
+            </ul>
           {{else}}
             <p class="got-house-members-empty">{{localize "GOT.Sheets.House.NoMembers"}}</p>
           {{/if}}
