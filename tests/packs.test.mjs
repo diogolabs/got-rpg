@@ -9,6 +9,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const EXPECTED_MINIMUMS = {
   armas: 50,
+  "qualidades-armas": 23,
   armaduras: 15,
   venenos: 15,
   equipamentos: 40,
@@ -22,7 +23,7 @@ const EXPECTED_MINIMUMS = {
 
 test("every pack in system.json has a valid, complete JSON source with canonical keys and unique names", () => {
   const manifest = JSON.parse(readFileSync(resolve(ROOT, "system.json"), "utf8"));
-  assert.equal(manifest.packs.length, 10);
+  assert.equal(manifest.packs.length, 11);
 
   for (const pack of manifest.packs) {
     const srcPath = resolve(ROOT, "src/packs", pack.name, `${pack.name}.json`);
@@ -45,9 +46,17 @@ test("every pack in system.json has a valid, complete JSON source with canonical
 
       if (entry.type === "weapon") {
         assert.ok(entry.system.abilityKey in GOT_CONFIG.ABILITIES);
+        assert.ok(
+          entry.system.damageAbility === "" || entry.system.damageAbility in GOT_CONFIG.ABILITIES,
+          `Invalid damageAbility '${entry.system.damageAbility}' on ${entry.name}`
+        );
         for (const q of entry.system.qualities ?? []) {
-          assert.ok(q in GOT_CONFIG.WEAPON_QUALITIES, `Unknown weapon quality ${q}`);
+          const key = typeof q === "string" ? q : q.key;
+          assert.ok(key in GOT_CONFIG.WEAPON_QUALITIES, `Unknown weapon quality ${key}`);
         }
+      }
+      if (entry.type === "weaponQuality") {
+        assert.ok(entry.system.key in GOT_CONFIG.WEAPON_QUALITIES, `Unknown weaponQuality key ${entry.system.key}`);
       }
       if (entry.type === "armor") {
         for (const q of entry.system.qualities ?? []) {

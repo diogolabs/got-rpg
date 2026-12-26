@@ -1,5 +1,11 @@
 import { GOT_CONFIG } from "../config.mjs";
-import { evaluateWeaponDamage } from "../rolls/roll-math.mjs";
+import {
+  computeWeaponAttackParams,
+  evaluateWeaponDamage,
+  formatWeaponQualityLabel,
+  hasWeaponQuality,
+  matchCharacterSpecialty
+} from "../rolls/roll-math.mjs";
 import { normalizeCharacterSubmitData } from "./sheet-helpers.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -131,40 +137,65 @@ export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     context.injuryBoxes = buildPenaltyBoxes(system.combat.injuries, "");
     context.woundBoxes = buildPenaltyBoxes(system.combat.wounds, "D");
 
+    const localize = (k) => game.i18n.localize(k);
     const items = this.actor.items.contents;
+    const strengthSpec = matchCharacterSpecialty(
+      system.abilities.athletics?.specialties ?? [],
+      "strength",
+      localize
+    );
+    const strengthRank = Number(strengthSpec?.rank ?? 0);
+
     context.weapons = items
       .filter((i) => i.type === "weapon")
       .map((w) => {
-        const isAdaptable = w.system.qualities.includes("adaptable");
+        const isAdaptable = hasWeaponQuality(w.system.qualities, "adaptable");
+        const isPowerful = hasWeaponQuality(w.system.qualities, "powerful");
         const isTwoHanded = w.system.equippedState === "twoHanded";
         const abData = system.abilities[w.system.abilityKey] ?? { rank: 2, modifier: 0, specialties: [] };
         const pool = Number(abData.rank ?? 2) + Number(abData.modifier ?? 0);
-        const spec = w.system.specialtyKey
-          ? (abData.specialties ?? []).find(
-              (s) => s.key === w.system.specialtyKey || s.label === w.system.specialtyKey
-            )
-          : null;
-        const bonus = Number(spec?.rank ?? 0);
-        const testLabel = bonus > 0 ? `${pool}D+${bonus}B` : `${pool}D`;
-        const qualitiesText = (w.system.qualities ?? [])
-          .map((q) => {
-            const labelKey = GOT_CONFIG.WEAPON_QUALITIES[q]?.label;
-            return labelKey ? game.i18n.localize(labelKey) : q;
-          })
-          .join(", ");
+        const spec = matchCharacterSpecialty(abData.specialties ?? [], w.system.specialtyKey, localize);
+
+        const attack = computeWeaponAttackParams({
+          pool,
+          specialtyRank: Number(spec?.rank ?? 0),
+          training: Number(w.system.training ?? 0),
+          qualityTier: w.system.qualityTier || "common"
+        });
+
+        const qualityLabels = (w.system.qualities ?? [])
+          .map((q) => formatWeaponQualityLabel(q, localize))
+          .filter(Boolean);
+        if (w.system.qualityTier && w.system.qualityTier !== "common") {
+          const tierCfg = GOT_CONFIG.WEAPON_QUALITY_TIERS[w.system.qualityTier];
+          if (tierCfg) qualityLabels.unshift(localize(tierCfg.label));
+        }
+        const qualitiesText = qualityLabels.join(", ");
+
+        const rawDamage = evaluateWeaponDamage(
+          {
+            damageAbility: w.system.damageAbility,
+            damageModifier: w.system.damageModifier,
+            damageFormula: w.system.damageFormula
+          },
+          system.abilities,
+          {
+            isAdaptable,
+            isTwoHanded,
+            qualityTier: w.system.qualityTier || "common",
+            powerfulBonus: isPowerful ? strengthRank : 0
+          }
+        );
 
         return {
           id: w.id,
           name: w.name,
           img: w.img,
           system: w.system,
-          testLabel,
+          testLabel: attack.testLabel,
           qualitiesText,
-          equippedLabel: game.i18n.localize(GOT_CONFIG.EQUIPPED_STATES[w.system.equippedState]?.label ?? ""),
-          computedDamage: evaluateWeaponDamage(w.system.damageFormula, system.abilities, {
-            isAdaptable,
-            isTwoHanded
-          })
+          equippedLabel: localize(GOT_CONFIG.EQUIPPED_STATES[w.system.equippedState]?.label ?? ""),
+          computedDamage: rawDamage > 0 ? rawDamage : "—"
         };
       });
 
@@ -204,7 +235,7 @@ export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   static async #onRollWeapon(event, target) {
     const item = this.actor.items.get(target.dataset.itemId);
     if (!item) return null;
-    return this.actor.rollAbility(item.system.abilityKey || "fighting", item.system.specialtyKey || null, {
+    return this.actor.rollWeapon(item, {
       showDialog: !event.shiftKey
     });
   }

@@ -1,4 +1,5 @@
 import { GOT_CONFIG } from "../config.mjs";
+import { normalizeWeaponQuality, parseDamageFormula } from "../rolls/roll-math.mjs";
 
 const fields = foundry.data.fields;
 
@@ -12,9 +13,24 @@ export class WeaponDataModel extends foundry.abstract.TypeDataModel {
       }),
       specialtyKey: new fields.StringField({ blank: true }),
       training: new fields.NumberField({ integer: true, min: 0, initial: 0 }),
-      damageFormula: new fields.StringField({ initial: "athletics" }),
+      qualityTier: new fields.StringField({
+        choices: Object.keys(GOT_CONFIG.WEAPON_QUALITY_TIERS),
+        initial: "common"
+      }),
+      damageAbility: new fields.StringField({
+        choices: ["", ...Object.keys(GOT_CONFIG.ABILITIES)],
+        initial: "athletics"
+      }),
+      damageModifier: new fields.NumberField({ integer: true, initial: 0 }),
+      damageFormula: new fields.StringField({ blank: true, initial: "" }),
       qualities: new fields.ArrayField(
-        new fields.StringField({ choices: Object.keys(GOT_CONFIG.WEAPON_QUALITIES) })
+        new fields.SchemaField({
+          key: new fields.StringField({ blank: true }),
+          name: new fields.StringField({ blank: true }),
+          value: new fields.StringField({ blank: true }),
+          description: new fields.HTMLField({ blank: true }),
+          uuid: new fields.StringField({ blank: true })
+        })
       ),
       reach: new fields.StringField({ blank: true }),
       equippedState: new fields.StringField({
@@ -23,6 +39,32 @@ export class WeaponDataModel extends foundry.abstract.TypeDataModel {
       }),
       cost: new fields.StringField({ blank: true }),
       weight: new fields.NumberField({ min: 0, initial: 0 })
+    };
+  }
+
+  static migrateData(source) {
+    if (source && typeof source === "object") {
+      if (Array.isArray(source.qualities)) {
+        source.qualities = source.qualities.map((q) => normalizeWeaponQuality(q));
+      }
+      if (source.damageAbility === undefined && typeof source.damageFormula === "string" && source.damageFormula.trim()) {
+        const parsed = parseDamageFormula(source.damageFormula);
+        if (!parsed.damageAbility || parsed.damageAbility in GOT_CONFIG.ABILITIES) {
+          source.damageAbility = parsed.damageAbility;
+          source.damageModifier = parsed.damageModifier;
+        }
+      }
+    }
+    return super.migrateData(source);
+  }
+}
+
+export class WeaponQualityDataModel extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      key: new fields.StringField({ blank: true }),
+      value: new fields.StringField({ blank: true }),
+      description: new fields.HTMLField({ blank: true })
     };
   }
 }

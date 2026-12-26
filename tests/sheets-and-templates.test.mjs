@@ -266,3 +266,14 @@ test("character-sheet.hbs uses 2-page Stitch folio tabs (front, back), trackers,
   assert.match(content, /data-specialty-name/);
   assert.match(content, /data-specialty-rank/);
 });
+
+test("item-sheet.hbs has weapon specialty dropdown, damage ability/modifier fields, quality tier, and drag-and-drop qualities", () => {
+  const content = readFileSync(resolve(ROOT, "templates/items/item-sheet.hbs"), "utf8");
+  assert.match(content, /name="system\.specialtyKey"/);
+  assert.match(content, /name="system\.damageAbility"/);
+  assert.match(content, /name="system\.damageModifier"/);
+  assert.match(content, /name="system\.qualityTier"/);
+  assert.match(content, /data-weapon-qualities-dropzone/);
+  assert.match(content, /data-action="addWeaponQuality"/);
+  assert.match(content, /data-action="removeWeaponQuality"/);
+});

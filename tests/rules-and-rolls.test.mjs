@@ -3,7 +3,11 @@ import assert from "node:assert/strict";
 import {
   computeDegreesOfSuccess,
   buildRollFormula,
-  evaluateWeaponDamage
+  evaluateWeaponDamage,
+  computeWeaponAttackParams,
+  matchCharacterSpecialty,
+  formatWeaponQualityLabel,
+  getWeaponQualityNumericValue
 } from "../module/rolls/roll-math.mjs";
 import { computeCharacterDerivedStats } from "../module/data/derived-math.mjs";
 
@@ -57,7 +61,7 @@ test("buildRollFormula handles bonus dice, penalties, reroll 1s, and modifiers",
   );
 });
 
-test("evaluateWeaponDamage resolves canonical ability keys and adaptable two-handed bonus", () => {
+test("evaluateWeaponDamage resolves canonical ability keys, structured inputs, quality tiers, and adaptable/powerful bonuses", () => {
   const abilities = { athletics: { rank: 4 }, agility: { rank: 3 } };
   assert.equal(evaluateWeaponDamage("athletics + 1", abilities), 5);
   assert.equal(
@@ -66,6 +70,66 @@ test("evaluateWeaponDamage resolves canonical ability keys and adaptable two-han
   );
   assert.equal(evaluateWeaponDamage("agility - 5", abilities), 1);
   assert.equal(evaluateWeaponDamage("3", abilities), 3);
+  assert.equal(
+    evaluateWeaponDamage({ damageAbility: "athletics", damageModifier: 2 }, abilities, {
+      qualityTier: "extraordinary",
+      powerfulBonus: 2
+    }),
+    9
+  );
+  assert.equal(evaluateWeaponDamage({ damageAbility: "", damageModifier: 0 }, abilities), 0);
+});
+
+test("computeWeaponAttackParams enforces Chapter 9 Training penalty and Table 7-4 Quality Tiers", () => {
+  // Whip (2B training) with 0B specialty -> -2D penalty
+  const whip0 = computeWeaponAttackParams({ pool: 4, specialtyRank: 0, training: 2 });
+  assert.equal(whip0.bonusDice, 0);
+  assert.equal(whip0.trainingDicePenalty, 2);
+  assert.equal(whip0.dicePenalty, 2);
+  assert.equal(whip0.testLabel, "4D-2D");
+
+  // Whip (2B training) with 1B specialty -> 0B and -1D penalty
+  const whip1 = computeWeaponAttackParams({ pool: 4, specialtyRank: 1, training: 2 });
+  assert.equal(whip1.bonusDice, 0);
+  assert.equal(whip1.trainingDicePenalty, 1);
+  assert.equal(whip1.testLabel, "4D-1D");
+
+  // Whip (2B training) with 2B specialty -> 0B, no penalty
+  const whip2 = computeWeaponAttackParams({ pool: 4, specialtyRank: 2, training: 2 });
+  assert.equal(whip2.bonusDice, 0);
+  assert.equal(whip2.trainingDicePenalty, 0);
+  assert.equal(whip2.testLabel, "4D");
+
+  // Superior weapon with 3B specialty and 1B training -> +2B and +1 modifier
+  const sup = computeWeaponAttackParams({ pool: 4, specialtyRank: 3, training: 1, qualityTier: "superior" });
+  assert.equal(sup.bonusDice, 2);
+  assert.equal(sup.modifier, 1);
+  assert.equal(sup.testLabel, "4D+2B+1");
+
+  // Poor weapon -> -1D penalty
+  const poor = computeWeaponAttackParams({ pool: 3, specialtyRank: 0, training: 0, qualityTier: "poor" });
+  assert.equal(poor.tierDicePenalty, 1);
+  assert.equal(poor.testLabel, "3D-1D");
+});
+
+test("matchCharacterSpecialty matches canonical keys against player-typed Portuguese labels", () => {
+  const ptMap = { "GOT.Specialties.longBlades": "Lâminas Longas", "GOT.Specialties.bludgeons": "Esmagamento" };
+  const loc = (k) => ptMap[k] ?? k;
+  const specs = [{ key: "", label: "Laminas Longas", rank: 2 }];
+
+  const matched = matchCharacterSpecialty(specs, "longBlades", loc);
+  assert.equal(matched?.rank, 2);
+  assert.equal(matchCharacterSpecialty(specs, "Lâminas Longas", loc)?.rank, 2);
+  assert.equal(matchCharacterSpecialty(specs, "bludgeons", loc), null);
+});
+
+test("formatWeaponQualityLabel and getWeaponQualityNumericValue handle structured and legacy qualities", () => {
+  const loc = (k) => ({ "GOT.WeaponQualities.shattering": "Estilhaçadora", "GOT.WeaponQualities.reload": "Recarga" }[k] ?? k);
+  assert.equal(formatWeaponQualityLabel({ key: "shattering", name: "Estilhaçadora", value: "2" }, loc), "Estilhaçadora 2");
+  assert.equal(formatWeaponQualityLabel({ key: "reload", name: "Recarga", value: "Maior" }, loc), "Recarga (Maior)");
+  assert.equal(formatWeaponQualityLabel("shattering", loc), "Estilhaçadora");
+  assert.equal(getWeaponQualityNumericValue([{ key: "bulk", value: "2" }], "bulk"), 2);
+  assert.equal(getWeaponQualityNumericValue(["bulk"], "bulk"), 1);
 });
 
 test("computeCharacterDerivedStats calculates health, composure, defenses, armor, movement, and penalties", () => {

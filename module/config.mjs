@@ -122,29 +122,56 @@ export const GOT_CONFIG = Object.freeze({
   },
 
   WEAPON_QUALITIES: {
-    adaptable: { label: "GOT.WeaponQualities.adaptable" },
-    bulk: { label: "GOT.WeaponQualities.bulk" },
-    defensive: { label: "GOT.WeaponQualities.defensive" },
-    entangle: { label: "GOT.WeaponQualities.entangle" },
-    fast: { label: "GOT.WeaponQualities.fast" },
-    fragile: { label: "GOT.WeaponQualities.fragile" },
-    grab: { label: "GOT.WeaponQualities.grab" },
-    impale: { label: "GOT.WeaponQualities.impale" },
-    longRange: { label: "GOT.WeaponQualities.longRange" },
-    mount: { label: "GOT.WeaponQualities.mount" },
-    offHand: { label: "GOT.WeaponQualities.offHand" },
-    piercing: { label: "GOT.WeaponQualities.piercing" },
-    powerful: { label: "GOT.WeaponQualities.powerful" },
-    reach: { label: "GOT.WeaponQualities.reach" },
-    reload: { label: "GOT.WeaponQualities.reload" },
-    setForCharge: { label: "GOT.WeaponQualities.setForCharge" },
-    shattering: { label: "GOT.WeaponQualities.shattering" },
-    shortRange: { label: "GOT.WeaponQualities.shortRange" },
-    slow: { label: "GOT.WeaponQualities.slow" },
-    staggering: { label: "GOT.WeaponQualities.staggering" },
-    twoHanded: { label: "GOT.WeaponQualities.twoHanded" },
-    unwieldy: { label: "GOT.WeaponQualities.unwieldy" },
-    vicious: { label: "GOT.WeaponQualities.vicious" }
+    adaptable: { label: "GOT.WeaponQualities.adaptable", hasValue: false },
+    bulk: { label: "GOT.WeaponQualities.bulk", hasValue: true, defaultValue: "1" },
+    defensive: { label: "GOT.WeaponQualities.defensive", hasValue: true, defaultValue: "+1" },
+    entangle: { label: "GOT.WeaponQualities.entangle", hasValue: false },
+    fast: { label: "GOT.WeaponQualities.fast", hasValue: false },
+    fragile: { label: "GOT.WeaponQualities.fragile", hasValue: false },
+    grab: { label: "GOT.WeaponQualities.grab", hasValue: false },
+    impale: { label: "GOT.WeaponQualities.impale", hasValue: false },
+    longRange: { label: "GOT.WeaponQualities.longRange", hasValue: false },
+    mount: { label: "GOT.WeaponQualities.mount", hasValue: false },
+    offHand: { label: "GOT.WeaponQualities.offHand", hasValue: true, defaultValue: "+1" },
+    piercing: { label: "GOT.WeaponQualities.piercing", hasValue: true, defaultValue: "1" },
+    powerful: { label: "GOT.WeaponQualities.powerful", hasValue: false },
+    reach: { label: "GOT.WeaponQualities.reach", hasValue: false },
+    reload: { label: "GOT.WeaponQualities.reload", hasValue: true, defaultValue: "Menor" },
+    setForCharge: { label: "GOT.WeaponQualities.setForCharge", hasValue: false },
+    shattering: { label: "GOT.WeaponQualities.shattering", hasValue: true, defaultValue: "1" },
+    shortRange: { label: "GOT.WeaponQualities.shortRange", hasValue: false },
+    slow: { label: "GOT.WeaponQualities.slow", hasValue: false },
+    staggering: { label: "GOT.WeaponQualities.staggering", hasValue: false },
+    twoHanded: { label: "GOT.WeaponQualities.twoHanded", hasValue: false },
+    unwieldy: { label: "GOT.WeaponQualities.unwieldy", hasValue: false },
+    vicious: { label: "GOT.WeaponQualities.vicious", hasValue: false }
+  },
+
+  WEAPON_QUALITY_TIERS: {
+    poor: {
+      label: "GOT.WeaponQualityTiers.poor",
+      dicePenalty: 1,
+      attackModifier: 0,
+      damageModifier: 0
+    },
+    common: {
+      label: "GOT.WeaponQualityTiers.common",
+      dicePenalty: 0,
+      attackModifier: 0,
+      damageModifier: 0
+    },
+    superior: {
+      label: "GOT.WeaponQualityTiers.superior",
+      dicePenalty: 0,
+      attackModifier: 1,
+      damageModifier: 0
+    },
+    extraordinary: {
+      label: "GOT.WeaponQualityTiers.extraordinary",
+      dicePenalty: 0,
+      attackModifier: 1,
+      damageModifier: 1
+    }
   },
 
   ARMOR_QUALITIES: {

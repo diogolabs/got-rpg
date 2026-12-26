@@ -8,6 +8,7 @@
     },
     "Item": {
       "weapon": "Weapon",
+      "weaponQuality": "Weapon Quality",
       "armor": "Armor",
       "equipment": "Equipment",
       "poison": "Poison",
@@ -209,8 +210,23 @@
       "Item": {
         "Ability": "Ability",
         "Specialty": "Specialty",
+        "NoSpecialty": "— None —",
+        "ActorSpecialtiesGroup": "Character Specialties",
+        "StandardSpecialtiesGroup": "Standard Specialties",
         "Training": "Training",
+        "QualityTier": "Craftsmanship Quality",
+        "DamageAbility": "Damage Ability",
+        "DamageModifier": "Damage Modifier",
+        "DamageNone": "None (Fixed / None)",
         "EquippedState": "Equipped State",
+        "CanonicalQuality": "Standard Quality",
+        "CustomQuality": "Custom",
+        "QualityValue": "Value / Parameter",
+        "QualityValueShort": "Value",
+        "AddQualityPlaceholder": "Add quality...",
+        "DropQualityHint": "Drag Weapon Qualities from the compendium here or add one using the selector above.",
+        "DropQualityOnlyWarning": "Only Weapon Quality items can be dropped here.",
+        "NoWeaponQualities": "No qualities added.",
         "Penalty": "Penalty",
         "Bulk": "Bulk",
         "Quantity": "Quantity",
@@ -381,6 +397,12 @@
       "entangle": "Entangle",
       "setForCharge": "Set for Charge",
       "shortRange": "Short Range"
+    },
+    "WeaponQualityTiers": {
+      "poor": "Poor (-1D)",
+      "common": "Common",
+      "superior": "Superior (+1)",
+      "extraordinary": "Extraordinary (+1 / +1 Damage)"
     },
     "ArmorQualities": {
       "bulk": "Bulk",

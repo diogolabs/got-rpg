@@ -7,134 +7,241 @@
     </div>
   </header>
 
-  <div class="got-item-fields">
-    {{#if isWeapon}}
-      <label class="got-field">
-        <span>{{localize "GOT.Sheets.Item.Ability"}}</span>
-        <select name="system.abilityKey">
-          {{#each abilities}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
-        </select>
-      </label>
-      <label class="got-field">
-        <span>{{localize "GOT.Sheets.Item.Specialty"}}</span>
-        <input type="text" name="system.specialtyKey" value="{{system.specialtyKey}}" />
-      </label>
-      <label class="got-field">
-        <span>{{localize "GOT.Sheets.Item.Training"}}</span>
-        <input type="number" name="system.training" value="{{system.training}}" min="0" />
-      </label>
-      <label class="got-field">
-        <span>{{localize "GOT.Sheets.Combat.Damage"}}</span>
-        <input type="text" name="system.damageFormula" value="{{system.damageFormula}}" />
-      </label>
-      <label class="got-field">
-        <span>{{localize "GOT.Sheets.Item.EquippedState"}}</span>
-        <select name="system.equippedState">
-          {{#each equippedStates}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
-        </select>
-      </label>
-    {{/if}}
-
-    {{#if isArmor}}
-      <label class="got-field">
-        <span>{{localize "GOT.Sheets.Combat.ArmorRating"}}</span>
-        <input type="number" name="system.rating" value="{{system.rating}}" min="0" />
-      </label>
-      <label class="got-field">
-        <span>{{localize "GOT.Sheets.Item.Penalty"}}</span>
-        <input type="number" name="system.penalty" value="{{system.penalty}}" min="0" />
-      </label>
-      <label class="got-field">
-        <span>{{localize "GOT.Sheets.Item.Bulk"}}</span>
-        <input type="number" name="system.bulk" value="{{system.bulk}}" min="0" />
-      </label>
-    {{/if}}
-
-    {{#if isEquipment}}
-      <label class="got-field">
-        <span>{{localize "GOT.Sheets.Item.Quantity"}}</span>
-        <input type="number" name="system.quantity" value="{{system.quantity}}" min="0" />
-      </label>
-      <label class="got-field">
-        <span>{{localize "GOT.Sheets.Item.Cost"}}</span>
-        <input type="text" name="system.cost" value="{{system.cost}}" />
-      </label>
-    {{/if}}
-
-    {{#if isPoison}}
-      <label class="got-field">
-        <span>{{localize "GOT.Sheets.Poison.Delivery"}}</span>
-        <input type="text" name="system.delivery" value="{{system.delivery}}" />
-      </label>
-      <label class="got-field">
-        <span>{{localize "GOT.Sheets.Poison.Virulence"}}</span>
-        <input type="number" name="system.virulence" value="{{system.virulence}}" min="0" />
-      </label>
-      <label class="got-field">
-        <span>{{localize "GOT.Sheets.Poison.Toxicity"}}</span>
-        <input type="number" name="system.toxicity" value="{{system.toxicity}}" min="0" />
-      </label>
-      <label class="got-field">
-        <span>{{localize "GOT.Sheets.Poison.Diagnosis"}}</span>
-        <input type="number" name="system.diagnosis" value="{{system.diagnosis}}" min="0" />
-      </label>
-      <label class="got-field">
-        <span>{{localize "GOT.Sheets.Poison.Frequency"}}</span>
-        <input type="text" name="system.frequency" value="{{system.frequency}}" />
-      </label>
-      <label class="got-field">
-        <span>{{localize "GOT.Sheets.Poison.Doses"}}</span>
-        <input type="number" name="system.doses" value="{{system.doses}}" min="0" />
-      </label>
-      <label class="got-field got-field-wide">
-        <span>{{localize "GOT.Sheets.Poison.Effects"}}</span>
-        <input type="text" name="system.effects" value="{{system.effects}}" />
-      </label>
-    {{/if}}
-
-    {{#if isHolding}}
-      <label class="got-field">
-        <span>{{localize "GOT.Sheets.House.Resources"}}</span>
-        <select name="system.resource">
-          {{#each houseResources}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
-        </select>
-      </label>
-      <label class="got-field">
-        <span>{{localize "GOT.Sheets.Item.Investment"}}</span>
-        <input type="number" name="system.investment" value="{{system.investment}}" min="0" />
-      </label>
-      <label class="got-field">
-        <span>{{localize "GOT.Sheets.Item.FortuneModifier"}}</span>
-        <input type="number" name="system.fortuneModifier" value="{{system.fortuneModifier}}" />
-      </label>
-    {{/if}}
-
-    {{#if isEvent}}
-      {{#each houseResources}}
+  <div class="got-item-sheet-body">
+    <div class="got-item-fields">
+      {{#if isWeapon}}
         <label class="got-field">
-          <span>{{label}}</span>
-          <input type="number" name="system.modifiers.{{key}}" value="{{value}}" />
+          <span>{{localize "GOT.Sheets.Item.Ability"}}</span>
+          <select name="system.abilityKey">
+            {{#each abilities}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
         </label>
-      {{/each}}
+
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Item.Specialty"}}</span>
+          <select name="system.specialtyKey">
+            <option value="">{{localize "GOT.Sheets.Item.NoSpecialty"}}</option>
+            {{#if actorSpecialties.length}}
+              <optgroup label="{{localize 'GOT.Sheets.Item.ActorSpecialtiesGroup'}}">
+                {{#each actorSpecialties}}
+                  <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                {{/each}}
+              </optgroup>
+            {{/if}}
+            <optgroup label="{{localize 'GOT.Sheets.Item.StandardSpecialtiesGroup'}}">
+              {{#each standardSpecialties}}
+                <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+              {{/each}}
+            </optgroup>
+            {{#if customSpecialty}}
+              <option value="{{customSpecialty.value}}" selected>{{customSpecialty.label}}</option>
+            {{/if}}
+          </select>
+        </label>
+
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Item.Training"}} (B)</span>
+          <input type="number" name="system.training" value="{{system.training}}" min="0" />
+        </label>
+
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Item.QualityTier"}}</span>
+          <select name="system.qualityTier">
+            {{#each qualityTiers}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+        </label>
+
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Item.DamageAbility"}}</span>
+          <select name="system.damageAbility">
+            {{#each damageAbilities}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+        </label>
+
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Item.DamageModifier"}}</span>
+          <input type="number" name="system.damageModifier" value="{{damageModifier}}" />
+        </label>
+
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Item.EquippedState"}}</span>
+          <select name="system.equippedState">
+            {{#each equippedStates}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+        </label>
+
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Item.Cost"}}</span>
+          <input type="text" name="system.cost" value="{{system.cost}}" />
+        </label>
+      {{/if}}
+
+      {{#if isWeaponQuality}}
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Item.CanonicalQuality"}}</span>
+          <select name="system.key">
+            {{#each canonicalQualityKeys}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+        </label>
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Item.QualityValue"}}</span>
+          <input type="text" name="system.value" value="{{system.value}}" placeholder="1, +2, Menor..." />
+        </label>
+      {{/if}}
+
+      {{#if isArmor}}
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Combat.ArmorRating"}}</span>
+          <input type="number" name="system.rating" value="{{system.rating}}" min="0" />
+        </label>
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Item.Penalty"}}</span>
+          <input type="number" name="system.penalty" value="{{system.penalty}}" min="0" />
+        </label>
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Item.Bulk"}}</span>
+          <input type="number" name="system.bulk" value="{{system.bulk}}" min="0" />
+        </label>
+      {{/if}}
+
+      {{#if isEquipment}}
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Item.Quantity"}}</span>
+          <input type="number" name="system.quantity" value="{{system.quantity}}" min="0" />
+        </label>
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Item.Cost"}}</span>
+          <input type="text" name="system.cost" value="{{system.cost}}" />
+        </label>
+      {{/if}}
+
+      {{#if isPoison}}
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Poison.Delivery"}}</span>
+          <input type="text" name="system.delivery" value="{{system.delivery}}" />
+        </label>
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Poison.Virulence"}}</span>
+          <input type="number" name="system.virulence" value="{{system.virulence}}" min="0" />
+        </label>
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Poison.Toxicity"}}</span>
+          <input type="number" name="system.toxicity" value="{{system.toxicity}}" min="0" />
+        </label>
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Poison.Diagnosis"}}</span>
+          <input type="number" name="system.diagnosis" value="{{system.diagnosis}}" min="0" />
+        </label>
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Poison.Frequency"}}</span>
+          <input type="text" name="system.frequency" value="{{system.frequency}}" />
+        </label>
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Poison.Doses"}}</span>
+          <input type="number" name="system.doses" value="{{system.doses}}" min="0" />
+        </label>
+        <label class="got-field got-field-wide">
+          <span>{{localize "GOT.Sheets.Poison.Effects"}}</span>
+          <input type="text" name="system.effects" value="{{system.effects}}" />
+        </label>
+      {{/if}}
+
+      {{#if isHolding}}
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.House.Resources"}}</span>
+          <select name="system.resource">
+            {{#each houseResources}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+        </label>
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Item.Investment"}}</span>
+          <input type="number" name="system.investment" value="{{system.investment}}" min="0" />
+        </label>
+        <label class="got-field">
+          <span>{{localize "GOT.Sheets.Item.FortuneModifier"}}</span>
+          <input type="number" name="system.fortuneModifier" value="{{system.fortuneModifier}}" />
+        </label>
+      {{/if}}
+
+      {{#if isEvent}}
+        {{#each houseResources}}
+          <label class="got-field">
+            <span>{{label}}</span>
+            <input type="number" name="system.modifiers.{{key}}" value="{{value}}" />
+          </label>
+        {{/each}}
+      {{/if}}
+
+      {{#if isBenefit}}
+        <label class="got-field got-field-wide">
+          <span>{{localize "GOT.Sheets.Item.Requirements"}}</span>
+          <input type="text" name="system.requirements" value="{{system.requirements}}" />
+        </label>
+      {{/if}}
+
+      {{#if isDrawback}}
+        <label class="got-field got-field-wide">
+          <span>{{localize "GOT.Sheets.Item.Requirements"}}</span>
+          <input type="text" name="system.requirements" value="{{system.requirements}}" />
+        </label>
+      {{/if}}
+    </div>
+
+    {{#if isWeapon}}
+      <section class="got-weapon-qualities-section" data-weapon-qualities-dropzone>
+        <div class="got-weapon-qualities-header">
+          <span class="got-field-label">{{localize "GOT.Sheets.Combat.WeaponQualities"}}</span>
+          <div class="got-weapon-quality-adder">
+            <select data-add-quality-select>
+              <option value="">{{localize "GOT.Sheets.Item.AddQualityPlaceholder"}}</option>
+              {{#each availableQualities}}
+                <option value="{{key}}">{{label}}</option>
+              {{/each}}
+            </select>
+            <button type="button" class="got-icon-btn" data-action="addWeaponQuality" title="{{localize 'GOT.UI.Add'}}">+</button>
+          </div>
+        </div>
+
+        <p class="got-weapon-qualities-hint">{{localize "GOT.Sheets.Item.DropQualityHint"}}</p>
+
+        {{#if weaponQualities.length}}
+          <ul class="got-weapon-qualities-list">
+            {{#each weaponQualities}}
+              <li class="got-weapon-quality-row" title="{{plainDescription}}">
+                <div class="got-weapon-quality-main">
+                  <span class="got-weapon-quality-name">{{displayName}}</span>
+                  <input
+                    type="text"
+                    class="got-weapon-quality-value"
+                    data-quality-value
+                    data-index="{{index}}"
+                    value="{{value}}"
+                    placeholder="{{localize 'GOT.Sheets.Item.QualityValueShort'}}"
+                    title="{{localize 'GOT.Sheets.Item.QualityValue'}}"
+                  />
+                  <button
+                    type="button"
+                    class="got-icon-btn"
+                    data-action="removeWeaponQuality"
+                    data-index="{{index}}"
+                    title="{{localize 'GOT.UI.Delete'}}"
+                  >×</button>
+                </div>
+                {{#if plainDescription}}
+                  <p class="got-weapon-quality-desc">{{plainDescription}}</p>
+                {{/if}}
+              </li>
+            {{/each}}
+          </ul>
+        {{else}}
+          <div class="got-weapon-qualities-empty">{{localize "GOT.Sheets.Item.NoWeaponQualities"}}</div>
+        {{/if}}
+      </section>
     {{/if}}
 
-    {{#if isBenefit}}
-      <label class="got-field got-field-wide">
-        <span>{{localize "GOT.Sheets.Item.Requirements"}}</span>
-        <input type="text" name="system.requirements" value="{{system.requirements}}" />
-      </label>
-    {{/if}}
-
-    {{#if isDrawback}}
-      <label class="got-field got-field-wide">
-        <span>{{localize "GOT.Sheets.Item.Requirements"}}</span>
-        <input type="text" name="system.requirements" value="{{system.requirements}}" />
-      </label>
-    {{/if}}
-  </div>
-
-  <div class="got-bio-history">
-    <label class="got-field-label">{{localize "GOT.Sheets.Item.Description"}}</label>
-    <prose-mirror name="system.description" value="{{system.description}}">{{{system.description}}}</prose-mirror>
+    <div class="got-bio-history">
+      <label class="got-field-label">{{localize "GOT.Sheets.Item.Description"}}</label>
+      <prose-mirror name="system.description" value="{{system.description}}">{{{system.description}}}</prose-mirror>
+    </div>
   </div>
 </div>

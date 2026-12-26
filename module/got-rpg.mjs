@@ -6,6 +6,7 @@ import { UnitDataModel } from "./data/actor-unit.mjs";
 import { MountDataModel } from "./data/actor-mount.mjs";
 import {
   WeaponDataModel,
+  WeaponQualityDataModel,
   ArmorDataModel,
   EquipmentDataModel,
   PoisonDataModel,
@@ -72,6 +73,7 @@ Hooks.once("init", () => {
 
   Object.assign(CONFIG.Item.dataModels, {
     weapon: WeaponDataModel,
+    weaponQuality: WeaponQualityDataModel,
     armor: ArmorDataModel,
     equipment: EquipmentDataModel,
     poison: PoisonDataModel,

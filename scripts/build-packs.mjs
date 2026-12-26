@@ -10,6 +10,7 @@ const ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz
 
 const DEFAULT_ICONS = {
   weapon: "icons/svg/sword.svg",
+  weaponQuality: "icons/svg/aura.svg",
   armor: "icons/svg/shield.svg",
   equipment: "icons/svg/item-bag.svg",
   poison: "icons/svg/poison.svg",

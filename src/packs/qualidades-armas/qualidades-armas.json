@@ -1,0 +1,209 @@
+[
+  {
+    "name": "Adaptável",
+    "type": "weaponQuality",
+    "system": {
+      "key": "adaptable",
+      "value": "",
+      "description": "<p>Uma arma Adaptável é feita para ser usada com uma ou duas mãos. Quando você usa esta arma com duas mãos, aumente o dano da arma em +1.</p>"
+    }
+  },
+  {
+    "name": "Agarrar",
+    "type": "weaponQuality",
+    "system": {
+      "key": "grab",
+      "value": "",
+      "description": "<p>Sempre que você atingir um oponente com uma arma de Agarrar e igualar ou exceder o resultado passivo de Atletismo dele (Força se aplica), você pode agarrá-lo. Um oponente agarrado não pode se mover até que você o solte (ação livre) ou vença um teste oposto de Luta (Briga, ação menor), só pode atacar com armas de Briga ou Lâminas Curtas e sofre –5 na Defesa em Combate (mínimo 1).</p>"
+    }
+  },
+  {
+    "name": "Atordoante",
+    "type": "weaponQuality",
+    "system": {
+      "key": "staggering",
+      "value": "",
+      "description": "<p>Sempre que você obtiver dois ou mais graus de sucesso em um teste de Luta com uma arma Atordoante, pode sacrificar um grau para impedir que o inimigo use uma ação maior no próximo turno dele.</p>"
+    }
+  },
+  {
+    "name": "Comprida",
+    "type": "weaponQuality",
+    "system": {
+      "key": "reach",
+      "value": "",
+      "description": "<p>Você pode atacar oponentes a até 3 metros de distância com um teste de Luta. Contudo, atacar qualquer inimigo a menos de 3 metros de distância com uma arma Comprida impõe –1D em seu teste de Luta.</p>"
+    }
+  },
+  {
+    "name": "Contra Carga",
+    "type": "weaponQuality",
+    "system": {
+      "key": "setForCharge",
+      "value": "",
+      "description": "<p>Uma arma Contra Carga é desajeitada demais para combate normal e funciona apenas com a variação preparar contra carga da ação contra-ataque.</p>"
+    }
+  },
+  {
+    "name": "Cruel",
+    "type": "weaponQuality",
+    "system": {
+      "key": "vicious",
+      "value": "",
+      "description": "<p>Se você derrotar um inimigo com uma arma Cruel, a consequência da derrota é sempre a morte. A vítima pode queimar um Ponto de Destino para evitar este fim, como normal.</p>"
+    }
+  },
+  {
+    "name": "Curto Alcance",
+    "type": "weaponQuality",
+    "system": {
+      "key": "shortRange",
+      "value": "",
+      "description": "<p>Uma arma de Curto Alcance tem alcance efetivo de 10 metros sem penalidades. Você ainda pode atacar além deste alcance, sofrendo –1D para cada 10 metros adicionais.</p>"
+    }
+  },
+  {
+    "name": "Defensiva",
+    "type": "weaponQuality",
+    "system": {
+      "key": "defensive",
+      "value": "+1",
+      "description": "<p>Se você estiver empunhando uma arma Defensiva e não atacar com ela, adiciona o valor de Defensiva da arma à sua Defesa em Combate. Se também usar a qualidade Mão Inábil para adicionar dano, perde o bônus Defensivo até o início do seu próximo turno.</p>"
+    }
+  },
+  {
+    "name": "Desajeitada",
+    "type": "weaponQuality",
+    "system": {
+      "key": "unwieldy",
+      "value": "",
+      "description": "<p>Ao usar uma arma Desajeitada enquanto estiver montado, você sofre uma penalidade de –2D em qualquer teste de Luta ou Pontaria relacionado à arma.</p>"
+    }
+  },
+  {
+    "name": "Duas Mãos",
+    "type": "weaponQuality",
+    "system": {
+      "key": "twoHanded",
+      "value": "",
+      "description": "<p>Armas grandes precisam de duas mãos para serem empunhadas corretamente. Se você puder usar apenas uma mão, sofre –2D em seus testes de Luta.</p>"
+    }
+  },
+  {
+    "name": "Empalar",
+    "type": "weaponQuality",
+    "system": {
+      "key": "impale",
+      "value": "",
+      "description": "<p>Sempre que obtiver três ou mais graus de sucesso com uma arma de Empalar, atravessa seu oponente. Faça imediatamente um teste de Atletismo Desafiador (9): falha desarma você; sucesso impede o alvo de se mover, mas você não pode atacar com a arma até soltá-la (Atletismo, ação menor, Dificuldade 3 + Valor de Armadura do alvo).</p>"
+    }
+  },
+  {
+    "name": "Enredar",
+    "type": "weaponQuality",
+    "system": {
+      "key": "entangle",
+      "value": "",
+      "description": "<p>Um oponente atingido por uma arma de Enredar reduz seu movimento a 1 metro e sofre –5 em todos os testes. O alvo pode se libertar com uma ação maior e sucesso em Atletismo (Força) ou Agilidade (Contorcionismo) Desafiador (9). Você não pode fazer outros ataques com esta arma enquanto o alvo estiver preso.</p>"
+    }
+  },
+  {
+    "name": "Estilhaçadora",
+    "type": "weaponQuality",
+    "system": {
+      "key": "shattering",
+      "value": "1",
+      "description": "<p>Sempre que obtiver dois ou mais graus de sucesso em um teste de Luta com uma arma Estilhaçadora, reduz o Bônus Defensivo ou o Valor de Armadura do oponente na quantidade indicada. Afeta primeiro armas com Bônus Defensivo; reduzir a 0 destrói o equipamento.</p>"
+    }
+  },
+  {
+    "name": "Frágil",
+    "type": "weaponQuality",
+    "system": {
+      "key": "fragile",
+      "value": "",
+      "description": "<p>Sempre que você obtém dois ou mais graus de sucesso com uma arma Frágil, ela se quebra automaticamente.</p>"
+    }
+  },
+  {
+    "name": "Lenta",
+    "type": "weaponQuality",
+    "system": {
+      "key": "slow",
+      "value": "",
+      "description": "<p>Uma arma Lenta é pesada e difícil de usar com velocidade. Você não pode fazer Ataques Divididos com estas armas.</p>"
+    }
+  },
+  {
+    "name": "Longo Alcance",
+    "type": "weaponQuality",
+    "system": {
+      "key": "longRange",
+      "value": "",
+      "description": "<p>Se tiver linha de tiro, pode disparar contra alvos a até 100 metros sem penalidades. Para cada 100 metros adicionais, você sofre –1D em seu teste de Pontaria.</p>"
+    }
+  },
+  {
+    "name": "Mão Inábil",
+    "type": "weaponQuality",
+    "system": {
+      "key": "offHand",
+      "value": "+1",
+      "description": "<p>Permite usar a arma na mão inábil para adicionar o modificador de Mão Inábil ao dano da arma principal em um ataque com duas armas (ação maior).</p>"
+    }
+  },
+  {
+    "name": "Montada",
+    "type": "weaponQuality",
+    "system": {
+      "key": "mount",
+      "value": "",
+      "description": "<p>Armas Montadas são feitas para uso sobre um cavalo ou outra montaria. Usar estas armas a pé impõe –2D em seus testes de Luta.</p>"
+    }
+  },
+  {
+    "name": "Perfurante",
+    "type": "weaponQuality",
+    "system": {
+      "key": "piercing",
+      "value": "1",
+      "description": "<p>Sempre que atingir um oponente com uma arma Perfurante, seu dano ignora uma quantidade de Valor de Armadura igual ao número listado.</p>"
+    }
+  },
+  {
+    "name": "Poderosa",
+    "type": "weaponQuality",
+    "system": {
+      "key": "powerful",
+      "value": "",
+      "description": "<p>Para cada dado de bônus investido na especialidade Força (Atletismo), você pode aumentar o dano de uma arma Poderosa em +1.</p>"
+    }
+  },
+  {
+    "name": "Rápida",
+    "type": "weaponQuality",
+    "system": {
+      "key": "fast",
+      "value": "",
+      "description": "<p>Quando você faz um ataque dividido usando uma arma Rápida, recebe +1B em cada teste. Os dados de bônus pela qualidade Rápida podem exceder os limites normais.</p>"
+    }
+  },
+  {
+    "name": "Recarga",
+    "type": "weaponQuality",
+    "system": {
+      "key": "reload",
+      "value": "Menor",
+      "description": "<p>Exige uma ação para ser recarregada após ser disparada. A qualidade especifica o tipo de ação necessária para recarregar a arma — Menor ou Maior.</p>"
+    }
+  },
+  {
+    "name": "Volume",
+    "type": "weaponQuality",
+    "system": {
+      "key": "bulk",
+      "value": "1",
+      "description": "<p>O valor de Volume da arma soma-se ao seu Volume total (junto com armaduras). Para cada 2 pontos completos de Volume, reduza seu Movimento em 1 metro.</p>"
+    }
+  }
+]

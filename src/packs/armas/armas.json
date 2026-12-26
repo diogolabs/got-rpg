@@ -7,10 +7,25 @@
       "abilityKey": "fighting",
       "specialtyKey": "bludgeons",
       "training": 1,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 0,
       "damageFormula": "athletics",
       "qualities": [
-        "shattering",
-        "powerful"
+        {
+          "key": "shattering",
+          "name": "Estilhaçadora",
+          "value": "1",
+          "description": "<p>Sempre que obtiver dois ou mais graus de sucesso em um teste de Luta com uma arma Estilhaçadora, reduz o Bônus Defensivo ou o Valor de Armadura do oponente na quantidade indicada. Afeta primeiro armas com Bônus Defensivo; reduzir a 0 destrói o equipamento.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "powerful",
+          "name": "Poderosa",
+          "value": "",
+          "description": "<p>Para cada dado de bônus investido na especialidade Força (Atletismo), você pode aumentar o dano de uma arma Poderosa em +1.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "40 gp",
       "weight": 4
@@ -24,10 +39,25 @@
       "abilityKey": "fighting",
       "specialtyKey": "bludgeons",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 0,
       "damageFormula": "athletics",
       "qualities": [
-        "twoHanded",
-        "fast"
+        {
+          "key": "twoHanded",
+          "name": "Duas Mãos",
+          "value": "",
+          "description": "<p>Armas grandes precisam de duas mãos para serem empunhadas corretamente. Se você puder usar apenas uma mão, sofre –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "fast",
+          "name": "Rápida",
+          "value": "",
+          "description": "<p>Quando você faz um ataque dividido usando uma arma Rápida, recebe +1B em cada teste. Os dados de bônus pela qualidade Rápida podem exceder os limites normais.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "—",
       "weight": 2
@@ -41,6 +71,9 @@
       "abilityKey": "fighting",
       "specialtyKey": "bludgeons",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 0,
       "damageFormula": "athletics",
       "qualities": [],
       "cost": "50 gp",
@@ -55,11 +88,32 @@
       "abilityKey": "fighting",
       "specialtyKey": "bludgeons",
       "training": 2,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 3,
       "damageFormula": "athletics + 3",
       "qualities": [
-        "twoHanded",
-        "shattering",
-        "powerful"
+        {
+          "key": "twoHanded",
+          "name": "Duas Mãos",
+          "value": "",
+          "description": "<p>Armas grandes precisam de duas mãos para serem empunhadas corretamente. Se você puder usar apenas uma mão, sofre –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "shattering",
+          "name": "Estilhaçadora",
+          "value": "1",
+          "description": "<p>Sempre que obtiver dois ou mais graus de sucesso em um teste de Luta com uma arma Estilhaçadora, reduz o Bônus Defensivo ou o Valor de Armadura do oponente na quantidade indicada. Afeta primeiro armas com Bônus Defensivo; reduzir a 0 destrói o equipamento.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "powerful",
+          "name": "Poderosa",
+          "value": "",
+          "description": "<p>Para cada dado de bônus investido na especialidade Força (Atletismo), você pode aumentar o dano de uma arma Poderosa em +1.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "100 gp",
       "weight": 6
@@ -73,10 +127,25 @@
       "abilityKey": "fighting",
       "specialtyKey": "bludgeons",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 0,
       "damageFormula": "athletics",
       "qualities": [
-        "vicious",
-        "shattering"
+        {
+          "key": "vicious",
+          "name": "Cruel",
+          "value": "",
+          "description": "<p>Se você derrotar um inimigo com uma arma Cruel, a consequência da derrota é sempre a morte. A vítima pode queimar um Ponto de Destino para evitar este fim, como normal.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "shattering",
+          "name": "Estilhaçadora",
+          "value": "1",
+          "description": "<p>Sempre que obtiver dois ou mais graus de sucesso em um teste de Luta com uma arma Estilhaçadora, reduz o Bônus Defensivo ou o Valor de Armadura do oponente na quantidade indicada. Afeta primeiro armas com Bônus Defensivo; reduzir a 0 destrói o equipamento.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "80 gp",
       "weight": 4
@@ -90,13 +159,46 @@
       "abilityKey": "fighting",
       "specialtyKey": "bludgeons",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 1,
       "damageFormula": "athletics + 1",
       "qualities": [
-        "staggering",
-        "twoHanded",
-        "shattering",
-        "slow",
-        "bulk"
+        {
+          "key": "staggering",
+          "name": "Atordoante",
+          "value": "",
+          "description": "<p>Sempre que você obtiver dois ou mais graus de sucesso em um teste de Luta com uma arma Atordoante, pode sacrificar um grau para impedir que o inimigo use uma ação maior no próximo turno dele.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "twoHanded",
+          "name": "Duas Mãos",
+          "value": "",
+          "description": "<p>Armas grandes precisam de duas mãos para serem empunhadas corretamente. Se você puder usar apenas uma mão, sofre –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "shattering",
+          "name": "Estilhaçadora",
+          "value": "1",
+          "description": "<p>Sempre que obtiver dois ou mais graus de sucesso em um teste de Luta com uma arma Estilhaçadora, reduz o Bônus Defensivo ou o Valor de Armadura do oponente na quantidade indicada. Afeta primeiro armas com Bônus Defensivo; reduzir a 0 destrói o equipamento.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "slow",
+          "name": "Lenta",
+          "value": "",
+          "description": "<p>Uma arma Lenta é pesada e difícil de usar com velocidade. Você não pode fazer Ataques Divididos com estas armas.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "bulk",
+          "name": "Volume",
+          "value": "1",
+          "description": "<p>O valor de Volume da arma soma-se ao seu Volume total (junto com armaduras). Para cada 2 pontos completos de Volume, reduza seu Movimento em 1 metro.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "80 gp",
       "weight": 6.5
@@ -110,13 +212,46 @@
       "abilityKey": "fighting",
       "specialtyKey": "bludgeons",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 0,
       "damageFormula": "athletics",
       "qualities": [
-        "twoHanded",
-        "shattering",
-        "slow",
-        "powerful",
-        "bulk"
+        {
+          "key": "twoHanded",
+          "name": "Duas Mãos",
+          "value": "",
+          "description": "<p>Armas grandes precisam de duas mãos para serem empunhadas corretamente. Se você puder usar apenas uma mão, sofre –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "shattering",
+          "name": "Estilhaçadora",
+          "value": "2",
+          "description": "<p>Sempre que obtiver dois ou mais graus de sucesso em um teste de Luta com uma arma Estilhaçadora, reduz o Bônus Defensivo ou o Valor de Armadura do oponente na quantidade indicada. Afeta primeiro armas com Bônus Defensivo; reduzir a 0 destrói o equipamento.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "slow",
+          "name": "Lenta",
+          "value": "",
+          "description": "<p>Uma arma Lenta é pesada e difícil de usar com velocidade. Você não pode fazer Ataques Divididos com estas armas.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "powerful",
+          "name": "Poderosa",
+          "value": "",
+          "description": "<p>Para cada dado de bônus investido na especialidade Força (Atletismo), você pode aumentar o dano de uma arma Poderosa em +1.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "bulk",
+          "name": "Volume",
+          "value": "1",
+          "description": "<p>O valor de Volume da arma soma-se ao seu Volume total (junto com armaduras). Para cada 2 pontos completos de Volume, reduza seu Movimento em 1 metro.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "100 gp",
       "weight": 4
@@ -130,9 +265,18 @@
       "abilityKey": "fighting",
       "specialtyKey": "bludgeons",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": -1,
       "damageFormula": "athletics - 1",
       "qualities": [
-        "offHand"
+        {
+          "key": "offHand",
+          "name": "Mão Inábil",
+          "value": "+1",
+          "description": "<p>Permite usar a arma na mão inábil para adicionar o modificador de Mão Inábil ao dano da arma principal em um ataque com duas armas (ação maior).</p>",
+          "uuid": ""
+        }
       ],
       "cost": "20 gp",
       "weight": 1.5
@@ -146,11 +290,32 @@
       "abilityKey": "fighting",
       "specialtyKey": "polearms",
       "training": 1,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 3,
       "damageFormula": "athletics + 3",
       "qualities": [
-        "twoHanded",
-        "powerful",
-        "bulk"
+        {
+          "key": "twoHanded",
+          "name": "Duas Mãos",
+          "value": "",
+          "description": "<p>Armas grandes precisam de duas mãos para serem empunhadas corretamente. Se você puder usar apenas uma mão, sofre –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "powerful",
+          "name": "Poderosa",
+          "value": "",
+          "description": "<p>Para cada dado de bônus investido na especialidade Força (Atletismo), você pode aumentar o dano de uma arma Poderosa em +1.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "bulk",
+          "name": "Volume",
+          "value": "1",
+          "description": "<p>O valor de Volume da arma soma-se ao seu Volume total (junto com armaduras). Para cada 2 pontos completos de Volume, reduza seu Movimento em 1 metro.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "100 gp",
       "weight": 5.5
@@ -164,11 +329,32 @@
       "abilityKey": "fighting",
       "specialtyKey": "polearms",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 2,
       "damageFormula": "athletics + 2",
       "qualities": [
-        "twoHanded",
-        "unwieldy",
-        "fragile"
+        {
+          "key": "twoHanded",
+          "name": "Duas Mãos",
+          "value": "",
+          "description": "<p>Armas grandes precisam de duas mãos para serem empunhadas corretamente. Se você puder usar apenas uma mão, sofre –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "unwieldy",
+          "name": "Desajeitada",
+          "value": "",
+          "description": "<p>Ao usar uma arma Desajeitada enquanto estiver montado, você sofre uma penalidade de –2D em qualquer teste de Luta ou Pontaria relacionado à arma.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "fragile",
+          "name": "Frágil",
+          "value": "",
+          "description": "<p>Sempre que você obtém dois ou mais graus de sucesso com uma arma Frágil, ela se quebra automaticamente.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "10 gp",
       "weight": 4.5
@@ -182,13 +368,46 @@
       "abilityKey": "fighting",
       "specialtyKey": "polearms",
       "training": 1,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 3,
       "damageFormula": "athletics + 3",
       "qualities": [
-        "reach",
-        "unwieldy",
-        "twoHanded",
-        "powerful",
-        "bulk"
+        {
+          "key": "reach",
+          "name": "Comprida",
+          "value": "",
+          "description": "<p>Você pode atacar oponentes a até 3 metros de distância com um teste de Luta. Contudo, atacar qualquer inimigo a menos de 3 metros de distância com uma arma Comprida impõe –1D em seu teste de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "unwieldy",
+          "name": "Desajeitada",
+          "value": "",
+          "description": "<p>Ao usar uma arma Desajeitada enquanto estiver montado, você sofre uma penalidade de –2D em qualquer teste de Luta ou Pontaria relacionado à arma.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "twoHanded",
+          "name": "Duas Mãos",
+          "value": "",
+          "description": "<p>Armas grandes precisam de duas mãos para serem empunhadas corretamente. Se você puder usar apenas uma mão, sofre –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "powerful",
+          "name": "Poderosa",
+          "value": "",
+          "description": "<p>Para cada dado de bônus investido na especialidade Força (Atletismo), você pode aumentar o dano de uma arma Poderosa em +1.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "bulk",
+          "name": "Volume",
+          "value": "1",
+          "description": "<p>O valor de Volume da arma soma-se ao seu Volume total (junto com armaduras). Para cada 2 pontos completos de Volume, reduza seu Movimento em 1 metro.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "80 gp",
       "weight": 4.5
@@ -202,10 +421,25 @@
       "abilityKey": "fighting",
       "specialtyKey": "brawling",
       "training": 2,
+      "qualityTier": "common",
+      "damageAbility": "agility",
+      "damageModifier": -1,
       "damageFormula": "agility - 1",
       "qualities": [
-        "reach",
-        "entangle"
+        {
+          "key": "reach",
+          "name": "Comprida",
+          "value": "",
+          "description": "<p>Você pode atacar oponentes a até 3 metros de distância com um teste de Luta. Contudo, atacar qualquer inimigo a menos de 3 metros de distância com uma arma Comprida impõe –1D em seu teste de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "entangle",
+          "name": "Enredar",
+          "value": "",
+          "description": "<p>Um oponente atingido por uma arma de Enredar reduz seu movimento a 1 metro e sofre –5 em todos os testes. O alvo pode se libertar com uma ação maior e sucesso em Atletismo (Força) ou Agilidade (Contorcionismo) Desafiador (9). Você não pode fazer outros ataques com esta arma enquanto o alvo estiver preso.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "5 gp",
       "weight": 1
@@ -219,10 +453,25 @@
       "abilityKey": "fighting",
       "specialtyKey": "brawling",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": -2,
       "damageFormula": "athletics - 2",
       "qualities": [
-        "offHand",
-        "fast"
+        {
+          "key": "offHand",
+          "name": "Mão Inábil",
+          "value": "+1",
+          "description": "<p>Permite usar a arma na mão inábil para adicionar o modificador de Mão Inábil ao dano da arma principal em um ataque com duas armas (ação maior).</p>",
+          "uuid": ""
+        },
+        {
+          "key": "fast",
+          "name": "Rápida",
+          "value": "",
+          "description": "<p>Quando você faz um ataque dividido usando uma arma Rápida, recebe +1B em cada teste. Os dados de bônus pela qualidade Rápida podem exceder os limites normais.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "5 gp",
       "weight": 0.5
@@ -236,9 +485,18 @@
       "abilityKey": "fighting",
       "specialtyKey": "brawling",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": -1,
       "damageFormula": "athletics - 1",
       "qualities": [
-        "slow"
+        {
+          "key": "slow",
+          "name": "Lenta",
+          "value": "",
+          "description": "<p>Uma arma Lenta é pesada e difícil de usar com velocidade. Você não pode fazer Ataques Divididos com estas armas.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "—",
       "weight": 1
@@ -252,10 +510,25 @@
       "abilityKey": "fighting",
       "specialtyKey": "brawling",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": -2,
       "damageFormula": "athletics - 2",
       "qualities": [
-        "grab",
-        "offHand"
+        {
+          "key": "grab",
+          "name": "Agarrar",
+          "value": "",
+          "description": "<p>Sempre que você atingir um oponente com uma arma de Agarrar e igualar ou exceder o resultado passivo de Atletismo dele (Força se aplica), você pode agarrá-lo. Um oponente agarrado não pode se mover até que você o solte (ação livre) ou vença um teste oposto de Luta (Briga, ação menor), só pode atacar com armas de Briga ou Lâminas Curtas e sofre –5 na Defesa em Combate (mínimo 1).</p>",
+          "uuid": ""
+        },
+        {
+          "key": "offHand",
+          "name": "Mão Inábil",
+          "value": "+1",
+          "description": "<p>Permite usar a arma na mão inábil para adicionar o modificador de Mão Inábil ao dano da arma principal em um ataque com duas armas (ação maior).</p>",
+          "uuid": ""
+        }
       ],
       "cost": "—",
       "weight": 0.5
@@ -269,10 +542,25 @@
       "abilityKey": "fighting",
       "specialtyKey": "brawling",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": -3,
       "damageFormula": "athletics - 3",
       "qualities": [
-        "grab",
-        "offHand"
+        {
+          "key": "grab",
+          "name": "Agarrar",
+          "value": "",
+          "description": "<p>Sempre que você atingir um oponente com uma arma de Agarrar e igualar ou exceder o resultado passivo de Atletismo dele (Força se aplica), você pode agarrá-lo. Um oponente agarrado não pode se mover até que você o solte (ação livre) ou vença um teste oposto de Luta (Briga, ação menor), só pode atacar com armas de Briga ou Lâminas Curtas e sofre –5 na Defesa em Combate (mínimo 1).</p>",
+          "uuid": ""
+        },
+        {
+          "key": "offHand",
+          "name": "Mão Inábil",
+          "value": "+1",
+          "description": "<p>Permite usar a arma na mão inábil para adicionar o modificador de Mão Inábil ao dano da arma principal em um ataque com duas armas (ação maior).</p>",
+          "uuid": ""
+        }
       ],
       "cost": "—",
       "weight": 0
@@ -286,10 +574,25 @@
       "abilityKey": "fighting",
       "specialtyKey": "shields",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": -2,
       "damageFormula": "athletics - 2",
       "qualities": [
-        "defensive",
-        "offHand"
+        {
+          "key": "defensive",
+          "name": "Defensiva",
+          "value": "+1",
+          "description": "<p>Se você estiver empunhando uma arma Defensiva e não atacar com ela, adiciona o valor de Defensiva da arma à sua Defesa em Combate. Se também usar a qualidade Mão Inábil para adicionar dano, perde o bônus Defensivo até o início do seu próximo turno.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "offHand",
+          "name": "Mão Inábil",
+          "value": "+1",
+          "description": "<p>Permite usar a arma na mão inábil para adicionar o modificador de Mão Inábil ao dano da arma principal em um ataque com duas armas (ação maior).</p>",
+          "uuid": ""
+        }
       ],
       "cost": "25 gp",
       "weight": 1.5
@@ -303,9 +606,18 @@
       "abilityKey": "fighting",
       "specialtyKey": "shields",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": -2,
       "damageFormula": "athletics - 2",
       "qualities": [
-        "defensive"
+        {
+          "key": "defensive",
+          "name": "Defensiva",
+          "value": "+2",
+          "description": "<p>Se você estiver empunhando uma arma Defensiva e não atacar com ela, adiciona o valor de Defensiva da arma à sua Defesa em Combate. Se também usar a qualidade Mão Inábil para adicionar dano, perde o bônus Defensivo até o início do seu próximo turno.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "30 gp",
       "weight": 2.5
@@ -319,10 +631,25 @@
       "abilityKey": "fighting",
       "specialtyKey": "shields",
       "training": 1,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": -2,
       "damageFormula": "athletics - 2",
       "qualities": [
-        "defensive",
-        "bulk"
+        {
+          "key": "defensive",
+          "name": "Defensiva",
+          "value": "+4",
+          "description": "<p>Se você estiver empunhando uma arma Defensiva e não atacar com ela, adiciona o valor de Defensiva da arma à sua Defesa em Combate. Se também usar a qualidade Mão Inábil para adicionar dano, perde o bônus Defensivo até o início do seu próximo turno.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "bulk",
+          "name": "Volume",
+          "value": "1",
+          "description": "<p>O valor de Volume da arma soma-se ao seu Volume total (junto com armaduras). Para cada 2 pontos completos de Volume, reduza seu Movimento em 1 metro.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "40 gp",
       "weight": 3
@@ -336,10 +663,25 @@
       "abilityKey": "fighting",
       "specialtyKey": "shields",
       "training": 2,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": -2,
       "damageFormula": "athletics - 2",
       "qualities": [
-        "defensive",
-        "bulk"
+        {
+          "key": "defensive",
+          "name": "Defensiva",
+          "value": "+6",
+          "description": "<p>Se você estiver empunhando uma arma Defensiva e não atacar com ela, adiciona o valor de Defensiva da arma à sua Defesa em Combate. Se também usar a qualidade Mão Inábil para adicionar dano, perde o bônus Defensivo até o início do seu próximo turno.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "bulk",
+          "name": "Volume",
+          "value": "2",
+          "description": "<p>O valor de Volume da arma soma-se ao seu Volume total (junto com armaduras). Para cada 2 pontos completos de Volume, reduza seu Movimento em 1 metro.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "60 gp",
       "weight": 5
@@ -353,10 +695,25 @@
       "abilityKey": "fighting",
       "specialtyKey": "fencing",
       "training": 1,
+      "qualityTier": "common",
+      "damageAbility": "agility",
+      "damageModifier": -1,
       "damageFormula": "agility - 1",
       "qualities": [
-        "defensive",
-        "offHand"
+        {
+          "key": "defensive",
+          "name": "Defensiva",
+          "value": "+2",
+          "description": "<p>Se você estiver empunhando uma arma Defensiva e não atacar com ela, adiciona o valor de Defensiva da arma à sua Defesa em Combate. Se também usar a qualidade Mão Inábil para adicionar dano, perde o bônus Defensivo até o início do seu próximo turno.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "offHand",
+          "name": "Mão Inábil",
+          "value": "+1",
+          "description": "<p>Permite usar a arma na mão inábil para adicionar o modificador de Mão Inábil ao dano da arma principal em um ataque com duas armas (ação maior).</p>",
+          "uuid": ""
+        }
       ],
       "cost": "20 gp",
       "weight": 0.5
@@ -370,9 +727,18 @@
       "abilityKey": "fighting",
       "specialtyKey": "fencing",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "agility",
+      "damageModifier": -1,
       "damageFormula": "agility - 1",
       "qualities": [
-        "fast"
+        {
+          "key": "fast",
+          "name": "Rápida",
+          "value": "",
+          "description": "<p>Quando você faz um ataque dividido usando uma arma Rápida, recebe +1B em cada teste. Os dados de bônus pela qualidade Rápida podem exceder os limites normais.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "300 gp",
       "weight": 1.5
@@ -386,10 +752,25 @@
       "abilityKey": "fighting",
       "specialtyKey": "fencing",
       "training": 1,
+      "qualityTier": "common",
+      "damageAbility": "agility",
+      "damageModifier": 0,
       "damageFormula": "agility",
       "qualities": [
-        "defensive",
-        "fast"
+        {
+          "key": "defensive",
+          "name": "Defensiva",
+          "value": "+1",
+          "description": "<p>Se você estiver empunhando uma arma Defensiva e não atacar com ela, adiciona o valor de Defensiva da arma à sua Defesa em Combate. Se também usar a qualidade Mão Inábil para adicionar dano, perde o bônus Defensivo até o início do seu próximo turno.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "fast",
+          "name": "Rápida",
+          "value": "",
+          "description": "<p>Quando você faz um ataque dividido usando uma arma Rápida, recebe +1B em cada teste. Os dados de bônus pela qualidade Rápida podem exceder os limites normais.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "800 gp",
       "weight": 1.5
@@ -403,10 +784,25 @@
       "abilityKey": "fighting",
       "specialtyKey": "shortBlades",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "agility",
+      "damageModifier": -2,
       "damageFormula": "agility - 2",
       "qualities": [
-        "defensive",
-        "offHand"
+        {
+          "key": "defensive",
+          "name": "Defensiva",
+          "value": "+1",
+          "description": "<p>Se você estiver empunhando uma arma Defensiva e não atacar com ela, adiciona o valor de Defensiva da arma à sua Defesa em Combate. Se também usar a qualidade Mão Inábil para adicionar dano, perde o bônus Defensivo até o início do seu próximo turno.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "offHand",
+          "name": "Mão Inábil",
+          "value": "+1",
+          "description": "<p>Permite usar a arma na mão inábil para adicionar o modificador de Mão Inábil ao dano da arma principal em um ataque com duas armas (ação maior).</p>",
+          "uuid": ""
+        }
       ],
       "cost": "20 gp",
       "weight": 0.5
@@ -420,9 +816,18 @@
       "abilityKey": "fighting",
       "specialtyKey": "shortBlades",
       "training": 1,
+      "qualityTier": "common",
+      "damageAbility": "agility",
+      "damageModifier": 0,
       "damageFormula": "agility",
       "qualities": [
-        "piercing"
+        {
+          "key": "piercing",
+          "name": "Perfurante",
+          "value": "2",
+          "description": "<p>Sempre que atingir um oponente com uma arma Perfurante, seu dano ignora uma quantidade de Valor de Armadura igual ao número listado.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "30 gp",
       "weight": 0.25
@@ -436,9 +841,18 @@
       "abilityKey": "fighting",
       "specialtyKey": "shortBlades",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "agility",
+      "damageModifier": -2,
       "damageFormula": "agility - 2",
       "qualities": [
-        "offHand"
+        {
+          "key": "offHand",
+          "name": "Mão Inábil",
+          "value": "+2",
+          "description": "<p>Permite usar a arma na mão inábil para adicionar o modificador de Mão Inábil ao dano da arma principal em um ataque com duas armas (ação maior).</p>",
+          "uuid": ""
+        }
       ],
       "cost": "20 gp",
       "weight": 0.5
@@ -452,10 +866,25 @@
       "abilityKey": "fighting",
       "specialtyKey": "longBlades",
       "training": 1,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 0,
       "damageFormula": "athletics",
       "qualities": [
-        "adaptable",
-        "fast"
+        {
+          "key": "adaptable",
+          "name": "Adaptável",
+          "value": "",
+          "description": "<p>Uma arma Adaptável é feita para ser usada com uma ou duas mãos. Quando você usa esta arma com duas mãos, aumente o dano da arma em +1.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "fast",
+          "name": "Rápida",
+          "value": "",
+          "description": "<p>Quando você faz um ataque dividido usando uma arma Rápida, recebe +1B em cada teste. Os dados de bônus pela qualidade Rápida podem exceder os limites normais.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "450 gp",
       "weight": 2
@@ -469,9 +898,18 @@
       "abilityKey": "fighting",
       "specialtyKey": "longBlades",
       "training": 1,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 1,
       "damageFormula": "athletics + 1",
       "qualities": [
-        "adaptable"
+        {
+          "key": "adaptable",
+          "name": "Adaptável",
+          "value": "",
+          "description": "<p>Uma arma Adaptável é feita para ser usada com uma ou duas mãos. Quando você usa esta arma com duas mãos, aumente o dano da arma em +1.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "700 gp",
       "weight": 5
@@ -485,6 +923,9 @@
       "abilityKey": "fighting",
       "specialtyKey": "longBlades",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 1,
       "damageFormula": "athletics + 1",
       "qualities": [],
       "cost": "500 gp",
@@ -499,13 +940,46 @@
       "abilityKey": "fighting",
       "specialtyKey": "longBlades",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 3,
       "damageFormula": "athletics + 3",
       "qualities": [
-        "vicious",
-        "unwieldy",
-        "twoHanded",
-        "slow",
-        "powerful"
+        {
+          "key": "vicious",
+          "name": "Cruel",
+          "value": "",
+          "description": "<p>Se você derrotar um inimigo com uma arma Cruel, a consequência da derrota é sempre a morte. A vítima pode queimar um Ponto de Destino para evitar este fim, como normal.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "unwieldy",
+          "name": "Desajeitada",
+          "value": "",
+          "description": "<p>Ao usar uma arma Desajeitada enquanto estiver montado, você sofre uma penalidade de –2D em qualquer teste de Luta ou Pontaria relacionado à arma.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "twoHanded",
+          "name": "Duas Mãos",
+          "value": "",
+          "description": "<p>Armas grandes precisam de duas mãos para serem empunhadas corretamente. Se você puder usar apenas uma mão, sofre –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "slow",
+          "name": "Lenta",
+          "value": "",
+          "description": "<p>Uma arma Lenta é pesada e difícil de usar com velocidade. Você não pode fazer Ataques Divididos com estas armas.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "powerful",
+          "name": "Poderosa",
+          "value": "",
+          "description": "<p>Para cada dado de bônus investido na especialidade Força (Atletismo), você pode aumentar o dano de uma arma Poderosa em +1.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "800 gp",
       "weight": 7.5
@@ -519,9 +993,18 @@
       "abilityKey": "fighting",
       "specialtyKey": "spears",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 0,
       "damageFormula": "athletics",
       "qualities": [
-        "fast"
+        {
+          "key": "fast",
+          "name": "Rápida",
+          "value": "",
+          "description": "<p>Quando você faz um ataque dividido usando uma arma Rápida, recebe +1B em cada teste. Os dados de bônus pela qualidade Rápida podem exceder os limites normais.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "50 gp",
       "weight": 3
@@ -535,14 +1018,53 @@
       "abilityKey": "fighting",
       "specialtyKey": "spears",
       "training": 1,
+      "qualityTier": "common",
+      "damageAbility": "animalHandling",
+      "damageModifier": 4,
       "damageFormula": "animalHandling + 4",
       "qualities": [
-        "vicious",
-        "impale",
-        "slow",
-        "mount",
-        "powerful",
-        "bulk"
+        {
+          "key": "vicious",
+          "name": "Cruel",
+          "value": "",
+          "description": "<p>Se você derrotar um inimigo com uma arma Cruel, a consequência da derrota é sempre a morte. A vítima pode queimar um Ponto de Destino para evitar este fim, como normal.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "impale",
+          "name": "Empalar",
+          "value": "",
+          "description": "<p>Sempre que obtiver três ou mais graus de sucesso com uma arma de Empalar, atravessa seu oponente. Faça imediatamente um teste de Atletismo Desafiador (9): falha desarma você; sucesso impede o alvo de se mover, mas você não pode atacar com a arma até soltá-la (Atletismo, ação menor, Dificuldade 3 + Valor de Armadura do alvo).</p>",
+          "uuid": ""
+        },
+        {
+          "key": "slow",
+          "name": "Lenta",
+          "value": "",
+          "description": "<p>Uma arma Lenta é pesada e difícil de usar com velocidade. Você não pode fazer Ataques Divididos com estas armas.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "mount",
+          "name": "Montada",
+          "value": "",
+          "description": "<p>Armas Montadas são feitas para uso sobre um cavalo ou outra montaria. Usar estas armas a pé impõe –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "powerful",
+          "name": "Poderosa",
+          "value": "",
+          "description": "<p>Para cada dado de bônus investido na especialidade Força (Atletismo), você pode aumentar o dano de uma arma Poderosa em +1.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "bulk",
+          "name": "Volume",
+          "value": "2",
+          "description": "<p>O valor de Volume da arma soma-se ao seu Volume total (junto com armaduras). Para cada 2 pontos completos de Volume, reduza seu Movimento em 1 metro.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "60 gp",
       "weight": 5
@@ -556,12 +1078,39 @@
       "abilityKey": "fighting",
       "specialtyKey": "spears",
       "training": 1,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 1,
       "damageFormula": "athletics + 1",
       "qualities": [
-        "twoHanded",
-        "impale",
-        "slow",
-        "powerful"
+        {
+          "key": "twoHanded",
+          "name": "Duas Mãos",
+          "value": "",
+          "description": "<p>Armas grandes precisam de duas mãos para serem empunhadas corretamente. Se você puder usar apenas uma mão, sofre –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "impale",
+          "name": "Empalar",
+          "value": "",
+          "description": "<p>Sempre que obtiver três ou mais graus de sucesso com uma arma de Empalar, atravessa seu oponente. Faça imediatamente um teste de Atletismo Desafiador (9): falha desarma você; sucesso impede o alvo de se mover, mas você não pode atacar com a arma até soltá-la (Atletismo, ação menor, Dificuldade 3 + Valor de Armadura do alvo).</p>",
+          "uuid": ""
+        },
+        {
+          "key": "slow",
+          "name": "Lenta",
+          "value": "",
+          "description": "<p>Uma arma Lenta é pesada e difícil de usar com velocidade. Você não pode fazer Ataques Divididos com estas armas.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "powerful",
+          "name": "Poderosa",
+          "value": "",
+          "description": "<p>Para cada dado de bônus investido na especialidade Força (Atletismo), você pode aumentar o dano de uma arma Poderosa em +1.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "40 gp",
       "weight": 4.5
@@ -575,9 +1124,18 @@
       "abilityKey": "fighting",
       "specialtyKey": "spears",
       "training": 1,
+      "qualityTier": "common",
+      "damageAbility": "agility",
+      "damageModifier": 1,
       "damageFormula": "agility + 1",
       "qualities": [
-        "adaptable"
+        {
+          "key": "adaptable",
+          "name": "Adaptável",
+          "value": "",
+          "description": "<p>Uma arma Adaptável é feita para ser usada com uma ou duas mãos. Quando você usa esta arma com duas mãos, aumente o dano da arma em +1.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "25 gp",
       "weight": 1.5
@@ -591,14 +1149,53 @@
       "abilityKey": "fighting",
       "specialtyKey": "spears",
       "training": 1,
+      "qualityTier": "common",
+      "damageAbility": "animalHandling",
+      "damageModifier": 3,
       "damageFormula": "animalHandling + 3",
       "qualities": [
-        "reach",
-        "fragile",
-        "slow",
-        "mount",
-        "powerful",
-        "bulk"
+        {
+          "key": "reach",
+          "name": "Comprida",
+          "value": "",
+          "description": "<p>Você pode atacar oponentes a até 3 metros de distância com um teste de Luta. Contudo, atacar qualquer inimigo a menos de 3 metros de distância com uma arma Comprida impõe –1D em seu teste de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "fragile",
+          "name": "Frágil",
+          "value": "",
+          "description": "<p>Sempre que você obtém dois ou mais graus de sucesso com uma arma Frágil, ela se quebra automaticamente.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "slow",
+          "name": "Lenta",
+          "value": "",
+          "description": "<p>Uma arma Lenta é pesada e difícil de usar com velocidade. Você não pode fazer Ataques Divididos com estas armas.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "mount",
+          "name": "Montada",
+          "value": "",
+          "description": "<p>Armas Montadas são feitas para uso sobre um cavalo ou outra montaria. Usar estas armas a pé impõe –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "powerful",
+          "name": "Poderosa",
+          "value": "",
+          "description": "<p>Para cada dado de bônus investido na especialidade Força (Atletismo), você pode aumentar o dano de uma arma Poderosa em +1.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "bulk",
+          "name": "Volume",
+          "value": "1",
+          "description": "<p>O valor de Volume da arma soma-se ao seu Volume total (junto com armaduras). Para cada 2 pontos completos de Volume, reduza seu Movimento em 1 metro.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "40 gp",
       "weight": 4
@@ -612,13 +1209,46 @@
       "abilityKey": "fighting",
       "specialtyKey": "spears",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 2,
       "damageFormula": "athletics + 2",
       "qualities": [
-        "setForCharge",
-        "unwieldy",
-        "twoHanded",
-        "impale",
-        "slow"
+        {
+          "key": "setForCharge",
+          "name": "Contra Carga",
+          "value": "",
+          "description": "<p>Uma arma Contra Carga é desajeitada demais para combate normal e funciona apenas com a variação preparar contra carga da ação contra-ataque.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "unwieldy",
+          "name": "Desajeitada",
+          "value": "",
+          "description": "<p>Ao usar uma arma Desajeitada enquanto estiver montado, você sofre uma penalidade de –2D em qualquer teste de Luta ou Pontaria relacionado à arma.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "twoHanded",
+          "name": "Duas Mãos",
+          "value": "",
+          "description": "<p>Armas grandes precisam de duas mãos para serem empunhadas corretamente. Se você puder usar apenas uma mão, sofre –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "impale",
+          "name": "Empalar",
+          "value": "",
+          "description": "<p>Sempre que obtiver três ou mais graus de sucesso com uma arma de Empalar, atravessa seu oponente. Faça imediatamente um teste de Atletismo Desafiador (9): falha desarma você; sucesso impede o alvo de se mover, mas você não pode atacar com a arma até soltá-la (Atletismo, ação menor, Dificuldade 3 + Valor de Armadura do alvo).</p>",
+          "uuid": ""
+        },
+        {
+          "key": "slow",
+          "name": "Lenta",
+          "value": "",
+          "description": "<p>Uma arma Lenta é pesada e difícil de usar com velocidade. Você não pode fazer Ataques Divididos com estas armas.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "80 gp",
       "weight": 4.5
@@ -632,10 +1262,25 @@
       "abilityKey": "fighting",
       "specialtyKey": "spears",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 0,
       "damageFormula": "athletics",
       "qualities": [
-        "adaptable",
-        "slow"
+        {
+          "key": "adaptable",
+          "name": "Adaptável",
+          "value": "",
+          "description": "<p>Uma arma Adaptável é feita para ser usada com uma ou duas mãos. Quando você usa esta arma com duas mãos, aumente o dano da arma em +1.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "slow",
+          "name": "Lenta",
+          "value": "",
+          "description": "<p>Uma arma Lenta é pesada e difícil de usar com velocidade. Você não pode fazer Ataques Divididos com estas armas.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "30 gp",
       "weight": 2.5
@@ -649,9 +1294,18 @@
       "abilityKey": "fighting",
       "specialtyKey": "axes",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": -1,
       "damageFormula": "athletics - 1",
       "qualities": [
-        "shattering"
+        {
+          "key": "shattering",
+          "name": "Estilhaçadora",
+          "value": "1",
+          "description": "<p>Sempre que obtiver dois ou mais graus de sucesso em um teste de Luta com uma arma Estilhaçadora, reduz o Bônus Defensivo ou o Valor de Armadura do oponente na quantidade indicada. Afeta primeiro armas com Bônus Defensivo; reduzir a 0 destrói o equipamento.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "60 gp",
       "weight": 3
@@ -665,10 +1319,25 @@
       "abilityKey": "fighting",
       "specialtyKey": "axes",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": -1,
       "damageFormula": "athletics - 1",
       "qualities": [
-        "defensive",
-        "offHand"
+        {
+          "key": "defensive",
+          "name": "Defensiva",
+          "value": "+1",
+          "description": "<p>Se você estiver empunhando uma arma Defensiva e não atacar com ela, adiciona o valor de Defensiva da arma à sua Defesa em Combate. Se também usar a qualidade Mão Inábil para adicionar dano, perde o bônus Defensivo até o início do seu próximo turno.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "offHand",
+          "name": "Mão Inábil",
+          "value": "+1",
+          "description": "<p>Permite usar a arma na mão inábil para adicionar o modificador de Mão Inábil ao dano da arma principal em um ataque com duas armas (ação maior).</p>",
+          "uuid": ""
+        }
       ],
       "cost": "30 gp",
       "weight": 2
@@ -682,9 +1351,18 @@
       "abilityKey": "fighting",
       "specialtyKey": "axes",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 0,
       "damageFormula": "athletics",
       "qualities": [
-        "adaptable"
+        {
+          "key": "adaptable",
+          "name": "Adaptável",
+          "value": "",
+          "description": "<p>Uma arma Adaptável é feita para ser usada com uma ou duas mãos. Quando você usa esta arma com duas mãos, aumente o dano da arma em +1.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "50 gp",
       "weight": 3.5
@@ -698,9 +1376,18 @@
       "abilityKey": "fighting",
       "specialtyKey": "axes",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 1,
       "damageFormula": "athletics + 1",
       "qualities": [
-        "twoHanded"
+        {
+          "key": "twoHanded",
+          "name": "Duas Mãos",
+          "value": "",
+          "description": "<p>Armas grandes precisam de duas mãos para serem empunhadas corretamente. Se você puder usar apenas uma mão, sofre –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "40 gp",
       "weight": 3
@@ -714,13 +1401,46 @@
       "abilityKey": "fighting",
       "specialtyKey": "axes",
       "training": 1,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 3,
       "damageFormula": "athletics + 3",
       "qualities": [
-        "reach",
-        "vicious",
-        "twoHanded",
-        "powerful",
-        "bulk"
+        {
+          "key": "reach",
+          "name": "Comprida",
+          "value": "",
+          "description": "<p>Você pode atacar oponentes a até 3 metros de distância com um teste de Luta. Contudo, atacar qualquer inimigo a menos de 3 metros de distância com uma arma Comprida impõe –1D em seu teste de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "vicious",
+          "name": "Cruel",
+          "value": "",
+          "description": "<p>Se você derrotar um inimigo com uma arma Cruel, a consequência da derrota é sempre a morte. A vítima pode queimar um Ponto de Destino para evitar este fim, como normal.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "twoHanded",
+          "name": "Duas Mãos",
+          "value": "",
+          "description": "<p>Armas grandes precisam de duas mãos para serem empunhadas corretamente. Se você puder usar apenas uma mão, sofre –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "powerful",
+          "name": "Poderosa",
+          "value": "",
+          "description": "<p>Para cada dado de bônus investido na especialidade Força (Atletismo), você pode aumentar o dano de uma arma Poderosa em +1.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "bulk",
+          "name": "Volume",
+          "value": "1",
+          "description": "<p>O valor de Volume da arma soma-se ao seu Volume total (junto com armaduras). Para cada 2 pontos completos de Volume, reduza seu Movimento em 1 metro.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "500 gp",
       "weight": 10
@@ -734,11 +1454,32 @@
       "abilityKey": "fighting",
       "specialtyKey": "axes",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 1,
       "damageFormula": "athletics + 1",
       "qualities": [
-        "twoHanded",
-        "slow",
-        "powerful"
+        {
+          "key": "twoHanded",
+          "name": "Duas Mãos",
+          "value": "",
+          "description": "<p>Armas grandes precisam de duas mãos para serem empunhadas corretamente. Se você puder usar apenas uma mão, sofre –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "slow",
+          "name": "Lenta",
+          "value": "",
+          "description": "<p>Uma arma Lenta é pesada e difícil de usar com velocidade. Você não pode fazer Ataques Divididos com estas armas.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "powerful",
+          "name": "Poderosa",
+          "value": "",
+          "description": "<p>Para cada dado de bônus investido na especialidade Força (Atletismo), você pode aumentar o dano de uma arma Poderosa em +1.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "50 gp",
       "weight": 5
@@ -752,10 +1493,25 @@
       "abilityKey": "marksmanship",
       "specialtyKey": "bows",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "agility",
+      "damageModifier": 0,
       "damageFormula": "agility",
       "qualities": [
-        "twoHanded",
-        "longRange"
+        {
+          "key": "twoHanded",
+          "name": "Duas Mãos",
+          "value": "",
+          "description": "<p>Armas grandes precisam de duas mãos para serem empunhadas corretamente. Se você puder usar apenas uma mão, sofre –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "longRange",
+          "name": "Longo Alcance",
+          "value": "",
+          "description": "<p>Se tiver linha de tiro, pode disparar contra alvos a até 100 metros sem penalidades. Para cada 100 metros adicionais, você sofre –1D em seu teste de Pontaria.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "100 gp",
       "weight": 1.5
@@ -769,11 +1525,32 @@
       "abilityKey": "marksmanship",
       "specialtyKey": "bows",
       "training": 1,
+      "qualityTier": "common",
+      "damageAbility": "agility",
+      "damageModifier": 1,
       "damageFormula": "agility + 1",
       "qualities": [
-        "twoHanded",
-        "longRange",
-        "powerful"
+        {
+          "key": "twoHanded",
+          "name": "Duas Mãos",
+          "value": "",
+          "description": "<p>Armas grandes precisam de duas mãos para serem empunhadas corretamente. Se você puder usar apenas uma mão, sofre –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "longRange",
+          "name": "Longo Alcance",
+          "value": "",
+          "description": "<p>Se tiver linha de tiro, pode disparar contra alvos a até 100 metros sem penalidades. Para cada 100 metros adicionais, você sofre –1D em seu teste de Pontaria.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "powerful",
+          "name": "Poderosa",
+          "value": "",
+          "description": "<p>Para cada dado de bônus investido na especialidade Força (Atletismo), você pode aumentar o dano de uma arma Poderosa em +1.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "500 gp",
       "weight": 1
@@ -787,12 +1564,39 @@
       "abilityKey": "marksmanship",
       "specialtyKey": "bows",
       "training": 1,
+      "qualityTier": "common",
+      "damageAbility": "agility",
+      "damageModifier": 2,
       "damageFormula": "agility + 2",
       "qualities": [
-        "unwieldy",
-        "twoHanded",
-        "longRange",
-        "piercing"
+        {
+          "key": "unwieldy",
+          "name": "Desajeitada",
+          "value": "",
+          "description": "<p>Ao usar uma arma Desajeitada enquanto estiver montado, você sofre uma penalidade de –2D em qualquer teste de Luta ou Pontaria relacionado à arma.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "twoHanded",
+          "name": "Duas Mãos",
+          "value": "",
+          "description": "<p>Armas grandes precisam de duas mãos para serem empunhadas corretamente. Se você puder usar apenas uma mão, sofre –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "longRange",
+          "name": "Longo Alcance",
+          "value": "",
+          "description": "<p>Se tiver linha de tiro, pode disparar contra alvos a até 100 metros sem penalidades. Para cada 100 metros adicionais, você sofre –1D em seu teste de Pontaria.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "piercing",
+          "name": "Perfurante",
+          "value": "1",
+          "description": "<p>Sempre que atingir um oponente com uma arma Perfurante, seu dano ignora uma quantidade de Valor de Armadura igual ao número listado.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "900 gp",
       "weight": 1.5
@@ -806,9 +1610,18 @@
       "abilityKey": "marksmanship",
       "specialtyKey": "thrown",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": 0,
       "damageFormula": "athletics",
       "qualities": [
-        "shortRange"
+        {
+          "key": "shortRange",
+          "name": "Curto Alcance",
+          "value": "",
+          "description": "<p>Uma arma de Curto Alcance tem alcance efetivo de 10 metros sem penalidades. Você ainda pode atacar além deste alcance, sofrendo –1D para cada 10 metros adicionais.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "20 gp",
       "weight": 1.5
@@ -822,10 +1635,25 @@
       "abilityKey": "marksmanship",
       "specialtyKey": "thrown",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "agility",
+      "damageModifier": -1,
       "damageFormula": "agility - 1",
       "qualities": [
-        "shortRange",
-        "fast"
+        {
+          "key": "shortRange",
+          "name": "Curto Alcance",
+          "value": "",
+          "description": "<p>Uma arma de Curto Alcance tem alcance efetivo de 10 metros sem penalidades. Você ainda pode atacar além deste alcance, sofrendo –1D para cada 10 metros adicionais.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "fast",
+          "name": "Rápida",
+          "value": "",
+          "description": "<p>Quando você faz um ataque dividido usando uma arma Rápida, recebe +1B em cada teste. Os dados de bônus pela qualidade Rápida podem exceder os limites normais.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "5 gp",
       "weight": 0.5
@@ -839,9 +1667,18 @@
       "abilityKey": "marksmanship",
       "specialtyKey": "thrown",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "athletics",
+      "damageModifier": -1,
       "damageFormula": "athletics - 1",
       "qualities": [
-        "longRange"
+        {
+          "key": "longRange",
+          "name": "Longo Alcance",
+          "value": "",
+          "description": "<p>Se tiver linha de tiro, pode disparar contra alvos a até 100 metros sem penalidades. Para cada 100 metros adicionais, você sofre –1D em seu teste de Pontaria.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "—",
       "weight": 0.1
@@ -855,10 +1692,25 @@
       "abilityKey": "marksmanship",
       "specialtyKey": "thrown",
       "training": 1,
+      "qualityTier": "common",
+      "damageAbility": "",
+      "damageModifier": 0,
       "damageFormula": "0",
       "qualities": [
-        "shortRange",
-        "entangle"
+        {
+          "key": "shortRange",
+          "name": "Curto Alcance",
+          "value": "",
+          "description": "<p>Uma arma de Curto Alcance tem alcance efetivo de 10 metros sem penalidades. Você ainda pode atacar além deste alcance, sofrendo –1D para cada 10 metros adicionais.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "entangle",
+          "name": "Enredar",
+          "value": "",
+          "description": "<p>Um oponente atingido por uma arma de Enredar reduz seu movimento a 1 metro e sofre –5 em todos os testes. O alvo pode se libertar com uma ação maior e sucesso em Atletismo (Força) ou Agilidade (Contorcionismo) Desafiador (9). Você não pode fazer outros ataques com esta arma enquanto o alvo estiver preso.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "20 gp",
       "weight": 2
@@ -872,11 +1724,32 @@
       "abilityKey": "marksmanship",
       "specialtyKey": "crossbows",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "agility",
+      "damageModifier": 1,
       "damageFormula": "agility + 1",
       "qualities": [
-        "slow",
-        "longRange",
-        "reload"
+        {
+          "key": "slow",
+          "name": "Lenta",
+          "value": "",
+          "description": "<p>Uma arma Lenta é pesada e difícil de usar com velocidade. Você não pode fazer Ataques Divididos com estas armas.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "longRange",
+          "name": "Longo Alcance",
+          "value": "",
+          "description": "<p>Se tiver linha de tiro, pode disparar contra alvos a até 100 metros sem penalidades. Para cada 100 metros adicionais, você sofre –1D em seu teste de Pontaria.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "reload",
+          "name": "Recarga",
+          "value": "Menor",
+          "description": "<p>Exige uma ação para ser recarregada após ser disparada. A qualidade especifica o tipo de ação necessária para recarregar a arma — Menor ou Maior.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "150 gp",
       "weight": 3
@@ -890,13 +1763,46 @@
       "abilityKey": "marksmanship",
       "specialtyKey": "crossbows",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "agility",
+      "damageModifier": 1,
       "damageFormula": "agility + 1",
       "qualities": [
-        "twoHanded",
-        "slow",
-        "longRange",
-        "piercing",
-        "reload"
+        {
+          "key": "twoHanded",
+          "name": "Duas Mãos",
+          "value": "",
+          "description": "<p>Armas grandes precisam de duas mãos para serem empunhadas corretamente. Se você puder usar apenas uma mão, sofre –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "slow",
+          "name": "Lenta",
+          "value": "",
+          "description": "<p>Uma arma Lenta é pesada e difícil de usar com velocidade. Você não pode fazer Ataques Divididos com estas armas.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "longRange",
+          "name": "Longo Alcance",
+          "value": "",
+          "description": "<p>Se tiver linha de tiro, pode disparar contra alvos a até 100 metros sem penalidades. Para cada 100 metros adicionais, você sofre –1D em seu teste de Pontaria.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "piercing",
+          "name": "Perfurante",
+          "value": "1",
+          "description": "<p>Sempre que atingir um oponente com uma arma Perfurante, seu dano ignora uma quantidade de Valor de Armadura igual ao número listado.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "reload",
+          "name": "Recarga",
+          "value": "Menor",
+          "description": "<p>Exige uma ação para ser recarregada após ser disparada. A qualidade especifica o tipo de ação necessária para recarregar a arma — Menor ou Maior.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "400 gp",
       "weight": 4
@@ -910,13 +1816,46 @@
       "abilityKey": "marksmanship",
       "specialtyKey": "crossbows",
       "training": 1,
+      "qualityTier": "common",
+      "damageAbility": "agility",
+      "damageModifier": 1,
       "damageFormula": "agility + 1",
       "qualities": [
-        "twoHanded",
-        "longRange",
-        "piercing",
-        "fast",
-        "reload"
+        {
+          "key": "twoHanded",
+          "name": "Duas Mãos",
+          "value": "",
+          "description": "<p>Armas grandes precisam de duas mãos para serem empunhadas corretamente. Se você puder usar apenas uma mão, sofre –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "longRange",
+          "name": "Longo Alcance",
+          "value": "",
+          "description": "<p>Se tiver linha de tiro, pode disparar contra alvos a até 100 metros sem penalidades. Para cada 100 metros adicionais, você sofre –1D em seu teste de Pontaria.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "piercing",
+          "name": "Perfurante",
+          "value": "1",
+          "description": "<p>Sempre que atingir um oponente com uma arma Perfurante, seu dano ignora uma quantidade de Valor de Armadura igual ao número listado.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "fast",
+          "name": "Rápida",
+          "value": "",
+          "description": "<p>Quando você faz um ataque dividido usando uma arma Rápida, recebe +1B em cada teste. Os dados de bônus pela qualidade Rápida podem exceder os limites normais.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "reload",
+          "name": "Recarga",
+          "value": "Menor",
+          "description": "<p>Exige uma ação para ser recarregada após ser disparada. A qualidade especifica o tipo de ação necessária para recarregar a arma — Menor ou Maior.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "2.000 gp",
       "weight": 4.5
@@ -930,14 +1869,53 @@
       "abilityKey": "marksmanship",
       "specialtyKey": "crossbows",
       "training": 0,
+      "qualityTier": "common",
+      "damageAbility": "agility",
+      "damageModifier": 2,
       "damageFormula": "agility + 2",
       "qualities": [
-        "vicious",
-        "twoHanded",
-        "slow",
-        "longRange",
-        "piercing",
-        "reload"
+        {
+          "key": "vicious",
+          "name": "Cruel",
+          "value": "",
+          "description": "<p>Se você derrotar um inimigo com uma arma Cruel, a consequência da derrota é sempre a morte. A vítima pode queimar um Ponto de Destino para evitar este fim, como normal.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "twoHanded",
+          "name": "Duas Mãos",
+          "value": "",
+          "description": "<p>Armas grandes precisam de duas mãos para serem empunhadas corretamente. Se você puder usar apenas uma mão, sofre –2D em seus testes de Luta.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "slow",
+          "name": "Lenta",
+          "value": "",
+          "description": "<p>Uma arma Lenta é pesada e difícil de usar com velocidade. Você não pode fazer Ataques Divididos com estas armas.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "longRange",
+          "name": "Longo Alcance",
+          "value": "",
+          "description": "<p>Se tiver linha de tiro, pode disparar contra alvos a até 100 metros sem penalidades. Para cada 100 metros adicionais, você sofre –1D em seu teste de Pontaria.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "piercing",
+          "name": "Perfurante",
+          "value": "2",
+          "description": "<p>Sempre que atingir um oponente com uma arma Perfurante, seu dano ignora uma quantidade de Valor de Armadura igual ao número listado.</p>",
+          "uuid": ""
+        },
+        {
+          "key": "reload",
+          "name": "Recarga",
+          "value": "Maior",
+          "description": "<p>Exige uma ação para ser recarregada após ser disparada. A qualidade especifica o tipo de ação necessária para recarregar a arma — Menor ou Maior.</p>",
+          "uuid": ""
+        }
       ],
       "cost": "950 gp",
       "weight": 4.5

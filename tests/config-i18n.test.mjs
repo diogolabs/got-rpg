@@ -36,7 +36,7 @@ test("system.json targets Foundry v14 and declares expected documentTypes", () =
   assert.deepEqual(Object.keys(manifest.documentTypes.Actor).sort(), ["character", "house", "mount", "unit"]);
   assert.deepEqual(
     Object.keys(manifest.documentTypes.Item).sort(),
-    ["armor", "benefit", "drawback", "equipment", "event", "holding", "poison", "weapon"]
+    ["armor", "benefit", "drawback", "equipment", "event", "holding", "poison", "weapon", "weaponQuality"]
   );
 });
 
@@ -69,6 +69,7 @@ test("all GOT_CONFIG i18n keys and specialties resolve in both pt-BR and en", ()
     GOT_CONFIG.DISPOSITIONS,
     GOT_CONFIG.INTRIGUE_TECHNIQUES,
     GOT_CONFIG.WEAPON_QUALITIES,
+    GOT_CONFIG.WEAPON_QUALITY_TIERS,
     GOT_CONFIG.ARMOR_QUALITIES,
     GOT_CONFIG.EQUIPPED_STATES,
     GOT_CONFIG.HOUSE_RESOURCES,

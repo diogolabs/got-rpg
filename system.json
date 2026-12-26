@@ -2,7 +2,7 @@
   "id": "got-rpg",
   "title": "Guerra dos Tronos RPG",
   "description": "Sistema não oficial para Foundry VTT v14 baseado em Guerra dos Tronos RPG (Módulo Básico / SIFRP / Chronicle System).",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "compatibility": {
     "minimum": "14",
     "verified": "14"
@@ -38,6 +38,7 @@
     },
     "Item": {
       "weapon": {},
+      "weaponQuality": {},
       "armor": {},
       "equipment": {},
       "poison": {},
@@ -55,6 +56,7 @@
   "secondaryTokenAttribute": "intrigue.composure",
   "packs": [
     { "name": "armas", "label": "Armas", "path": "packs/armas", "type": "Item", "system": "got-rpg" },
+    { "name": "qualidades-armas", "label": "Qualidades de Arma", "path": "packs/qualidades-armas", "type": "Item", "system": "got-rpg" },
     { "name": "armaduras", "label": "Armaduras", "path": "packs/armaduras", "type": "Item", "system": "got-rpg" },
     { "name": "venenos", "label": "Venenos", "path": "packs/venenos", "type": "Item", "system": "got-rpg" },
     { "name": "equipamentos", "label": "Equipamentos", "path": "packs/equipamentos", "type": "Item", "system": "got-rpg" },
@@ -67,7 +69,7 @@
   ],
   "url": "https://github.com/diogolabs/got-rpg",
   "manifest": "https://raw.githubusercontent.com/diogolabs/got-rpg/main/system.json",
-  "download": "https://github.com/diogolabs/got-rpg/releases/download/v0.2.6/got-rpg.zip",
+  "download": "https://github.com/diogolabs/got-rpg/releases/download/v0.2.7/got-rpg.zip",
   "authors": [
     {
       "name": "diogolabs",

@@ -1,3 +1,5 @@
+import { getWeaponQualityNumericValue } from "../rolls/roll-math.mjs";
+
 /**
  * Pure derived-stats calculation for Character actors.
  * Separated from Foundry document lifecycle for unit testing in Node.
@@ -32,9 +34,7 @@ export function computeCharacterDerivedStats(systemData, items = []) {
       armorPenalty += Number(item.system.penalty ?? 0);
       totalBulk += Number(item.system.bulk ?? 0);
     } else if (item?.type === "weapon" && item.system?.equippedState && item.system.equippedState !== "unequipped") {
-      if (Array.isArray(item.system.qualities) && item.system.qualities.includes("bulk")) {
-        totalBulk += 1;
-      }
+      totalBulk += getWeaponQualityNumericValue(item.system.qualities, "bulk", 1);
     }
   }
 
