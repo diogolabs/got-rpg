@@ -181,10 +181,11 @@ export const GOT_CONFIG = Object.freeze({
   },
 
   EQUIPPED_STATES: {
-    unequipped: { label: "GOT.EquippedStates.unequipped" },
-    mainHand: { label: "GOT.EquippedStates.mainHand" },
-    offHand: { label: "GOT.EquippedStates.offHand" },
-    twoHanded: { label: "GOT.EquippedStates.twoHanded" }
+    owned: { label: "GOT.EquippedStates.owned", icon: "fa-solid fa-box-archive" },
+    carried: { label: "GOT.EquippedStates.carried", icon: "fa-solid fa-bag-shopping" },
+    mainHand: { label: "GOT.EquippedStates.mainHand", icon: "fa-solid fa-hand-fist" },
+    offHand: { label: "GOT.EquippedStates.offHand", icon: "fa-solid fa-shield-halved" },
+    twoHanded: { label: "GOT.EquippedStates.twoHanded", icon: "fa-solid fa-hands" }
   },
 
   HOUSE_RESOURCES: {

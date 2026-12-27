@@ -187,6 +187,12 @@ export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
           }
         );
 
+        const stateKey =
+          w.system.equippedState && GOT_CONFIG.EQUIPPED_STATES[w.system.equippedState]
+            ? w.system.equippedState
+            : "owned";
+        const stateCfg = GOT_CONFIG.EQUIPPED_STATES[stateKey];
+
         return {
           id: w.id,
           name: w.name,
@@ -194,7 +200,9 @@ export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
           system: w.system,
           testLabel: attack.testLabel,
           qualitiesText,
-          equippedLabel: localize(GOT_CONFIG.EQUIPPED_STATES[w.system.equippedState]?.label ?? ""),
+          equippedState: stateKey,
+          equippedLabel: localize(stateCfg.label),
+          equippedIcon: stateCfg.icon,
           computedDamage: rawDamage > 0 ? rawDamage : "—"
         };
       });
@@ -335,8 +343,9 @@ export class CharacterSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   static async #onCycleWeaponEquip(_event, target) {
     const item = this.actor.items.get(target.dataset.itemId);
     if (!item) return;
-    const order = ["unequipped", "mainHand", "offHand", "twoHanded"];
-    const nextIdx = (order.indexOf(item.system.equippedState) + 1) % order.length;
+    const order = ["owned", "carried", "mainHand", "offHand", "twoHanded"];
+    const currentIdx = order.indexOf(item.system.equippedState);
+    const nextIdx = currentIdx >= 0 ? (currentIdx + 1) % order.length : 1;
     await item.update({ "system.equippedState": order[nextIdx] });
   }
 

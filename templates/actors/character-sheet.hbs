@@ -451,7 +451,14 @@
                   <span class="got-mono got-text-center">{{computedDamage}}</span>
                   <span class="got-folio-qualities-text" title="{{qualitiesText}}">{{#if qualitiesText}}{{qualitiesText}}{{else}}—{{/if}}</span>
                   <span class="got-folio-row-actions">
-                    <button type="button" class="got-folio-equip-btn" data-action="cycleWeaponEquip" data-item-id="{{id}}" title="{{equippedLabel}}">{{equippedLabel}}</button>
+                    <button
+                      type="button"
+                      class="got-folio-equip-btn is-{{equippedState}}"
+                      data-action="cycleWeaponEquip"
+                      data-item-id="{{id}}"
+                      title="{{equippedLabel}}"
+                      aria-label="{{equippedLabel}}"
+                    ><i class="{{equippedIcon}}" aria-hidden="true"></i></button>
                     <button type="button" class="got-folio-item-del" data-action="deleteItem" data-item-id="{{id}}" title="{{localize 'GOT.UI.Delete'}}">×</button>
                   </span>
                 </div>

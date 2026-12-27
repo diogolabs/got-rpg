@@ -957,7 +957,7 @@
 
 .got-rpg.sheet.character .got-weapon-cols {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) 54px 40px minmax(0, 1fr) 68px;
+  grid-template-columns: minmax(0, 1.1fr) 54px 40px minmax(0, 1fr) 46px;
   gap: 4px;
 }
 
@@ -1040,17 +1040,36 @@
 }
 
 .got-rpg.sheet.character .got-folio-equip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 22px;
   background: var(--folio-ruled);
   border: 1px solid var(--folio-bronze-dark);
   border-radius: 2px;
-  padding: 1px 4px;
-  font-size: 10px;
+  padding: 0;
+  font-size: 11px;
   color: var(--folio-ink);
   cursor: pointer;
-  max-width: 48px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.got-rpg.sheet.character .got-folio-equip-btn.is-owned {
+  opacity: 0.55;
+}
+
+.got-rpg.sheet.character .got-folio-equip-btn.is-carried {
+  background: var(--folio-well-bg, rgba(184, 125, 75, 0.16));
+  color: var(--folio-ink);
+}
+
+.got-rpg.sheet.character .got-folio-equip-btn.is-mainHand,
+.got-rpg.sheet.character .got-folio-equip-btn.is-offHand,
+.got-rpg.sheet.character .got-folio-equip-btn.is-twoHanded {
+  background: var(--folio-crimson, #64140e);
+  border-color: var(--folio-crimson, #64140e);
+  color: var(--folio-white, #fff);
 }
 
 .got-rpg.sheet.character .got-folio-row-actions {

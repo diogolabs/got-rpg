@@ -35,7 +35,7 @@ export class WeaponDataModel extends foundry.abstract.TypeDataModel {
       reach: new fields.StringField({ blank: true }),
       equippedState: new fields.StringField({
         choices: Object.keys(GOT_CONFIG.EQUIPPED_STATES),
-        initial: "unequipped"
+        initial: "owned"
       }),
       cost: new fields.StringField({ blank: true }),
       weight: new fields.NumberField({ min: 0, initial: 0 })
@@ -46,6 +46,9 @@ export class WeaponDataModel extends foundry.abstract.TypeDataModel {
     if (source && typeof source === "object") {
       if (Array.isArray(source.qualities)) {
         source.qualities = source.qualities.map((q) => normalizeWeaponQuality(q));
+      }
+      if (source.equippedState === "unequipped") {
+        source.equippedState = "owned";
       }
       if (source.damageAbility === undefined && typeof source.damageFormula === "string" && source.damageFormula.trim()) {
         const parsed = parseDamageFormula(source.damageFormula);

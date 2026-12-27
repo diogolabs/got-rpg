@@ -33,7 +33,12 @@ export function computeCharacterDerivedStats(systemData, items = []) {
       armorRating += Number(item.system.rating ?? 0);
       armorPenalty += Number(item.system.penalty ?? 0);
       totalBulk += Number(item.system.bulk ?? 0);
-    } else if (item?.type === "weapon" && item.system?.equippedState && item.system.equippedState !== "unequipped") {
+    } else if (
+      item?.type === "weapon" &&
+      item.system?.equippedState &&
+      item.system.equippedState !== "owned" &&
+      item.system.equippedState !== "unequipped"
+    ) {
       totalBulk += getWeaponQualityNumericValue(item.system.qualities, "bulk", 1);
     }
   }

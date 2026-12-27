@@ -91,10 +91,14 @@ export class GotItemSheetV2 extends HandlebarsApplicationMixin(ItemSheetV2) {
       }));
 
       // Equipped state
+      const currentEquipped =
+        system.equippedState && GOT_CONFIG.EQUIPPED_STATES[system.equippedState]
+          ? system.equippedState
+          : "owned";
       context.equippedStates = Object.entries(GOT_CONFIG.EQUIPPED_STATES).map(([key, cfg]) => ({
         key,
         label: localize(cfg.label),
-        selected: key === system.equippedState
+        selected: key === currentEquipped
       }));
 
       // Specialty dropdown: actor's own specialties first, then standard localized specialties

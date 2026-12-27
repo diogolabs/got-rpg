@@ -410,7 +410,8 @@
       "flexible": "Flexible"
     },
     "EquippedStates": {
-      "unequipped": "Unequipped",
+      "owned": "Owned (Stored)",
+      "carried": "Carried",
       "mainHand": "Main Hand",
       "offHand": "Off-Hand",
       "twoHanded": "Two-Handed"

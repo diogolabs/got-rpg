@@ -173,6 +173,14 @@ test("computeCharacterDerivedStats calculates health, composure, defenses, armor
     {
       type: "armor",
       system: { equipped: false, rating: 10, penalty: 6, bulk: 4 }
+    },
+    {
+      type: "weapon",
+      system: { equippedState: "owned", qualities: [{ key: "bulk", value: "2" }] }
+    },
+    {
+      type: "weapon",
+      system: { equippedState: "carried", qualities: [{ key: "bulk", value: "2" }] }
     }
   ];
 
@@ -182,11 +190,11 @@ test("computeCharacterDerivedStats calculates health, composure, defenses, armor
   assert.equal(systemData.intrigue.composure.max, 9);
   assert.equal(systemData.combat.armorRating, 5);
   assert.equal(systemData.combat.armorPenalty, 3);
-  assert.equal(systemData.combat.bulk, 2);
+  assert.equal(systemData.combat.bulk, 4);
   assert.equal(systemData.combat.combatDefense, 3 + 4 + 3 + 1 - 3);
   assert.equal(systemData.intrigue.intrigueDefense, 3 + 2 + 3);
-  assert.equal(systemData.combat.movement.total, 3);
-  assert.equal(systemData.combat.movement.sprint, 12);
+  assert.equal(systemData.combat.movement.total, 2);
+  assert.equal(systemData.combat.movement.sprint, 8);
   assert.deepEqual(systemData.penalties, {
     testModifier: -2,
     dicePenalty: 1,
